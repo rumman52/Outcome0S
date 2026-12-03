@@ -28,6 +28,13 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "git-commit": {
+      "commit": "bcafda7e4e3113929e41b34458ab72a529580d89",
+      "computedHash": "c910485a44f0a5f3b610cb70df0a37b24b26beea732ef63d525b8761f94d0936",
+      "skillPath": "skills/git-commit/SKILL.md",
+      "source": "tushar-454/AI-Agent-Brain",
+      "sourceType": "github"
+    },
     "shadcn": {
       "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
       "computedHash": "388962d16c7a4f13aaeee0d8f128e50a87df8553d42ef7988c39c0e1c74a40e8",
