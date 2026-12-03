@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Bengali, Roboto } from "next/font/google";
 
 import "@/app/globals.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 import type { RootLayoutProps } from "@/types/layout.type";
@@ -49,7 +50,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         notoSansBengali.variable,
       )}
     >
-      <body>{children}</body>
+      <body>
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
     </html>
   );
 }
