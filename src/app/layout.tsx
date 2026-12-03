@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_Bengali, Roboto } from "next/font/google";
 
 import "@/app/globals.css";
 import { cn } from "@/lib/utils";
@@ -8,17 +8,27 @@ import type { RootLayoutProps } from "@/types/layout.type";
 
 const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 const notoSansBengali = Noto_Sans_Bengali({
   subsets: ["bengali"],
   variable: "--font-bengali",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -34,6 +44,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       className={cn(
         "font-sans",
         geistSans.variable,
+        roboto.variable,
         geistMono.variable,
         notoSansBengali.variable,
       )}

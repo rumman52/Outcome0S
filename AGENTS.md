@@ -67,7 +67,7 @@ Source lives under `src/` (`app/`, `components/ui/`, `components/shared/{common,
 - Always use `@/` imports in `src/` — never `../` or `../../` traversal.
 - Named `function` declarations everywhere; `export default` only on App Router special files (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`).
 - Strict TypeScript: no `any`, no `@ts-ignore`, prefer `unknown` + `is` type guards.
-- Provisional design tokens live in `src/app/globals.css` (`#0F766E` primary, `#F8FAFC` background, `#0F172A` foreground, `#E2E8F0` border, Geist Sans/Mono + Noto Sans Bengali) until Figma is finalized. Never hardcode repeated colors in components.
+- Design tokens live in `src/app/globals.css` (light-mode active: `#101F19` forest/primary, `#F6F9F5` light background, `#17251E` ink foreground, `#52645A` muted, `#DCE8DE` border, `#20B981` green, `#BDF3D8` mint, `#D7F4A8` lime/accent; `Geist, -apple-system, Roboto, Helvetica, Noto Sans Bengali, sans-serif`). Never hardcode repeated colors in components.
 
 ---
 
