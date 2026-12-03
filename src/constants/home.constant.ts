@@ -1,25 +1,19 @@
 import type { HeroCopy } from "@/types/home.type";
 
 export const HERO_COPY: HeroCopy = {
-  announcementLabel: "Built for Bangladeshi e-commerce, F-commerce & growth teams",
-  announcementHref: "/#how",
-  headlinePrimary: "Stop chasing orders.",
-  headlineSecondary: "Start growing real profit.",
+  eyebrow: "OUTCOME VERIFICATION FOR GROWTH TEAMS",
+  headlinePrimary: "Growth",
+  headlineAccent: "deserves proof.",
   description:
-    "Ad platforms count cancelled, returned, and unpaid orders as wins. OutcomeOS links every campaign to courier delivery and settled BDT payouts so you scale what actually makes money.",
+    "Connect campaign activity to delivered orders, attended bookings, and accepted leads. See what happened and find the evidence behind each result.",
   primaryAction: {
     label: "Request access",
     href: "/#access",
-    variant: "default",
+    variant: "accent",
   },
   secondaryAction: {
     label: "See how it works",
     href: "/#how",
-    variant: "outline",
+    variant: "outline-dark",
   },
-  trustHighlights: [
-    "Meta & Google Ads attribution",
-    "Steadfast, Pathao & RedX verification",
-    "Settled BDT contribution profit",
-  ],
 };

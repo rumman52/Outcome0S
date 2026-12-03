@@ -10,6 +10,7 @@ export type MainLayoutProps = Readonly<{
 
 export type BrandLogoProps = Readonly<{
   href?: string;
+  tone?: "light" | "dark";
   className?: string;
   onClick?: () => void;
 }>;

@@ -1,155 +1,51 @@
-import type { HeroShowcaseData } from "@/types/home.type";
+import type { EvidenceRecord } from "@/types/home.type";
+import type { ProblemComparisonData } from "@/types/landing.type";
 
 /**
- * Sample workspace data for the interactive hero product preview (BDT demo).
+ * Sample outcome record used in the hero evidence ledger preview (BDT demo).
  */
-export const HERO_SHOWCASE_MOCK: HeroShowcaseData = {
-  workspaceLabel: "Dhaka Apparel Studio · Sample Workspace",
-  sampleBadge: "Illustrative BDT Data",
-  profitView: {
-    metrics: [
-      {
-        id: "verified-revenue",
-        label: "Verified Revenue",
-        value: "৳4,82,400",
-        delta: "184 settled orders",
-        tone: "verified",
-      },
-      {
-        id: "ad-spend",
-        label: "Ad Spend",
-        value: "৳1,14,000",
-        delta: "Meta + Google Ads",
-        tone: "neutral",
-      },
-      {
-        id: "contribution-profit",
-        label: "Contribution Profit",
-        value: "৳1,38,900",
-        delta: "28.8% net margin",
-        tone: "verified",
-      },
-      {
-        id: "excluded-leakage",
-        label: "Returned / Unpaid",
-        value: "৳64,200",
-        delta: "41 orders excluded",
-        tone: "rejected",
-      },
-    ],
-    couriers: [
-      {
-        id: "steadfast",
-        courier: "Steadfast Courier",
-        deliveredRate: "86% delivered",
-        progressPercent: 86,
-        settledBdt: "৳2,48,600",
-      },
-      {
-        id: "pathao",
-        courier: "Pathao Courier",
-        deliveredRate: "81% delivered",
-        progressPercent: 81,
-        settledBdt: "৳1,62,300",
-      },
-      {
-        id: "redx",
-        courier: "RedX",
-        deliveredRate: "76% delivered",
-        progressPercent: 76,
-        settledBdt: "৳71,500",
-      },
-    ],
-    featuredOrderCode: "OUTCOME RECORD / 1042",
-    featuredOrderSummary: "Delivered & COD settled · Dhaka, Bangladesh",
-    featuredOrderAmount: "৳2,450",
-  },
-  evidenceRecord: {
-    mastheadTitle: "Evidence ledger",
-    workspaceTag: "SAMPLE WORKSPACE",
-    recordCode: "OUTCOME RECORD / 1042",
-    recordTag: "Illustrative",
-    statusTitle: "Delivered & paid",
-    orderSubtitle: "Order #1042 · Dhaka, Bangladesh",
-    amountBdt: "৳2,450",
-    currency: "BDT",
-    steps: [
-      {
-        sequence: "01",
-        label: "Checkout recorded",
-        timestamp: "10:08",
-      },
-      {
-        sequence: "02",
-        label: "Steadfast marked delivered",
-        timestamp: "14:31",
-      },
-      {
-        sequence: "03",
-        label: "COD payout settled",
-        timestamp: "16:42",
-      },
-    ],
-    verifiedLabel: "Verified",
-    ruleVersion: "Rule v1.2",
-    footnote: "One outcome, from first event to verified BDT settlement.",
-    recentOrders: [
-      {
-        orderId: "#1042",
-        location: "Mirpur, Dhaka",
-        amountBdt: "৳2,450",
-        status: "verified",
-        statusLabel: "Verified",
-        note: "Settled via Steadfast",
-      },
-      {
-        orderId: "#1041",
-        location: "Chattogram",
-        amountBdt: "৳1,890",
-        status: "pending",
-        statusLabel: "In transit",
-        note: "Awaiting Pathao COD",
-      },
-      {
-        orderId: "#1039",
-        location: "Sylhet",
-        amountBdt: "৳1,650",
-        status: "rejected",
-        statusLabel: "Returned",
-        note: "Excluded from ROAS",
-      },
-    ],
-  },
-  channelsView: [
+export const SAMPLE_EVIDENCE_RECORD: EvidenceRecord = {
+  mastheadTitle: "Evidence ledger",
+  workspaceTag: "SAMPLE WORKSPACE",
+  recordCode: "OUTCOME RECORD / 1042",
+  recordTag: "Illustrative",
+  statusTitle: "Delivered & paid",
+  orderSubtitle: "Order #1042 · Dhaka, Bangladesh",
+  currency: "BDT",
+  steps: [
     {
-      id: "meta-broad",
-      channel: "Meta Ads · Broad Catalog",
-      spendBdt: "৳62,000",
-      reportedRoas: "4.6x",
-      verifiedRoas: "2.9x",
-      netProfitBdt: "+৳84,200",
-      recommendation: "Scale",
-      tone: "verified",
+      sequence: "01",
+      label: "Checkout recorded",
+      timestamp: "10:08",
     },
     {
-      id: "google-search",
-      channel: "Google Search · Brand & Exact",
-      spendBdt: "৳28,000",
-      reportedRoas: "5.1x",
-      verifiedRoas: "3.8x",
-      netProfitBdt: "+৳48,900",
-      recommendation: "Scale",
-      tone: "verified",
+      sequence: "02",
+      label: "Courier marked delivered",
+      timestamp: "14:31",
     },
     {
-      id: "meta-cod-impulse",
-      channel: "Meta Ads · Unverified COD Reel",
-      spendBdt: "৳24,000",
-      reportedRoas: "3.4x",
-      verifiedRoas: "1.1x",
-      netProfitBdt: "+৳5,800",
-      recommendation: "Review returns",
-      tone: "pending",
+      sequence: "03",
+      label: "Payment settled",
+      timestamp: "16:42",
     },
   ],
+  verifiedLabel: "Verified",
+  ruleVersion: "Rule v1.2",
+  footnote: "One outcome, from first event to verified result.",
+};
+
+/**
+ * Illustrative Bangladesh commerce net contribution comparison (BDT demo).
+ */
+export const PROBLEM_COMPARISON_MOCK: ProblemComparisonData = {
+  eyebrow: "EXAMPLE · BANGLADESH COMMERCE",
+  kpiLabel: "Net contribution",
+  kpiValueBdt: "৳18,450",
+  statusLabel: "Verified view",
+  rows: [
+    { label: "Reported orders", value: "128" },
+    { label: "Returned / unsettled", value: "26" },
+    { label: "Delivered & paid", value: "102" },
+  ],
+  footnote: "Illustrative figures. Fees and exclusions are shown in the workspace.",
 };
