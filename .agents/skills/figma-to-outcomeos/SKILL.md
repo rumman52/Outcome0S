@@ -21,13 +21,17 @@ Before reading Figma or writing code:
 
 ## 2. Inspect the Figma Design
 
-1. Extract the Figma file key and `node-id` from the user's Figma URL.
-2. Inspect the target node with Figma MCP tools (`add_figma_file`, `view_node`, `read_comments`).
-3. Extract:
+1. Load the `figma-design-to-code` skill guidance first (pass `skillNames: "figma-design-to-code"` when calling `get_design_context`).
+2. Extract the Figma `fileKey` and `nodeId` (`6-6` -> `6:6`) from the user's Figma URL.
+3. Inspect the target node with the `figma_figma` MCP tools:
+   - `get_metadata` for large frames to identify child section node IDs (`Navigation`, `Hero`, etc.).
+   - `get_design_context` (with screenshot enabled) for exact high-fidelity layout, typography, tokens, and assets of each target section.
+   - `get_variable_defs` or `get_screenshot` when needed to double-check tokens or visual details.
+4. Extract:
    - Layout hierarchy, grid/flex structure, spacing, and mobile/tablet/desktop breakpoints.
    - Typography roles (`font-sans`, `font-mono`, Bangla `Noto Sans Bengali`), border radii, and surfaces.
    - Interactive states (default, hover, focus, active, disabled, loading, empty, error) and design comments.
-4. If the Figma node is inaccessible or missing responsive/error states, report the gap instead of guessing.
+5. If the Figma node is inaccessible or missing responsive/error states, report the gap instead of guessing.
 
 ## 3. Map Tokens & `shadcn/ui` Primitives
 

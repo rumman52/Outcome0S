@@ -7,11 +7,18 @@
 
   /* Core OutcomeOS Light Palette */
   --forest: #101f19;
+  --forest-deep: #0d1a15;
+  --forest-surface: #142820;
+  --forest-elevated: #193328;
+  --pine: #335344;
   --light: #f6f9f5;
   --ink: #17251e;
+  --emerald: #087650;
   --green: #20b981;
   --mint: #bdf3d8;
+  --mint-soft: #e1f6e8;
   --lime: #d7f4a8;
+  --sage-border: #aec3b5;
 
   /* Semantic UI Tokens (shadcn/ui compatible) */
   --background: var(--light);
@@ -22,31 +29,31 @@
   --popover-foreground: var(--ink);
   --primary: var(--forest);
   --primary-foreground: var(--light);
-  --secondary: #ebf0ea;
+  --secondary: #edf3ec;
   --secondary-foreground: var(--ink);
-  --muted: #edf2ec;
+  --muted: #edf3ec;
   --muted-foreground: #52645a;
   --accent: var(--lime);
   --accent-foreground: var(--forest);
   --destructive: #b91c1c;
   --border: #dce8de;
   --input: #dce8de;
-  --ring: var(--green);
+  --ring: var(--emerald);
 
   /* Status Tokens */
-  --status-verified-bg: #ddf7ea;
-  --status-verified-fg: #116b4b;
+  --status-verified-bg: var(--mint-soft);
+  --status-verified-fg: var(--emerald);
   --status-pending-bg: #fef3c7;
   --status-pending-fg: #92400e;
   --status-rejected-bg: #fee2e2;
   --status-rejected-fg: #991b1b;
-  --status-neutral-bg: #edf2ec;
+  --status-neutral-bg: #edf3ec;
   --status-neutral-fg: #52645a;
 
   /* Chart & Sidebar Tokens */
-  --chart-1: var(--green);
+  --chart-1: var(--emerald);
   --chart-2: var(--forest);
-  --chart-3: var(--mint);
+  --chart-3: var(--green);
   --chart-4: var(--lime);
   --chart-5: #52645a;
   --radius: 0.75rem;
@@ -54,10 +61,10 @@
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--forest);
   --sidebar-primary-foreground: var(--light);
-  --sidebar-accent: #edf2ec;
+  --sidebar-accent: #edf3ec;
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: #dce8de;
-  --sidebar-ring: var(--green);
+  --sidebar-ring: var(--emerald);
 }
 
 @theme inline {
@@ -69,11 +76,18 @@
 
   /* Named Palette Utilities (bg-forest, text-ink, bg-lime, etc.) */
   --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-surface: var(--forest-surface);
+  --color-forest-elevated: var(--forest-elevated);
+  --color-pine: var(--pine);
   --color-light: var(--light);
   --color-ink: var(--ink);
+  --color-emerald: var(--emerald);
   --color-green: var(--green);
   --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
   --color-lime: var(--lime);
+  --color-sage-border: var(--sage-border);
   --color-status-verified-bg: var(--status-verified-bg);
   --color-status-verified-fg: var(--status-verified-fg);
   --color-status-pending-bg: var(--status-pending-bg);
