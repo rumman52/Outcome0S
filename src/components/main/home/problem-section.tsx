@@ -67,6 +67,7 @@ export function ProblemSection({
                   alt=""
                   width={6}
                   height={6}
+                  loading="eager"
                   className="shrink-0"
                 />
                 {comparison.statusLabel}

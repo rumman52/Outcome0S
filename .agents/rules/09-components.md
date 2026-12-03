@@ -16,7 +16,7 @@
 - Prefer server-compatible components by default.
 - Place `"use client"` only on the deepest leaf component that requires hooks, event handlers, or browser APIs.
 - Keep `page.tsx` route entries thin by composing components from `src/components/main/`, `src/components/auth/`, `src/components/dashboard/`, and `src/components/shared/common/`.
-- Always use `next/image` (`Image`) and `next/link` (`Link`) from `vinext` instead of raw `<img>` or `<a>` elements.
+- Always use `next/image` (`Image`) and `next/link` (`Link`) instead of raw `<img>` or `<a>` elements. `vinext` provides built-in runtime shims and `@vinext/types/next` declarations for `next/image` and `next/link` (do not install `next`, and do not import internal `vinext/shims/*` paths directly); keep `images: { unoptimized: true }` in `next.config.ts` during the static prototype phase so local assets in `public/` serve directly from `/` (e.g. `/logo/logo.png`, never `/public/logo/logo.png`).
 
 ## Mock Data & Prototype Rules
 

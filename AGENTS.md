@@ -65,7 +65,7 @@ Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `comp
 - **One React component per file** in `src/components/` feature and `shared/` folders; no nested components.
 - All prop/domain types live in `src/types/<domain>.type.ts` — never inline in components.
 - Always use `@/` imports in `src/` — never `../` or `../../` traversal.
-- Always use `next/image` (`Image`) and `next/link` (`Link`) instead of raw `<img>` or `<a>` elements.
+- Always use `next/image` (`Image`) and `next/link` (`Link`) instead of raw `<img>` or `<a>` elements (`vinext` shims both via `@vinext/types/next` and `next.config.ts` keeps `images: { unoptimized: true }`; never import `vinext/shims/*` directly or reference `/public/...` in `src`).
 - Use the shared `.container` utility in `src/app/globals.css` instead of repeating `max-w-*` wrappers, and use `rem` units (or Tailwind scales) instead of hardcoded `px` values.
 - Named `function` declarations everywhere; `export default` only on App Router special files (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`).
 - Strict TypeScript: no `any`, no `@ts-ignore`, prefer `unknown` + `is` type guards.

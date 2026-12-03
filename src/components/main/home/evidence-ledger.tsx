@@ -26,6 +26,7 @@ export function EvidenceLedger({ record }: EvidenceLedgerProps) {
             alt=""
             width={6}
             height={6}
+            loading="eager"
             className="shrink-0"
           />
           <span
@@ -77,6 +78,7 @@ export function EvidenceLedger({ record }: EvidenceLedgerProps) {
                 alt=""
                 width={6}
                 height={6}
+                loading="eager"
                 className="shrink-0"
               />
               {record.verifiedLabel}
