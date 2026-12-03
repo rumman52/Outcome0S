@@ -176,6 +176,12 @@
   }
 }
 
+@layer components {
+  .app-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
+
 /* Slim, low-contrast scrollbar thumb across Chromium and WebKit browsers */
 * {
   scrollbar-width: thin;

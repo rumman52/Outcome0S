@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { BrandWordmark } from "@/components/shared/common/brand-wordmark";
+import { BrandLogo } from "@/components/shared/common/brand-logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -18,15 +18,15 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-import type { MarketingMobileNavProps } from "@/types/marketing.type";
+import type { MobileNavLinksProps } from "@/types/nav.type";
 
-export function MarketingMobileNav({
-  navItems,
+export function MobileNavLinks({
+  items,
   signInLabel,
   signInHref,
   requestAccessLabel,
   requestAccessHref,
-}: MarketingMobileNavProps) {
+}: MobileNavLinksProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -67,14 +67,14 @@ export function MarketingMobileNav({
         <SheetContent
           side="right"
           showCloseButton={false}
-          className="border-pine bg-forest text-light lg:hidden"
+          className="overflow-y-auto border-pine bg-forest text-light lg:hidden"
         >
           <SheetHeader className="flex flex-row items-center justify-between gap-4 border-b border-pine px-6 py-4">
             <div>
-              <BrandWordmark onClick={handleClose} />
+              <BrandLogo onClick={handleClose} />
               <SheetTitle className="sr-only">Primary navigation</SheetTitle>
               <SheetDescription className="sr-only">
-                Navigate OutcomeOS marketing sections and account actions.
+                Navigate OutcomeOS sections and account actions.
               </SheetDescription>
             </div>
             <SheetClose
@@ -82,7 +82,7 @@ export function MarketingMobileNav({
                 <Button
                   type="button"
                   variant="outline-dark"
-                  size="icon-sm"
+                  size="icon"
                   aria-label="Close navigation menu"
                   className="focus-visible:border-mint focus-visible:ring-mint/80"
                 />
@@ -93,7 +93,7 @@ export function MarketingMobileNav({
           </SheetHeader>
 
           <nav aria-label="Mobile primary" className="flex flex-col gap-1 px-6 py-4">
-            {navItems.map((item) => (
+            {items.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
@@ -136,3 +136,4 @@ export function MarketingMobileNav({
     </div>
   );
 }
+

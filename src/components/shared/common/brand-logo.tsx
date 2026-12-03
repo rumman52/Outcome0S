@@ -2,13 +2,13 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-import type { BrandWordmarkProps } from "@/types/layout.type";
+import type { BrandLogoProps } from "@/types/layout.type";
 
-export function BrandWordmark({
+export function BrandLogo({
   href = "/",
   className,
   onClick,
-}: BrandWordmarkProps) {
+}: BrandLogoProps) {
   return (
     <Link
       href={href}
@@ -23,3 +23,4 @@ export function BrandWordmark({
     </Link>
   );
 }
+

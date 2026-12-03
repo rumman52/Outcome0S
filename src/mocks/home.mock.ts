@@ -1,10 +1,9 @@
-import type { HeroEvidenceRecord } from "@/types/marketing.type";
+import type { EvidenceRecord } from "@/types/home.type";
 
 /**
- * Illustrative static demonstration record for the landing hero evidence ledger.
- * Uses Bangladeshi e-commerce COD demo context (BDT workspace).
+ * Sample outcome record used in the hero ledger preview (BDT workspace demo).
  */
-export const HERO_EVIDENCE_RECORD_MOCK: HeroEvidenceRecord = {
+export const SAMPLE_EVIDENCE_RECORD: EvidenceRecord = {
   mastheadTitle: "Evidence ledger",
   workspaceTag: "SAMPLE WORKSPACE",
   recordCode: "OUTCOME RECORD / 1042",

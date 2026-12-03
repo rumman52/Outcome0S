@@ -1,4 +1,6 @@
-import { HeroEvidenceStepRow } from "@/components/shared/marketing/hero-evidence-step-row";
+import Image from "next/image";
+
+import { EvidenceStepRow } from "@/components/main/home/evidence-step-row";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -9,9 +11,9 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-import type { HeroEvidenceLedgerProps } from "@/types/marketing.type";
+import type { EvidenceLedgerProps } from "@/types/home.type";
 
-export function HeroEvidenceLedger({ record }: HeroEvidenceLedgerProps) {
+export function EvidenceLedger({ record }: EvidenceLedgerProps) {
   return (
     <aside
       aria-labelledby="evidence-ledger-heading"
@@ -19,14 +21,17 @@ export function HeroEvidenceLedger({ record }: HeroEvidenceLedgerProps) {
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-[7px]">
-          <img
-            src="/images/marketing/status-dot-lime.svg"
+          <Image
+            src="/images/home/status-dot-lime.svg"
             alt=""
             width={6}
             height={6}
             className="shrink-0"
           />
-          <span className="text-xs leading-[17px] font-semibold text-mint">
+          <span
+            id="evidence-ledger-heading"
+            className="text-xs leading-[17px] font-semibold text-mint"
+          >
             {record.mastheadTitle}
           </span>
         </div>
@@ -48,10 +53,7 @@ export function HeroEvidenceLedger({ record }: HeroEvidenceLedgerProps) {
           <Separator />
           <div className="flex w-full flex-col gap-px">
             <CardTitle>
-              <h2
-                id="evidence-ledger-heading"
-                className="text-[28px] leading-9 font-semibold tracking-[-1.12px] text-foreground sm:text-[32px]"
-              >
+              <h2 className="text-[28px] leading-9 font-semibold tracking-[-1.12px] text-foreground sm:text-[32px]">
                 {record.statusTitle}
               </h2>
             </CardTitle>
@@ -64,14 +66,14 @@ export function HeroEvidenceLedger({ record }: HeroEvidenceLedgerProps) {
         <CardContent className="flex flex-col gap-[9px]">
           <ol className="flex flex-col gap-[9px]">
             {record.steps.map((step) => (
-              <HeroEvidenceStepRow key={step.sequence} step={step} />
+              <EvidenceStepRow key={step.sequence} step={step} />
             ))}
           </ol>
 
           <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-2.5 py-[7px]">
             <Badge variant="verified">
-              <img
-                src="/images/marketing/status-dot-emerald.svg"
+              <Image
+                src="/images/home/status-dot-emerald.svg"
                 alt=""
                 width={6}
                 height={6}

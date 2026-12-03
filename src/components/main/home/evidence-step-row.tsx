@@ -1,6 +1,6 @@
-import type { HeroEvidenceStepRowProps } from "@/types/marketing.type";
+import type { EvidenceStepRowProps } from "@/types/home.type";
 
-export function HeroEvidenceStepRow({ step }: HeroEvidenceStepRowProps) {
+export function EvidenceStepRow({ step }: EvidenceStepRowProps) {
   return (
     <li className="flex items-center justify-between gap-3 py-[7px]">
       <div className="flex items-center gap-2">
