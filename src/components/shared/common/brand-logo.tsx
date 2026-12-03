@@ -1,3 +1,4 @@
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -14,13 +15,19 @@ export function BrandLogo({
       href={href}
       onClick={onClick}
       className={cn(
-        "inline-flex h-11 shrink-0 items-center rounded-lg px-2 font-heading text-[23px] leading-[29px] font-bold whitespace-nowrap transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest",
+        "inline-flex h-10 shrink-0 items-center gap-2 rounded-lg px-2 font-heading text-xl font-bold tracking-tight whitespace-nowrap text-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
     >
-      <span className="tracking-[-1.28px] text-light">Outcome</span>
-      <span className="tracking-[-1.25px] text-mint">OS</span>
+      <span
+        aria-hidden="true"
+        className="inline-flex size-7 items-center justify-center rounded-lg bg-primary text-mint"
+      >
+        <ShieldCheck className="size-4" />
+      </span>
+      <span>
+        Outcome<span className="text-emerald">OS</span>
+      </span>
     </Link>
   );
 }
-

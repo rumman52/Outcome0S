@@ -5,20 +5,19 @@ Group application source files by **type** under `src/`. Do not create a duplica
 ```text
 src/
 ├── app/                        # vinext App Router pages, layouts, and globals.css
-│   ├── (marketing)/
-│   ├── (auth)/
-│   ├── (dashboard)/
+│   ├── (main)/                 # Public landing and main pages
+│   ├── (auth)/                 # Authentication pages (create when implementing)
+│   ├── (dashboard)/            # Dashboard pages (create when implementing)
 │   ├── layout.tsx
 │   └── globals.css
 │
 ├── components/
 │   ├── ui/                     # shadcn/ui primitives (generated)
-│   └── shared/                 # Feature/section components — one component per file
-│       ├── common/
-│       ├── marketing/
-│       ├── auth/
-│       ├── onboarding/
-│       └── dashboard/
+│   ├── shared/                 # Truly cross-route shared components only
+│   │   └── common/             # Navbar, BrandLogo, DesktopNavLinks, MobileNavLinks
+│   ├── main/                   # Public/main page components grouped by page (e.g., main/home/)
+│   ├── auth/                   # Auth feature components (create when implementing)
+│   └── dashboard/              # Dashboard feature components (create when implementing)
 │
 ├── hooks/                      # Reusable React hooks (use-*.ts)
 ├── stores/                     # Client-side Zustand stores (<name>.store.ts), only when needed

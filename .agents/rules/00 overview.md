@@ -36,5 +36,5 @@
 1. `src/types/<name>.type.ts` — domain models, mock shapes, prop types, `is` type guards
 2. `src/validators/<name>.validator.ts` / `src/constants/<name>.constant.ts` / `src/mocks/<name>.mock.ts` — only as needed
 3. `src/hooks/use-<name>.ts` / `src/stores/<name>.store.ts` — only when shared client logic/state is genuinely needed
-4. `src/components/shared/<section>/<name>.tsx` — single-responsibility components, `"use client"` on deepest leaf
+4. `src/components/{main,auth,dashboard}/<page>/<name>.tsx` (or `src/components/shared/common/<name>.tsx`) — single-responsibility components, `"use client"` on deepest leaf
 5. `src/app/.../page.tsx` — thin route entry composing components

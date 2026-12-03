@@ -35,9 +35,9 @@ Before reading Figma or writing code:
 
 ## 3. Map Tokens & `shadcn/ui` Primitives
 
-- **Semantic tokens only:** Map colors and surfaces to CSS variables in `src/app/globals.css` (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `bg-primary`, `border-border`). Never hardcode repeated hex values in components. Update `src/app/globals.css` only for genuinely shared semantic tokens.
+- **Semantic tokens, `rem` & `.container`:** Map colors and surfaces to CSS variables in `src/app/globals.css` (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `bg-primary` `#17251E` for primary buttons, `border-border`). Use the global `.container` utility instead of repeating `max-w-*` wrappers, and prefer `rem` units (or Tailwind scale utilities) over hardcoded `px` values. Never hardcode repeated hex values in components. Update `src/app/globals.css` only for genuinely shared semantic tokens.
 - **Check `shadcn/ui` first:** Install missing primitives via `npx shadcn@latest add <component>` before writing custom interactive controls.
-- **Icons & layout utilities:** Use `lucide-react` icons only. Use `flex` / `grid` with `gap-*` (no `space-y-*` / `space-x-*`) and `size-*` when width equals height.
+- **Icons, `Image`, `Link` & layout utilities:** Use `lucide-react` icons only, and always use `next/image` (`Image`) and `next/link` (`Link`) instead of raw `<img>` or `<a>` tags. Use `flex` / `grid` with `gap-*` (no `space-y-*` / `space-x-*`) and `size-*` when width equals height.
 
 ## 4. Implement Under Mandatory Clean-Code Rules (A-to-Z)
 
@@ -50,8 +50,9 @@ Enforce these rules on every created or edited file:
   - `src/constants/<domain>.constant.ts` — Shared static options, nav items, and thresholds.
   - `src/validators/<domain>.validator.ts` — Client-side Zod `.pipe()` schemas only when complex form validation requires Zod.
   - `src/stores/<domain>.store.ts` — Client state only when shared across decoupled components (prefer local state -> props first).
-  - `src/components/shared/<section>/<kebab-case>.tsx` — Feature/section components (`common/`, `marketing/`, `auth/`, `onboarding/`, `dashboard/`).
-  - `src/app/.../page.tsx` — Thin route entry composing shared components.
+  - `src/components/shared/common/<kebab-case>.tsx` — Cross-route shared components (`Navbar`, `BrandLogo`, `DesktopNavLinks`, `MobileNavLinks`).
+  - `src/components/{main,auth,dashboard}/<page>/<kebab-case>.tsx` — Small, user-friendly page/feature components grouped by domain (`main/home/hero-section.tsx`, etc.).
+  - `src/app/(main|auth|dashboard)/.../page.tsx` — Thin route entry composing components.
 - **250-line maximum:** No hand-written file may exceed **250 physical lines**. Split large layouts into cohesive child component files.
 - **One component per file:** Never define nested React components or multiple independent components in one hand-written file.
 - **Named `function` exports:** Use `export function ComponentName(...) { ... }` everywhere (`export default` only on App Router special files like `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`).

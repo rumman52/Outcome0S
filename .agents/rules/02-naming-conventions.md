@@ -2,7 +2,8 @@
 
 ## Files & Folders
 
-- Use `kebab-case` for ordinary filenames and folders: `dashboard-header.tsx`, `profit-summary.tsx`, `campaign-table.tsx`, `business-onboarding.tsx`.
+- Use concise, user-friendly `kebab-case` filenames and folders that feel natural and human-authored: `navbar.tsx`, `hero-section.tsx`, `desktop-nav-links.tsx`, `mobile-nav-links.tsx`, `profit-summary.tsx`, `campaign-table.tsx`.
+- Keep small, focused sub-components inside page folders (e.g., `src/components/main/home/hero-section.tsx`, `evidence-ledger.tsx`) and shared cross-route pieces under `src/components/shared/common/`.
 - Type-folder files use `<name>.<singular-type>.ts`:
   - `types/business.type.ts`, `types/dashboard.type.ts`, `types/campaign.type.ts`
   - `stores/dashboard.store.ts`

@@ -15,62 +15,43 @@ import type { EvidenceLedgerProps } from "@/types/home.type";
 
 export function EvidenceLedger({ record }: EvidenceLedgerProps) {
   return (
-    <aside
-      aria-labelledby="evidence-ledger-heading"
-      className="flex w-full flex-col gap-[13px] rounded-[19px] border border-pine bg-forest-surface p-[19px]"
-    >
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-[7px]">
-          <Image
-            src="/images/home/status-dot-lime.svg"
-            alt=""
-            width={6}
-            height={6}
-            className="shrink-0"
-          />
-          <span
-            id="evidence-ledger-heading"
-            className="text-xs leading-[17px] font-semibold text-mint"
-          >
-            {record.mastheadTitle}
-          </span>
-        </div>
-        <span className="text-[10px] leading-[13px] font-bold tracking-[1.1px] uppercase text-sage-border">
-          {record.workspaceTag}
-        </span>
-      </div>
-
-      <Card className="gap-2.5 border-0 shadow-none">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+      <Card className="gap-3 lg:col-span-3">
         <CardHeader className="gap-2">
-          <div className="flex w-full items-center justify-between gap-2 text-[11px] leading-4">
-            <span className="font-bold tracking-[1.55px] uppercase text-emerald">
+          <div className="flex w-full items-center justify-between gap-2 text-[0.6875rem] leading-4">
+            <span className="font-bold tracking-wider uppercase text-emerald">
               {record.recordCode}
             </span>
-            <span className="shrink-0 font-medium text-muted-foreground">
+            <span className="font-medium text-muted-foreground">
               {record.recordTag}
             </span>
           </div>
           <Separator />
-          <div className="flex w-full flex-col gap-px">
-            <CardTitle>
-              <h2 className="text-[28px] leading-9 font-semibold tracking-[-1.12px] text-foreground sm:text-[32px]">
-                {record.statusTitle}
-              </h2>
-            </CardTitle>
-            <CardDescription className="text-[13px] leading-[19px]">
-              {record.orderSubtitle}
-            </CardDescription>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <CardTitle>
+                <h2 className="text-2xl font-semibold tracking-tight">
+                  {record.statusTitle}
+                </h2>
+              </CardTitle>
+              <CardDescription className="text-xs sm:text-sm">
+                {record.orderSubtitle}
+              </CardDescription>
+            </div>
+            <span className="font-heading text-xl font-semibold tabular-nums text-foreground">
+              {record.amountBdt}
+            </span>
           </div>
         </CardHeader>
 
-        <CardContent className="flex flex-col gap-[9px]">
-          <ol className="flex flex-col gap-[9px]">
+        <CardContent className="flex flex-col gap-3">
+          <ol className="flex flex-col gap-1">
             {record.steps.map((step) => (
               <EvidenceStepRow key={step.sequence} step={step} />
             ))}
           </ol>
 
-          <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-2.5 py-[7px]">
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2">
             <Badge variant="verified">
               <Image
                 src="/images/home/status-dot-emerald.svg"
@@ -81,16 +62,64 @@ export function EvidenceLedger({ record }: EvidenceLedgerProps) {
               />
               {record.verifiedLabel}
             </Badge>
-            <span className="text-[11px] leading-4 font-medium text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               {record.ruleVersion}
             </span>
           </div>
         </CardContent>
       </Card>
 
-      <p className="text-xs leading-[17px] font-medium text-sage-border">
-        {record.footnote}
-      </p>
-    </aside>
+      <Card className="gap-3 lg:col-span-2">
+        <CardHeader className="gap-1">
+          <div className="flex items-center justify-between gap-2">
+            <CardTitle>
+              <h2 className="text-base font-semibold">Recent Verifications</h2>
+            </CardTitle>
+            <span
+              aria-hidden="true"
+              className="inline-flex size-4 items-center justify-center rounded-full bg-forest"
+            >
+              <Image
+                src="/images/home/status-dot-lime.svg"
+                alt=""
+                width={6}
+                height={6}
+                className="shrink-0"
+              />
+            </span>
+          </div>
+          <CardDescription className="text-xs">
+            {record.footnote}
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent className="flex flex-col gap-2.5">
+          {record.recentOrders.map((item) => (
+            <div
+              key={item.orderId}
+              className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background/60 px-3 py-2.5"
+            >
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-semibold text-foreground">
+                    {item.orderId}
+                  </span>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {item.location}
+                  </span>
+                </div>
+                <span className="text-xs text-muted-foreground">{item.note}</span>
+              </div>
+              <div className="flex shrink-0 flex-col items-end gap-1">
+                <span className="text-sm font-semibold tabular-nums text-foreground">
+                  {item.amountBdt}
+                </span>
+                <Badge variant={item.status}>{item.statusLabel}</Badge>
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    </div>
   );
 }
