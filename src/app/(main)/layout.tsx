@@ -1,3 +1,4 @@
+import { Footer } from "@/components/shared/common/footer";
 import { Navbar } from "@/components/shared/common/navbar";
 
 import type { MainLayoutProps } from "@/types/layout.type";
@@ -13,6 +14,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
       >
         {children}
       </main>
+      <Footer />
     </div>
   );
 }

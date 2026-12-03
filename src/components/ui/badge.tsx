@@ -23,6 +23,7 @@ const badgeVariants = cva(
         neutral: "bg-status-neutral-bg text-status-neutral-fg",
         rejected: "bg-status-rejected-bg text-status-rejected-fg",
         sandbox: "bg-forest text-light",
+        elevated: "bg-forest-elevated text-mint",
       },
     },
     defaultVariants: {

@@ -55,9 +55,10 @@ export function MobileNavLinks({
           render={
             <Button
               type="button"
-              variant="outline"
+              variant="outline-dark"
               size="icon"
               aria-label="Open navigation menu"
+              className="focus-visible:border-mint focus-visible:ring-mint/80"
             />
           }
         >
@@ -66,11 +67,11 @@ export function MobileNavLinks({
         <SheetContent
           side="right"
           showCloseButton={false}
-          className="overflow-y-auto border-border bg-card text-card-foreground lg:hidden"
+          className="overflow-y-auto border-pine bg-forest text-light lg:hidden"
         >
-          <SheetHeader className="flex flex-row items-center justify-between gap-4 border-b border-border px-6 py-4">
+          <SheetHeader className="flex flex-row items-center justify-between gap-4 border-b border-pine px-6 py-4">
             <div>
-              <BrandLogo onClick={handleClose} />
+              <BrandLogo tone="dark" onClick={handleClose} />
               <SheetTitle className="sr-only">Primary navigation</SheetTitle>
               <SheetDescription className="sr-only">
                 Navigate OutcomeOS sections and account actions.
@@ -80,9 +81,10 @@ export function MobileNavLinks({
               render={
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline-dark"
                   size="icon"
                   aria-label="Close navigation menu"
+                  className="focus-visible:border-mint focus-visible:ring-mint/80"
                 />
               }
             >
@@ -96,7 +98,7 @@ export function MobileNavLinks({
                 key={item.id}
                 href={item.href}
                 onClick={handleClose}
-                className="flex h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                className="flex h-11 items-center rounded-lg px-2 text-sm font-semibold text-light transition-colors hover:bg-forest-elevated hover:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
               >
                 {item.label}
               </Link>
@@ -104,21 +106,27 @@ export function MobileNavLinks({
           </nav>
 
           <div className="px-6">
-            <Separator />
+            <Separator className="bg-pine" />
           </div>
 
           <div className="flex flex-col gap-3 px-6 py-4">
             <Link
               href={signInHref}
               onClick={handleClose}
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}
+              className={cn(
+                buttonVariants({ variant: "outline-dark", size: "lg" }),
+                "w-full focus-visible:border-mint focus-visible:ring-mint/80",
+              )}
             >
               {signInLabel}
             </Link>
             <Link
               href={requestAccessHref}
               onClick={handleClose}
-              className={cn(buttonVariants({ variant: "default", size: "lg" }), "w-full")}
+              className={cn(
+                buttonVariants({ variant: "accent", size: "lg" }),
+                "w-full focus-visible:border-mint focus-visible:ring-mint/80",
+              )}
             >
               {requestAccessLabel}
             </Link>

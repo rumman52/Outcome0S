@@ -1,11 +1,11 @@
-import type { NavAuthLinks, NavItem } from "@/types/nav.type";
+import type { FooterColumn, NavAuthLinks, NavItem } from "@/types/nav.type";
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: "platform", label: "Platform", href: "/#platform" },
   { id: "solutions", label: "Solutions", href: "/#solutions" },
   { id: "how", label: "How it works", href: "/#how" },
   { id: "security", label: "Security", href: "/#security" },
-  { id: "pricing", label: "Pricing", href: "/#pricing" },
+  { id: "pricing", label: "Pricing", href: "/#growth" },
 ];
 
 export const NAV_AUTH_LINKS: NavAuthLinks = {
@@ -18,4 +18,42 @@ export const NAV_AUTH_LINKS: NavAuthLinks = {
     href: "/#access",
   },
 };
+
+export const FOOTER_TAGLINE =
+  "Outcome verification for teams that need to show what happened and why it counts.";
+
+export const FOOTER_COPYRIGHT = "© 2026 OutcomeOS";
+
+export const FOOTER_COLUMNS: readonly FooterColumn[] = [
+  {
+    id: "platform",
+    heading: "Platform",
+    links: [
+      { label: "Overview", href: "/#platform" },
+      { label: "Outcome verification", href: "/#how" },
+      { label: "Contracts & rules", href: "/#solutions" },
+      { label: "Performance billing", href: "/#growth" },
+      { label: "How it works", href: "/#how" },
+    ],
+  },
+  {
+    id: "solutions",
+    heading: "Solutions",
+    links: [
+      { label: "Brands", href: "/#solutions" },
+      { label: "Agencies", href: "/#solutions" },
+      { label: "Service providers", href: "/#solutions" },
+    ],
+  },
+  {
+    id: "company",
+    heading: "Company",
+    links: [
+      { label: "Security", href: "/#security" },
+      { label: "Pricing", href: "/#growth" },
+      { label: "Request access", href: "/#access" },
+      { label: "Sign in", href: "/login" },
+    ],
+  },
+];
 
