@@ -4,6 +4,7 @@
 
 - **250-Line Maximum:** Every hand-written file (components, hooks, stores, types, validators, utils, mocks, pages, stylesheets) must stay at or under **250 physical lines**. Do not compress formatting to evade the limit; split cohesive modules instead.
 - Avoid magic numbers when a shared constant in `src/constants/` makes intent clear.
+- Prefer `rem` units (or Tailwind scale utilities) instead of hardcoded `px` values in styles and component classes (except `1px` hairlines or `next/image` intrinsic numeric `width`/`height` attributes).
 - Avoid unnecessary `useEffect`, excessive prop drilling, duplicate implementations, and premature optimization.
 - Comments explain **why**, not **what**. Never leave dead code, commented-out blocks, or broken imports.
 

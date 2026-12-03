@@ -43,7 +43,7 @@ If a rule and a skill conflict, **`.agents/rules/` win**.
 
 ## 4. Folder Architecture & Rules Index
 
-Source lives under `src/` (`app/`, `components/ui/`, `components/shared/{common,marketing,auth,onboarding,dashboard}/`, `hooks/`, `stores/`, `types/`, `validators/`, `constants/`, `mocks/`, `lib/`). Never create `db/`, `services/`, `actions/`, functional `app/api/`, or duplicate root `app/`.
+Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `components/shared/common/`, `components/{main,auth,dashboard}/`, `hooks/`, `stores/`, `types/`, `validators/`, `constants/`, `mocks/`, `lib/`). Never create `db/`, `services/`, `actions/`, functional `app/api/`, or duplicate root `app/`.
 
 | Rule File | Governs |
 | --- | --- |
@@ -62,12 +62,14 @@ Source lives under `src/` (`app/`, `components/ui/`, `components/shared/{common,
 ## 5. Mandatory Coding Standards (Quick Checklist)
 
 - Max **250 physical lines** per hand-written file.
-- **One React component per file** in `src/components/shared/`; no nested components.
+- **One React component per file** in `src/components/` feature and `shared/` folders; no nested components.
 - All prop/domain types live in `src/types/<domain>.type.ts` — never inline in components.
 - Always use `@/` imports in `src/` — never `../` or `../../` traversal.
+- Always use `next/image` (`Image`) and `next/link` (`Link`) instead of raw `<img>` or `<a>` elements.
+- Use the shared `.container` utility in `src/app/globals.css` instead of repeating `max-w-*` wrappers, and use `rem` units (or Tailwind scales) instead of hardcoded `px` values.
 - Named `function` declarations everywhere; `export default` only on App Router special files (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`).
 - Strict TypeScript: no `any`, no `@ts-ignore`, prefer `unknown` + `is` type guards.
-- Design tokens live in `src/app/globals.css` (light-mode active: `#101F19` forest/primary, `#F6F9F5` light background, `#17251E` ink foreground, `#52645A` muted, `#DCE8DE` border, `#20B981` green, `#BDF3D8` mint, `#D7F4A8` lime/accent; `Geist, -apple-system, Roboto, Helvetica, Noto Sans Bengali, sans-serif`). Never hardcode repeated colors in components.
+- Design tokens live in `src/app/globals.css` (light-mode active: `#17251E` ink/primary button color, `#101F19` forest hover/dark surface, `#F6F9F5` light background, `#52645A` muted, `#DCE8DE` border, `#20B981` green, `#BDF3D8` mint, `#D7F4A8` lime/accent; `Geist, -apple-system, Helvetica, Noto Sans Bengali, sans-serif`). Never hardcode repeated colors in components.
 
 ---
 

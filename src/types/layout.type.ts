@@ -4,3 +4,15 @@ export type RootLayoutProps = Readonly<{
   children: ReactNode;
 }>;
 
+export type MainLayoutProps = Readonly<{
+  children: ReactNode;
+}>;
+
+export type BrandLogoProps = Readonly<{
+  href?: string;
+  className?: string;
+  onClick?: () => void;
+}>;
+
+
+

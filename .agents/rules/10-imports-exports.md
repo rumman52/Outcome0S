@@ -17,7 +17,7 @@
 import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { DashboardHeader } from "@/components/shared/dashboard/dashboard-header";
+import { DashboardHeader } from "@/components/dashboard/overview/dashboard-header";
 
 import type { DashboardHeaderProps } from "@/types/dashboard.type";
 ```
