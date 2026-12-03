@@ -1,26 +1,19 @@
-import { ArrowRight } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { MarketingHeader } from "@/components/shared/marketing/marketing-header";
+import { MarketingHero } from "@/components/shared/marketing/marketing-hero";
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 py-12 text-foreground">
-      <section className="flex max-w-xl flex-col items-start gap-4 rounded-xl border border-border bg-card p-8">
-        <p className="font-mono text-xs uppercase tracking-wider text-green">
-          OutcomeOS · Frontend Foundation
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Stop chasing orders. Start growing real profit.
-        </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Preliminary static frontend workspace initialized with vinext, Tailwind CSS v4, and
-          shadcn/ui.
-        </p>
-        <Button type="button">
-          Foundation Ready
-          <ArrowRight data-icon="inline-end" />
-        </Button>
-      </section>
-    </main>
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-mint"
+      >
+        Skip to main content
+      </a>
+      <MarketingHeader />
+      <main id="main-content" className="flex-1">
+        <MarketingHero />
+      </main>
+    </div>
   );
 }
