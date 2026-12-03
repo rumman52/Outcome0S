@@ -1,10 +1,9 @@
-import Link from "next/link";
-
 import { EvidenceLedger } from "@/components/main/home/evidence-ledger";
 import { buttonVariants } from "@/components/ui/button";
 import { HERO_COPY } from "@/constants/home.constant";
 import { cn } from "@/lib/utils";
 import { SAMPLE_EVIDENCE_RECORD } from "@/mocks/home.mock";
+import Link from "next/link";
 
 import type { HeroSectionProps } from "@/types/home.type";
 
