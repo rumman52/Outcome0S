@@ -1,7 +1,7 @@
 import type { FooterColumn, NavAuthLinks, NavItem } from "@/types/nav.type";
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { id: "platform", label: "Platform", href: "/#platform" },
+  { id: "platform", label: "Platform", href: "/platform" },
   { id: "solutions", label: "Solutions", href: "/#solutions" },
   { id: "how", label: "How it works", href: "/#how" },
   { id: "security", label: "Security", href: "/#security" },
@@ -29,7 +29,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     id: "platform",
     heading: "Platform",
     links: [
-      { label: "Overview", href: "/#platform" },
+      { label: "Overview", href: "/platform" },
       { label: "Outcome verification", href: "/#how" },
       { label: "Contracts & rules", href: "/#solutions" },
       { label: "Performance billing", href: "/#growth" },
