@@ -88,7 +88,7 @@ export function IndustryPanel({ profile }: IndustryPanelProps) {
 
         <Card className="gap-3 border-0 shadow-none">
           <CardHeader className="gap-2">
-            <div className="flex items-center justify-between gap-2 text-[0.6875rem]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem]">
               <span className="font-bold tracking-[0.1em] uppercase text-emerald">
                 {profile.recordCode}
               </span>
@@ -111,7 +111,7 @@ export function IndustryPanel({ profile }: IndustryPanelProps) {
             </ol>
 
             <div className="flex flex-col gap-2.5 rounded-lg bg-muted p-3.5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-foreground">
                   {profile.breakdownTitle}
                 </span>
@@ -137,7 +137,7 @@ export function IndustryPanel({ profile }: IndustryPanelProps) {
                 {profile.breakdownSegments.map((segment) => (
                   <div
                     key={segment.label}
-                    className="flex items-center justify-between gap-2 text-xs sm:flex-col sm:items-start sm:gap-0.5"
+                    className="flex flex-wrap items-center justify-between gap-2 text-xs sm:flex-col sm:items-start sm:gap-0.5"
                   >
                     <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                       <span

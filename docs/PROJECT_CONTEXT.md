@@ -6,7 +6,7 @@
 - **Positioning:** *"Stop chasing orders. Start growing real profit."*
 - **Brand Message:** *"Growth deserves proof."*
 - **Core Problem:** Ad platforms report conversions on orders that are later cancelled, returned (RTO), or unpaid. OutcomeOS connects campaign activity with verified business outcomes—delivered and paid orders, attended bookings, accepted leads, and settled financial performance.
-- **Target Users:** Bangladeshi e-commerce merchants, Facebook/F-commerce COD businesses, SMBs, marketing agencies, and service/lead-generation businesses (plus future international expansion).
+- **Target Users:** International e-commerce brands, SMBs, performance marketing agencies, service/lead-generation businesses, and COD/social-commerce merchants (including Bangladesh/BDT demos).
 - **Out of Scope:** OutcomeOS is not an e-commerce site builder, payment gateway, social network, courier platform, or ad network.
 
 ---

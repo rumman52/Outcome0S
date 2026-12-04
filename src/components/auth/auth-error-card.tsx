@@ -2,7 +2,7 @@ import { AlertTriangle, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AUTH_ERROR_DETAILS } from "@/constants/auth.constant";
 import { cn } from "@/lib/utils";
@@ -45,35 +45,35 @@ export function AuthErrorCard({ reason }: AuthErrorCardProps) {
       </Card>
 
       <div className="flex flex-col gap-2.5 sm:flex-row">
-        <Button
+        <LinkButton
+          href={detail.primaryActionHref}
           size="lg"
           className="flex-1"
-          render={<Link href={detail.primaryActionHref} />}
         >
           <span>{detail.primaryActionLabel}</span>
           <ArrowRight className="size-4" aria-hidden="true" />
-        </Button>
-        <Button
+        </LinkButton>
+        <LinkButton
+          href={detail.secondaryActionHref}
           variant="outline"
           size="lg"
           className="flex-1 bg-card"
-          render={<Link href={detail.secondaryActionHref} />}
         >
           {detail.secondaryActionLabel}
-        </Button>
+        </LinkButton>
       </div>
 
       <div className="flex flex-col gap-2 border-t border-border pt-4">
         <p className="text-[0.6875rem] font-bold tracking-[0.08em] uppercase text-muted-foreground">
           Preview error states
         </p>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {ERROR_REASONS.map((item) => (
             <Link
               key={item}
               href={`/auth-error?reason=${item}`}
               className={cn(
-                "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
+                "inline-flex min-h-9 items-center rounded-md border px-3 py-1.5 text-xs font-medium transition-colors",
                 item === reason
                   ? "border-foreground bg-foreground text-background"
                   : "border-border bg-card text-muted-foreground hover:text-foreground",

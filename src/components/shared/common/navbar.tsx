@@ -3,9 +3,8 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/shared/common/brand-logo";
 import { DesktopNavLinks } from "@/components/shared/common/desktop-nav-links";
 import { MobileNavLinks } from "@/components/shared/common/mobile-nav-links";
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { NAV_AUTH_LINKS, NAV_ITEMS } from "@/constants/nav.constant";
-import { cn } from "@/lib/utils";
 
 import type { NavbarProps } from "@/types/nav.type";
 
@@ -28,15 +27,14 @@ export function Navbar({
           >
             {NAV_AUTH_LINKS.signIn.label}
           </Link>
-          <Link
+          <LinkButton
             href={requestAccessHref}
-            className={cn(
-              buttonVariants({ variant: "accent", size: "lg" }),
-              "focus-visible:border-mint focus-visible:ring-mint/80",
-            )}
+            variant="accent"
+            size="lg"
+            className="focus-visible:border-mint focus-visible:ring-mint/80"
           >
             {NAV_AUTH_LINKS.requestAccess.label}
-          </Link>
+          </LinkButton>
         </div>
 
         <MobileNavLinks

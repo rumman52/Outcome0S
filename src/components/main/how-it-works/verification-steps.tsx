@@ -35,7 +35,7 @@ export function VerificationSteps() {
             </p>
           </div>
 
-          <ol className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {EVIDENCE_TIMELINE_MOCK.map((item, index) => (
               <li
                 key={item.id}
@@ -84,7 +84,7 @@ export function VerificationSteps() {
             </p>
             <h2
               id="stage-4-heading"
-              className="font-heading text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl lg:leading-[1.12]"
+              className="font-heading text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
             >
               {stage4.title}
             </h2>
@@ -93,9 +93,9 @@ export function VerificationSteps() {
             </p>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Card className="gap-3 border-border bg-background shadow-none">
-              <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border pb-3">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                 <CardTitle className="text-base font-semibold text-foreground">
                   Verification & Conflict Queue
                 </CardTitle>

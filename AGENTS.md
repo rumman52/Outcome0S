@@ -18,7 +18,7 @@ If a rule and a skill conflict, **`.agents/rules/` win**.
 
 - **Product:** **OutcomeOS** — AI-powered Marketing Intelligence, Business Analytics, Outcome Verification, and Growth Optimization SaaS.
 - **Positioning:** *"Stop chasing orders. Start growing real profit."*
-- **Target Users:** Bangladeshi e-commerce merchants, Facebook/F-commerce businesses, SMBs, and marketing agencies (plus future international businesses).
+- **Target Users:** International e-commerce brands, SMBs, performance marketing agencies, service/lead-gen teams, and COD/social-commerce merchants (including Bangladesh/BDT demos).
 - **Problem:** Ad platforms report conversions even when orders are cancelled, returned, or unpaid. OutcomeOS centralizes verified outcomes, collected revenue, operational costs, contribution profit, and evidence-driven recommendations.
 - **Not in Scope:** Not an e-commerce site builder, payment gateway, social network, courier platform, or ad network.
 

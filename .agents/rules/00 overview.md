@@ -4,7 +4,7 @@
 
 - **Project:** OutcomeOS — AI-powered Marketing Intelligence, Business Analytics, Outcome Verification, and Growth Optimization SaaS.
 - **Positioning:** *"Stop chasing orders. Start growing real profit."*
-- **Target Users:** Bangladeshi e-commerce merchants, Facebook/F-commerce businesses, SMBs, marketing agencies, and future international businesses.
+- **Target Users:** International e-commerce brands, SMBs, performance marketing agencies, service/lead-gen teams, and COD/social-commerce merchants (including Bangladesh/BDT demos).
 
 ## Current Phase & Hackathon Restrictions
 

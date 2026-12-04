@@ -7,10 +7,17 @@ export type HeroAction = {
 export type HeroCopy = {
   eyebrow: string;
   headlinePrimary: string;
-  headlineAccent: string;
+  headlineAccentPrefix: string;
+  headlinePhrases: readonly string[];
   description: string;
   primaryAction: HeroAction;
   secondaryAction: HeroAction;
+};
+
+export type HeroHeadlineProps = {
+  primary: string;
+  accentPrefix: string;
+  phrases: readonly string[];
 };
 
 export type EvidenceStep = {

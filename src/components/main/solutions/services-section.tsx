@@ -63,11 +63,11 @@ export function ServicesSection({
 
           <aside
             aria-label={copy.statusTitle}
-            className="rounded-[1.1875rem] border border-pine bg-forest-surface p-5 lg:col-span-7"
+            className="rounded-[1.1875rem] border border-pine bg-forest-surface p-3.5 sm:p-5 lg:col-span-7"
           >
             <Card className="gap-2.5 border-0 shadow-none">
               <CardHeader className="gap-2">
-                <div className="flex items-center justify-between gap-2 text-[0.6875rem]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem]">
                   <span className="font-bold tracking-[0.1em] uppercase text-emerald">
                     {copy.recordCode}
                   </span>

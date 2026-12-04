@@ -23,7 +23,7 @@ export function ActionReview() {
             </p>
             <h2
               id="stage-6-heading"
-              className="font-heading text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl lg:leading-[1.12]"
+              className="font-heading text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
             >
               {stage6.title}
             </h2>
@@ -33,7 +33,7 @@ export function ActionReview() {
           </div>
 
           <Card className="gap-4 border-border shadow-none">
-            <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border pb-4">
+            <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
               <div className="flex items-center gap-2">
                 <span className="flex size-8 items-center justify-center rounded-lg bg-mint-soft text-emerald">
                   <Sparkles className="size-4" aria-hidden="true" />

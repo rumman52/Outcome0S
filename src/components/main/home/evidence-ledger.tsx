@@ -17,10 +17,10 @@ export function EvidenceLedger({ record }: EvidenceLedgerProps) {
   return (
     <aside
       aria-labelledby="evidence-ledger-heading"
-      className="flex w-full flex-col gap-[0.8125rem] rounded-[1.1875rem] border border-pine bg-forest-surface p-[1.1875rem]"
+      className="flex w-full flex-col gap-3 rounded-[1.1875rem] border border-pine bg-forest-surface p-3.5 sm:p-5"
     >
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-[0.4375rem]">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-2">
           <Image
             src="/images/home/status-dot-lime.svg"
             alt=""
@@ -43,7 +43,7 @@ export function EvidenceLedger({ record }: EvidenceLedgerProps) {
 
       <Card className="gap-2.5 border-0 shadow-none">
         <CardHeader className="gap-2">
-          <div className="flex w-full items-center justify-between gap-2 text-[0.6875rem] leading-4">
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 text-[0.6875rem] leading-4">
             <span className="font-bold tracking-[0.1em] uppercase text-emerald">
               {record.recordCode}
             </span>
@@ -71,7 +71,7 @@ export function EvidenceLedger({ record }: EvidenceLedgerProps) {
             ))}
           </ol>
 
-          <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-2.5 py-[0.4375rem]">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted px-2.5 py-2">
             <Badge variant="verified">
               <Image
                 src="/images/home/status-dot-emerald.svg"

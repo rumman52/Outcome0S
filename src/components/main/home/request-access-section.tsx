@@ -1,9 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { REQUEST_ACCESS_COPY } from "@/constants/landing.constant";
-import { cn } from "@/lib/utils";
 
 import type { RequestAccessSectionProps } from "@/types/landing.type";
 
@@ -33,16 +31,15 @@ export function RequestAccessSection({
             </p>
           </div>
 
-          <Link
+          <LinkButton
             href={copy.ctaHref}
-            className={cn(
-              buttonVariants({ variant: "default", size: "lg" }),
-              "focus-visible:border-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-mint",
-            )}
+            variant="default"
+            size="lg"
+            className="focus-visible:border-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-mint"
           >
             <span>{copy.ctaLabel}</span>
             <ArrowRight data-icon="inline-end" />
-          </Link>
+          </LinkButton>
         </div>
       </div>
     </section>

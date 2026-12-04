@@ -31,7 +31,7 @@ export function BrandLogo({
         width={192}
         height={64}
         priority
-        className="h-14 w-auto object-contain"
+        className="h-11 w-auto object-contain"
       />
     </Link>
   );

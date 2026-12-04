@@ -1,9 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { GROWTH_STUDIO_COPY } from "@/constants/landing.constant";
-import { cn } from "@/lib/utils";
 
 import type { GrowthStudioSectionProps } from "@/types/landing.type";
 
@@ -50,16 +48,15 @@ export function GrowthStudioSection({
               ))}
             </ol>
 
-            <Link
+            <LinkButton
               href={copy.ctaHref}
-              className={cn(
-                buttonVariants({ variant: "outline-dark", size: "lg" }),
-                "mt-1 focus-visible:border-mint focus-visible:ring-mint/80",
-              )}
+              variant="outline-dark"
+              size="lg"
+              className="mt-1 focus-visible:border-mint focus-visible:ring-mint/80"
             >
               <span>{copy.ctaLabel}</span>
               <ArrowRight data-icon="inline-end" />
-            </Link>
+            </LinkButton>
           </div>
         </div>
       </div>

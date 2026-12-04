@@ -60,7 +60,7 @@ export function CommerceSection({
 
           <aside
             aria-label={copy.ledgerTitle}
-            className="flex flex-col gap-3 rounded-[1.1875rem] border border-pine bg-forest-surface p-5 lg:col-span-7"
+            className="flex min-w-0 flex-col gap-3 rounded-[1.1875rem] border border-pine bg-forest-surface p-4 sm:p-5 lg:col-span-7"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-col gap-0.5">

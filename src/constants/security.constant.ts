@@ -92,7 +92,7 @@ export const SECURITY_CTA_COPY: RequestAccessCopy = {
   eyebrow: "SECURITY QUESTIONS & EARLY ACCESS",
   title: "Have a security or governance question?",
   description:
-    "Talk with our team about planned workspace isolation, Bangladesh courier/ad connector scopes, or how OutcomeOS handles merchant data.",
+    "Talk with our team about planned workspace isolation, ad/courier connector scopes, or how OutcomeOS handles merchant data.",
   ctaLabel: "Contact & request access",
   ctaHref: "/request-access",
 };

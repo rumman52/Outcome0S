@@ -1,7 +1,6 @@
 import { ArrowRight, CheckCircle2, Mail, ShieldCheck } from "lucide-react";
-import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { BUSINESS_MODEL_OPTIONS } from "@/constants/auth.constant";
@@ -50,28 +49,31 @@ export function RequestReceivedCard({
 
       <Card className="gap-4 border-border shadow-none">
         <CardContent className="flex flex-col gap-3 pt-5">
-          <div className="flex items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-medium text-muted-foreground">Business</span>
-            <span className="font-semibold text-foreground">
+            <span className="min-w-0 break-words text-right font-semibold text-foreground">
               {businessName || "Your OutcomeOS Workspace"}
             </span>
           </div>
           <Separator />
-          <div className="flex items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-medium text-muted-foreground">
               Work email
             </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-              <Mail className="size-3.5 text-emerald" aria-hidden="true" />
+            <span className="inline-flex min-w-0 items-center gap-1.5 break-all text-right font-medium text-foreground">
+              <Mail
+                className="size-3.5 shrink-0 text-emerald"
+                aria-hidden="true"
+              />
               {email || "founder@brand.com"}
             </span>
           </div>
           {matchedModel ? (
             <>
               <Separator />
-              <div className="flex items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-medium text-muted-foreground">Model</span>
-                <span className="font-medium text-foreground">
+                <span className="min-w-0 text-right font-medium text-foreground">
                   {matchedModel.label}
                 </span>
               </div>
@@ -107,19 +109,19 @@ export function RequestReceivedCard({
       </div>
 
       <div className="flex flex-col gap-2.5 sm:flex-row">
-        <Button size="lg" className="flex-1" render={<Link href="/" />}>
+        <LinkButton href="/" size="lg" className="flex-1">
           <span>Back to OutcomeOS</span>
           <ArrowRight className="size-4" aria-hidden="true" />
-        </Button>
-        <Button
+        </LinkButton>
+        <LinkButton
+          href="/login"
           variant="outline"
           size="lg"
           className="flex-1 bg-card"
-          render={<Link href="/login" />}
         >
           <ShieldCheck className="size-4" aria-hidden="true" />
           <span>Sign in</span>
-        </Button>
+        </LinkButton>
       </div>
     </div>
   );

@@ -35,7 +35,7 @@ export function FormAlert({
         {actionLabel && actionHref ? (
           <Link
             href={actionHref}
-            className="text-xs font-semibold underline underline-offset-4"
+            className="inline-flex min-h-8 w-fit items-center rounded px-1 text-xs font-semibold underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {actionLabel}
           </Link>

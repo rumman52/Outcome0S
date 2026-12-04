@@ -2,11 +2,10 @@
 
 import { useActionState } from "react";
 import { CheckCircle2, Loader2, Lock } from "lucide-react";
-import Link from "next/link";
 
 import { handleResetPasswordSubmit } from "@/actions/auth.action";
 import { FormInput } from "@/components/shared/common/form-input";
-import { Button } from "@/components/ui/button";
+import { Button, LinkButton } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 
 import type { AuthActionState, ResetPasswordInputs } from "@/types/auth.type";
@@ -36,9 +35,9 @@ export function ResetPasswordForm() {
           </div>
         </div>
 
-        <Button size="lg" className="w-full" render={<Link href="/login" />}>
+        <LinkButton href="/login" size="lg" className="w-full">
           Return to sign in
-        </Button>
+        </LinkButton>
       </div>
     );
   }

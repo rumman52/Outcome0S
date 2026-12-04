@@ -46,7 +46,7 @@ export function PricingHero() {
             <Link
               key={anchor.id}
               href={anchor.href}
-              className="inline-flex h-8 items-center rounded-md border border-pine bg-forest-surface px-2.5 text-xs font-semibold text-light transition-colors hover:border-mint hover:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+              className="inline-flex min-h-10 items-center rounded-md border border-pine bg-forest-surface px-2.5 text-xs font-semibold text-light transition-colors hover:border-mint hover:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest sm:min-h-8"
             >
               {anchor.label}
             </Link>

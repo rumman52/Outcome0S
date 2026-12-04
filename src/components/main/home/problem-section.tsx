@@ -51,12 +51,12 @@ export function ProblemSection({
               {comparison.eyebrow}
             </p>
 
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-col gap-0.5">
                 <span className="text-xs text-sage-border">
                   {comparison.kpiLabel}
                 </span>
-                <span className="font-heading text-4xl font-semibold tracking-[-0.04em] tabular-nums text-light sm:text-[2.8125rem] sm:leading-[3.125rem]">
+                <span className="font-heading text-3xl font-semibold tracking-[-0.04em] tabular-nums text-light sm:text-[2.8125rem] sm:leading-[3.125rem]">
                   {comparison.kpiValueBdt}
                 </span>
               </div>

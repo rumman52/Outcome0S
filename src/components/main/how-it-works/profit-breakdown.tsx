@@ -19,7 +19,7 @@ export function ProfitBreakdown() {
             </p>
             <h2
               id="stage-5-heading"
-              className="font-heading text-3xl font-semibold tracking-[-0.03em] text-light sm:text-4xl lg:leading-[1.12]"
+              className="font-heading text-3xl font-semibold tracking-[-0.03em] text-light sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
             >
               {stage5.title}
             </h2>
@@ -27,7 +27,7 @@ export function ProfitBreakdown() {
               {stage5.description}
             </p>
 
-            <div className="mt-2 grid grid-cols-2 gap-3 rounded-[0.875rem] border border-pine bg-forest-surface p-4">
+            <div className="mt-2 grid grid-cols-1 gap-3 rounded-[0.875rem] border border-pine bg-forest-surface p-4 sm:grid-cols-2">
               <div>
                 <p className="text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-sage-border">
                   Platform Reported ROAS
@@ -71,10 +71,10 @@ export function ProfitBreakdown() {
                       : "bg-forest/50",
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={cn(
-                        "text-sm font-semibold",
+                        "min-w-0 text-sm font-semibold",
                         row.kind === "net" ? "text-mint" : "text-light",
                       )}
                     >
@@ -82,7 +82,7 @@ export function ProfitBreakdown() {
                     </span>
                     <span
                       className={cn(
-                        "font-mono text-sm font-semibold tabular-nums",
+                        "shrink-0 font-mono text-sm font-semibold tabular-nums",
                         row.kind === "net" && "text-lime",
                         row.kind === "positive" && "text-mint",
                         row.kind === "deduction" && "text-sage-border",

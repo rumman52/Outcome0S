@@ -30,21 +30,21 @@ export function DataSourceTabs() {
           >
             <TabsTrigger
               value="csv"
-              className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light"
+              className="min-h-10 gap-1.5 py-2 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light sm:min-h-8"
             >
               <FileSpreadsheet className="size-3.5" aria-hidden="true" />
               CSV Import
             </TabsTrigger>
             <TabsTrigger
               value="demo"
-              className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light"
+              className="min-h-10 gap-1.5 py-2 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light sm:min-h-8"
             >
               <Database className="size-3.5" aria-hidden="true" />
               Demo Workspace
             </TabsTrigger>
             <TabsTrigger
               value="connectors"
-              className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light"
+              className="min-h-10 gap-1.5 py-2 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light sm:min-h-8"
             >
               <Plug className="size-3.5" aria-hidden="true" />
               Connectors
@@ -72,25 +72,27 @@ export function DataSourceTabs() {
       <CardContent>
         {activeMode === "csv" && (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[24rem] text-left text-xs">
               <thead>
                 <tr className="border-b border-border text-[0.6875rem] uppercase tracking-[0.06em] text-muted-foreground">
-                  <th className="pb-2 font-semibold">Order</th>
-                  <th className="pb-2 font-semibold">Zone</th>
-                  <th className="pb-2 font-semibold">Courier</th>
+                  <th className="pb-2 pr-3 font-semibold">Order</th>
+                  <th className="pb-2 pr-3 font-semibold">Zone</th>
+                  <th className="pb-2 pr-3 font-semibold">Courier</th>
                   <th className="pb-2 text-right font-semibold">COD (BDT)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {INGEST_MODES_MOCK[0]?.csvRows?.map((row) => (
                   <tr key={row.orderId}>
-                    <td className="py-2.5 font-mono font-semibold text-foreground">
+                    <td className="py-2.5 pr-3 font-mono font-semibold text-foreground">
                       {row.orderId}
                     </td>
-                    <td className="py-2.5 text-muted-foreground">
+                    <td className="py-2.5 pr-3 text-muted-foreground">
                       {row.customerZone}
                     </td>
-                    <td className="py-2.5 text-foreground">{row.courier}</td>
+                    <td className="py-2.5 pr-3 text-foreground">
+                      {row.courier}
+                    </td>
                     <td className="py-2.5 text-right font-semibold tabular-nums text-foreground">
                       {row.codAmount}
                     </td>
@@ -102,7 +104,7 @@ export function DataSourceTabs() {
         )}
 
         {activeMode === "demo" && (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {INGEST_MODES_MOCK[1]?.demoMetrics?.map((metric) => (
               <div
                 key={metric.label}

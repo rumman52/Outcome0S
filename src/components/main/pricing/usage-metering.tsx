@@ -30,7 +30,7 @@ export function UsageMetering() {
           <Badge variant="elevated">Workspace & AI Metering</Badge>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {PRICING_USAGE_CONCEPTS_MOCK.map((concept) => (
             <article
               key={concept.id}

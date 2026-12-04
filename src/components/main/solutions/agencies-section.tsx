@@ -24,7 +24,7 @@ export function AgenciesSection({
     >
       <div className="container">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="order-2 lg:order-1 lg:col-span-7">
+          <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
             <Card className="gap-0 bg-card shadow-none">
               <CardHeader className="border-b border-border pb-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">

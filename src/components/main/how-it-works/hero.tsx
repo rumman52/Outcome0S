@@ -1,8 +1,7 @@
 import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { HOW_IT_WORKS_HERO_COPY } from "@/constants/how-it-works.constant";
-import { cn } from "@/lib/utils";
 
 export function HowItWorksHero() {
   const copy = HOW_IT_WORKS_HERO_COPY;
@@ -32,24 +31,22 @@ export function HowItWorksHero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
+              <LinkButton
                 href={copy.primaryCta.href}
-                className={cn(
-                  buttonVariants({ variant: "accent", size: "lg" }),
-                  "focus-visible:border-mint focus-visible:ring-mint/80",
-                )}
+                variant="accent"
+                size="lg"
+                className="focus-visible:border-mint focus-visible:ring-mint/80"
               >
                 {copy.primaryCta.label}
-              </Link>
-              <Link
+              </LinkButton>
+              <LinkButton
                 href={copy.secondaryCta.href}
-                className={cn(
-                  buttonVariants({ variant: "outline-dark", size: "lg" }),
-                  "focus-visible:border-mint focus-visible:ring-mint/80",
-                )}
+                variant="outline-dark"
+                size="lg"
+                className="focus-visible:border-mint focus-visible:ring-mint/80"
               >
                 {copy.secondaryCta.label}
-              </Link>
+              </LinkButton>
             </div>
 
             <nav
@@ -60,7 +57,7 @@ export function HowItWorksHero() {
                 <Link
                   key={anchor.id}
                   href={anchor.href}
-                  className="inline-flex h-8 items-center rounded-md border border-pine bg-forest-surface px-2.5 text-xs font-semibold text-light transition-colors hover:border-mint hover:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+                  className="inline-flex min-h-10 items-center rounded-md border border-pine bg-forest-surface px-2.5 text-xs font-semibold text-light transition-colors hover:border-mint hover:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest sm:min-h-8"
                 >
                   {anchor.label}
                 </Link>
@@ -90,7 +87,7 @@ export function HowItWorksHero() {
                   key={item.id}
                   className="flex flex-col gap-1 py-3.5 first:pt-1 last:pb-1"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-light">
                       {item.phase}
                     </span>

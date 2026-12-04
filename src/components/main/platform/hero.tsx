@@ -1,9 +1,6 @@
-import Link from "next/link";
-
 import { EvidenceCard } from "@/components/main/platform/evidence-card";
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { PLATFORM_HERO_COPY } from "@/constants/platform.constant";
-import { cn } from "@/lib/utils";
 import { PLATFORM_EVIDENCE_PREVIEW_MOCK } from "@/mocks/platform.mock";
 
 import type { PlatformHeroProps } from "@/types/platform.type";
@@ -16,18 +13,18 @@ export function PlatformHero({
     <section
       id="platform"
       aria-labelledby="platform-hero-heading"
-      className="w-full bg-forest py-16 lg:py-21"
+      className="w-full bg-forest py-16 lg:py-20"
     >
       <div className="container">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-6">
-          <div className="flex flex-col items-start gap-4.25">
+          <div className="flex flex-col items-start gap-4">
             <p className="text-[0.6875rem] leading-4 font-bold tracking-widest uppercase text-mint">
               {copy.eyebrow}
             </p>
 
             <h1
               id="platform-hero-heading"
-              className="font-heading text-4xl leading-[1.08] font-semibold tracking-[-0.052em] text-light sm:text-5xl lg:text-[4.3125rem] lg:leading-[1.116]"
+              className="font-heading text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-light sm:text-5xl lg:text-[4.25rem] lg:leading-[1.1]"
             >
               {copy.headline}
             </h1>
@@ -36,15 +33,14 @@ export function PlatformHero({
               {copy.description}
             </p>
 
-            <Link
+            <LinkButton
               href={copy.ctaHref}
-              className={cn(
-                buttonVariants({ variant: "accent", size: "lg" }),
-                "focus-visible:border-mint focus-visible:ring-mint/80",
-              )}
+              variant="accent"
+              size="lg"
+              className="focus-visible:border-mint focus-visible:ring-mint/80"
             >
               {copy.ctaLabel}
-            </Link>
+            </LinkButton>
           </div>
 
           <EvidenceCard record={record} />
