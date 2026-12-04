@@ -89,6 +89,10 @@
 - **Components (`src/components/dashboard/products/`):** `ProductsWorkspace`, `ProductsSyncBar`, `ProductsKpiStrip`, `ProductsToolbar`, `ProductsTable`, `ProductsMobileList`, `ProductsEmptyState`, `ProductDetailSheet`, `ProductSyncDialog`.
 - **Features:** Storefront-synced catalog (`Shopify` / `WooCommerce` primary-source strip + `CSV Import`), 4 BDT KPI cards, search + status tabs + source/category filters, responsive table/mobile cards with pagination (`5` per page) and empty state, interactive `ProductDetailSheet` with live simulated COGS editor, courier delivery/RTO breakdown (`Steadfast`, `Pathao`, `RedX`), and simulated storefront sync / CSV COGS import dialogs.
 
+### Orders (`/dashboard/orders`)
+- **Entry:** `src/app/(dashboard)/dashboard/orders/page.tsx`; components in `src/components/dashboard/orders/`, with fictional orders linked to the verification ledger in `src/mocks/orders.mock.ts`.
+- **Features:** Compact order summaries, fulfillment tabs, search, channel, courier, payment and date filters, sorting, table density, shared tabs and filters, responsive mobile order cards, pagination, and a responsive detail sheet with COD and evidence history. Import and export are explicitly unavailable in the static demo.
+
 ### Verification Ledger (`/dashboard/outcomes`)
 - **Entry:** `src/app/(dashboard)/dashboard/outcomes/page.tsx`; components in `src/components/dashboard/outcomes/`, with fictional records in `src/mocks/outcomes.mock.ts`.
 - **Features:** status summaries, search and filters, a responsive paginated ledger table, and an evidence inspection sheet with rule version, missing/conflicting evidence, attribution caveat, and audit history. Examples reuse Overview order references and values. Prototype only; no verification engine.

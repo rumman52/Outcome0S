@@ -77,3 +77,5 @@ Light-mode `:root` is active (`color-scheme: light`). Never hardcode repeated he
 Dashboard pages use `DashboardContent` and `DashboardPageHeader` in `src/components/dashboard/shell/`; Overview, Copilot and Products in `src/components/dashboard/` provide the current dashboard visual reference. The verification ledger uses compact status summaries and an evidence inspection sheet.
 
 - **Table pagination:** `TablePagination` in `src/components/shared/common/table-pagination.tsx` provides the shared responsive range and previous/next controls used by Products and the Verification Ledger.
+
+- **Filter select:** `FilterSelect` in `src/components/shared/common/filter-select.tsx` composes the shared select primitive for compact dashboard filters.
