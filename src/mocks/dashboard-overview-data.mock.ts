@@ -20,7 +20,7 @@ export const BASE_30D_SNAPSHOT: OverviewSnapshot = {
       id: "profit",
       label: "Contribution Profit",
       value: "৳5,25,000",
-      delta: "23.1% net margin",
+      delta: "23.1% contrib. margin",
       deltaTone: "positive",
       contextLine: "After COGS, COD fees & ad spend",
       subValue: "COGS & logistics: ৳13,38,000",

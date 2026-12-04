@@ -17,11 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { ProductProfitRow } from "@/types/dashboard-overview.type";
-
-type ProductProfitabilityCardProps = {
-  products: readonly ProductProfitRow[];
-};
+import type { ProductProfitabilityCardProps } from "@/types/dashboard-overview.type";
 
 export function ProductProfitabilityCard({
   products,

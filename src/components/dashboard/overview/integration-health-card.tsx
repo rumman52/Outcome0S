@@ -13,15 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type {
-  IntegrationFreshnessItem,
-  MissingEvidenceWarning,
-} from "@/types/dashboard-overview.type";
-
-type IntegrationHealthCardProps = {
-  integrations: readonly IntegrationFreshnessItem[];
-  warnings: readonly MissingEvidenceWarning[];
-};
+import type { IntegrationHealthCardProps } from "@/types/dashboard-overview.type";
 
 export function IntegrationHealthCard({
   integrations,

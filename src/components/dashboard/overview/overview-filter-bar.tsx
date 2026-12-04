@@ -16,16 +16,9 @@ import {
   OVERVIEW_SOURCE_OPTIONS,
 } from "@/mocks/dashboard-overview.mock";
 import type {
-  OverviewDateRange,
+  OverviewFilterBarProps,
   OverviewSourceFilter,
 } from "@/types/dashboard-overview.type";
-
-type OverviewFilterBarProps = {
-  dateRange: OverviewDateRange;
-  source: OverviewSourceFilter;
-  onDateRangeChange: (value: OverviewDateRange) => void;
-  onSourceChange: (value: OverviewSourceFilter) => void;
-};
 
 export function OverviewFilterBar({
   dateRange,

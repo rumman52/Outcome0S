@@ -9,11 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { RecentVerifiedOutcome } from "@/types/dashboard-overview.type";
-
-type RecentOutcomesCardProps = {
-  outcomes: readonly RecentVerifiedOutcome[];
-};
+import type { RecentOutcomesCardProps } from "@/types/dashboard-overview.type";
 
 const OUTCOME_STATUS_LABEL = {
   verified: "Verified",
