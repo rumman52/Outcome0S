@@ -11,7 +11,7 @@
 **Current Phase:** AetherMind 2026 Preliminary Static Frontend Prototype (until **December 11, 2026, 12:00 PM UTC+6**). Wait for explicit authorization after that date before starting functional/backend development.
 
 - **Allowed:** Static frontend pages, landing/auth/onboarding/dashboard UI, client-side prototype interactions, navigation/routing, clearly labeled mock data (`BDT` for Bangladeshi demos), static charts/tables, responsive WCAG 2.2 AA layouts, and frontend-only Cloudflare deployment.
-- **Prohibited:** Backend services, Server Actions with business logic, functional API routes, database schemas/migrations/connections (Neon/Drizzle/Hyperdrive), Better Auth or real auth, external provider APIs, webhooks, Workers AI / LLM calls, runtime AI agents, Durable Objects, Queues, Workflows, Cron automation, R2/KV business data, or reusing previous application code.
+- **Prohibited:** Backend services, real backend business logic, functional API routes, database schemas/migrations/connections (Neon/Drizzle/Hyperdrive), Better Auth or real auth, external provider APIs, webhooks, Workers AI / LLM calls, runtime AI agents, Durable Objects, Queues, Workflows, Cron automation, R2/KV business data, or reusing previous application code.
 
 ## Current Frontend Stack
 
@@ -38,3 +38,5 @@
 3. `src/hooks/use-<name>.ts` / `src/stores/<name>.store.ts` — only when shared client logic/state is genuinely needed
 4. `src/components/{main,auth,dashboard}/<page>/<name>.tsx` (or `src/components/shared/common/<name>.tsx`) — single-responsibility components, `"use client"` on deepest leaf
 5. `src/app/.../page.tsx` — thin route entry composing components
+
+`src/actions/` may contain prototype-only form flow and validation, including existing simulated Server Actions. Do not make API calls, implement real authentication or persistence, or add backend business logic.

@@ -21,6 +21,7 @@ src/
 │   ├── onboarding/             # Guided onboarding wizard components
 │   └── dashboard/              # Dashboard feature components (create when implementing)
 │
+├── actions/                    # Prototype-only form flow and validation; no API calls or persistence
 ├── hooks/                      # Reusable React hooks (use-*.ts)
 ├── stores/                     # Client-side Zustand stores (<name>.store.ts), only when needed
 ├── types/                      # Centralized types & component prop types (<name>.type.ts)
@@ -35,8 +36,10 @@ src/
 Do **not** create or scaffold:
 
 - `db/`, `database/`, `schema/`, `migrations/`, `repositories/`
-- Backend `services/` or backend `actions/`
+- Backend `services/` or backend business logic
 - Functional `app/api/` routes
 - Backend authentication, runtime AI agent, queue, or workflow directories
 
 *(Note: `.agents/agents/` is an IDE agent-configuration directory, not application code.)*
+
+`src/actions/` may contain prototype-only form flow and validation, including existing simulated Server Actions. Do not make API calls, implement real authentication or persistence, or add backend business logic.

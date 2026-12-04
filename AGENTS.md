@@ -8,7 +8,8 @@ Authoritative AI development entry point for the **OutcomeOS** frontend reposito
 2. Read every file in `.agents/rules/` — these are non-negotiable project standards.
 3. Read the persistent context docs in `docs/` (`PROJECT_CONTEXT.md`, `DESIGN_SYSTEM.md`, `DEVELOPMENT_PROGRESS.md`, `ROUTE_MAP.md`) to recover visual tokens, completed routes, and remaining roadmap.
 4. Check the Skill Routing Table below. If a skill matches the task, read its `SKILL.md` before acting.
-5. Only then plan or write code.
+5. Inspect existing components and design tokens, the current Git branch and working tree; follow the branch workflow below before implementation.
+6. Implement only the requested scope, verify code and rendered layouts as appropriate, update progress and route docs, and provide a final implementation report.
 
 If a rule and a skill conflict, **`.agents/rules/` win**.
 
@@ -29,7 +30,7 @@ If a rule and a skill conflict, **`.agents/rules/` win**.
 - **Event & Phase:** AetherMind 2026 Hackathon (3-member team) — **Preliminary Static Frontend Prototype**.
 - **Restriction Window:** Until **December 11, 2026, 12:00 PM Bangladesh Time (UTC+6)**, and continuing until explicit project-phase authorization is given after that date.
 - **Allowed:** Static frontend pages, landing/auth/onboarding/dashboard UI, client-side prototype interactions, navigation/routing, clearly labeled mock business data (`BDT` currency for Bangladeshi demos), static charts/tables, responsive WCAG 2.2 AA layouts, and frontend-only Cloudflare deployment.
-- **Prohibited:** Functional backend code, Server Actions with business logic, functional API routes, DB schemas/migrations/connections (Neon/Drizzle/Hyperdrive), Better Auth or real auth, external provider APIs, webhooks, Workers AI / LLM calls, runtime AI agents, Durable Objects, Queues, Workflows, Cron automation, R2/KV business data, fake API fetches, or reusing code from previous projects.
+- **Prohibited:** Functional backend code, real backend business logic, functional API routes, DB schemas/migrations/connections (Neon/Drizzle/Hyperdrive), Better Auth or real auth, external provider APIs, webhooks, Workers AI / LLM calls, runtime AI agents, Durable Objects, Queues, Workflows, Cron automation, R2/KV business data, API calls (including fake fetches), or reusing code from previous projects.
 - **Planned Production Architecture (future only — do NOT install or scaffold):** Cloudflare Workers, Hono, Neon PostgreSQL, Drizzle ORM, Hyperdrive, Better Auth, Cloudflare Agents SDK, Workers AI, Vercel AI SDK, Cloudflare AI Gateway, Durable Objects, Workflows, Queues, Cron Triggers, R2, KV, and external platform integrations (Meta Ads, Messenger, Instagram, WhatsApp Business, Google Ads, GA, Shopify, WooCommerce, Steadfast, Pathao, RedX, payment providers, CSV/spreadsheets).
 
 ---
@@ -44,7 +45,7 @@ If a rule and a skill conflict, **`.agents/rules/` win**.
 
 ## 4. Folder Architecture & Rules Index
 
-Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `components/shared/common/`, `components/{main,auth,dashboard}/`, `hooks/`, `stores/`, `types/`, `validators/`, `constants/`, `mocks/`, `lib/`). Never create `db/`, `services/`, `actions/`, functional `app/api/`, or duplicate root `app/`.
+Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `components/shared/common/`, `components/{main,auth,dashboard}/`, `hooks/`, `stores/`, `types/`, `validators/`, `constants/`, `mocks/`, `lib/`, `actions/`). `src/actions/` may contain prototype-only form flow and validation, including the existing simulated Server Actions. Do not add API calls, real authentication, persistence, or backend business logic there. Never create `db/`, backend `services/`, functional `app/api/`, or duplicate root `app/`.
 
 | Rule File | Governs |
 | --- | --- |
@@ -57,6 +58,7 @@ Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `comp
 | `.agents/rules/09-components.md` | 250-line max, 1 component/file, `"use client"` on leaf, WCAG 2.2 AA, BDT mocks |
 | `.agents/rules/10-imports-exports.md` | Named exports (App Router default exception), `@/` alias only |
 | `.agents/rules/11-error-formatting-env.md` | Error states, formatting, comments ("why"), public-repo hygiene |
+| `.agents/rules/12-git-workflow.md` | Branch safety and manual Git workflow |
 
 ### Project Memory & Context Docs (`docs/`)
 
@@ -79,7 +81,7 @@ Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `comp
 - Use the shared `.container` utility in `src/app/globals.css` instead of repeating `max-w-*` wrappers, and use `rem` units (or Tailwind scales) instead of hardcoded `px` values.
 - Named `function` declarations everywhere; `export default` only on App Router special files (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`).
 - Strict TypeScript: no `any`, no `@ts-ignore`, prefer `unknown` + `is` type guards.
-- Design tokens live in `src/app/globals.css` (light-mode active: `#17251E` ink/primary button color, `#101F19` forest hover/dark surface, `#F6F9F5` light background, `#52645A` muted, `#DCE8DE` border, `#20B981` green, `#BDF3D8` mint, `#D7F4A8` lime/accent; `Geist, -apple-system, Helvetica, Noto Sans Bengali, sans-serif`). Never hardcode repeated colors in components.
+- Design tokens live in `src/app/globals.css` (light-mode active: `#17251E` ink/primary button color, `#101F19` forest hover/dark surface, `#F6F9F5` light background, `#52645A` muted, `#DCE8DE` border, `#20B981` green, `#BDF3D8` mint, `#8CE383` lime/accent; `Geist, -apple-system, Helvetica, Noto Sans Bengali, sans-serif`). Never hardcode repeated colors in components.
 
 ---
 
@@ -117,7 +119,10 @@ Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `comp
 
 ## 7. Git Workflow & Verification
 
-- **Branches:** `main` (stable deployment), `development` (shared integration), `feat/*`, `fix/*`, `refactor/*`, `chore/*`, `docs/*`. Never modify directly on `main`.
+- **Branches:** `main` is stable production; `development` is shared integration. Use `feat/*` for pages and features, `fix/*` for fixes, `refactor/*` for refactoring, `chore/*` for maintenance, and `docs/*` for documentation.
+- **Before a new feature:** inspect the current branch and working tree, check for an appropriate existing branch, fetch the remote state, and ensure the branch is based on current `development`. Create or reuse a descriptive feature branch; never implement new features on `main` or `development` or branch from an unrelated feature. Reuse the same branch for related follow-up work; do not branch for every small component.
+- **Safety:** do not switch if uncommitted work would be mixed or overwritten. Stop and report unrelated changes, or a missing, divergent, or unsynchronizable `development`. Never discard work, force-push, rewrite history, or alter authors or timestamps.
+- **Final report:** include current branch, base branch, changes and files created/modified/deleted, actual verification, a suggested conventional commit, and a suggested PR title and description targeting `development`.
 - **Manual Git Policy:** Do not automatically commit, push, merge, open PRs, rewrite history, or reset.
 - **Required Checks:**
 

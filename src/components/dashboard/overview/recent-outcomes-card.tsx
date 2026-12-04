@@ -39,6 +39,11 @@ export function RecentOutcomesCard({ outcomes }: RecentOutcomesCardProps) {
       </CardHeader>
 
       <CardContent>
+        {outcomes.length === 0 && (
+          <p className="py-4 text-sm text-muted-foreground">
+            No outcomes for this source.
+          </p>
+        )}
         <ul className="divide-y divide-border/70">
           {outcomes.map((item) => (
             <li

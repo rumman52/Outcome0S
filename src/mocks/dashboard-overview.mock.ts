@@ -143,7 +143,7 @@ export function getOverviewSnapshot(
     adSpend > 0 ? `${(placedAmount / adSpend).toFixed(2)}x` : "Organic";
 
   const filteredCampaigns =
-    source === "all" || source === "organic"
+    source === "all"
       ? BASE_30D_SNAPSHOT.campaigns
       : BASE_30D_SNAPSHOT.campaigns.filter((c) => c.source === source);
 
@@ -228,9 +228,6 @@ export function getOverviewSnapshot(
       leakagePreventedBdt: scaleCurrencyBdt(placedAmount - verifiedAmount),
     },
     campaigns: filteredCampaigns,
-    recentOutcomes:
-      filteredOutcomes.length > 0
-        ? filteredOutcomes
-        : BASE_30D_SNAPSHOT.recentOutcomes,
+    recentOutcomes: filteredOutcomes,
   };
 }

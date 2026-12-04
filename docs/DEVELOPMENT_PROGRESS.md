@@ -89,6 +89,10 @@
 - **Components (`src/components/dashboard/products/`):** `ProductsWorkspace`, `ProductsSyncBar`, `ProductsKpiStrip`, `ProductsToolbar`, `ProductsTable`, `ProductsMobileList`, `ProductsEmptyState`, `ProductDetailSheet`, `ProductSyncDialog`.
 - **Features:** Storefront-synced catalog (`Shopify` / `WooCommerce` primary-source strip + `CSV Import`), 4 BDT KPI cards, search + status tabs + source/category filters, responsive table/mobile cards with pagination (`5` per page) and empty state, interactive `ProductDetailSheet` with live simulated COGS editor, courier delivery/RTO breakdown (`Steadfast`, `Pathao`, `RedX`), and simulated storefront sync / CSV COGS import dialogs.
 
+### Verification Ledger (`/dashboard/outcomes`)
+- **Entry:** `src/app/(dashboard)/dashboard/outcomes/page.tsx`; components in `src/components/dashboard/outcomes/`, with fictional records in `src/mocks/outcomes.mock.ts`.
+- **Features:** status summaries, search and filters, a responsive paginated ledger table, and an evidence inspection sheet with rule version, missing/conflicting evidence, attribution caveat, and audit history. Examples reuse Overview order references and values. Prototype only; no verification engine.
+
 ---
 
 ## 2. Key Decisions Made
@@ -98,7 +102,7 @@
 3. **Zero Extra Dependencies for Mini Charts:** Built the Solutions outcome breakdown bar using semantic CSS/Tailwind tokens (`bg-emerald`, `bg-lime`, `bg-destructive/80`) instead of adding a charting library prematurely.
 4. **Known Minor Items:**
    - `ProblemSection` (`src/components/main/home/problem-section.tsx`) and `PlatformHeroSection` both use `id="platform"` on their respective pages; left untouched per "do not redesign Landing or Platform" rule.
-   - `NAV_AUTH_LINKS.signIn` (`/login`) is linked in `Navbar` and `Footer` and awaits the `(auth)` implementation phase.
+   - Authentication routes are prototype interfaces only; they do not perform real authentication.
 
 ---
 
@@ -113,9 +117,13 @@
 
 ## 4. Remaining Implementation Roadmap (Static Prototype)
 
-1. **Dashboard Shell & Overview (`/dashboard`):** Collapsible sidebar, workspace switcher, `BDT` profit reconciliation overview.
-3. **Outcome Verification Ledger (`/dashboard/outcomes`):** Filterable table (`Verified` / `Pending` / `Rejected`) + `Sheet` evidence drawer.
 4. **Campaigns & Attribution (`/dashboard/campaigns`):** Ad spend (`BDT`), reported vs. verified ROAS, contribution margin.
 5. **Growth Studio (`/dashboard/growth-studio`) & Rules (`/dashboard/rules`):** Plan -> Approve -> Measure prototype and rule-version inspector.
 6. **Integrations (`/dashboard/integrations`) & Settings (`/dashboard/settings`):** Mock Meta/Shopify/Steadfast/Pathao/RedX cards and team/billing views.
 
+
+
+
+## Dashboard consistency
+
+Workspace selection is limited to the available Dhaka Thread dataset. Source filters show only matching records. Planned dashboard sections show an availability message.
