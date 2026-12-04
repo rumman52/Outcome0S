@@ -1,5 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 
+import {
+  ToolBrandIcon,
+  resolveBrandIdFromProvider,
+} from "@/components/shared/common/tool-brand-icon";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import {
@@ -17,11 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { CampaignComparisonRow } from "@/types/dashboard-overview.type";
-
-type CampaignComparisonCardProps = {
-  campaigns: readonly CampaignComparisonRow[];
-};
+import type { CampaignComparisonCardProps } from "@/types/dashboard-overview.type";
 
 const RECOMMENDATION_BADGE = {
   Scale: "verified",
@@ -60,7 +60,11 @@ export function CampaignComparisonCard({
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-semibold text-ink">{campaign.name}</p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                    <ToolBrandIcon
+                      brand={resolveBrandIdFromProvider(campaign.channelLabel)}
+                      className="size-3"
+                    />
                     {campaign.channelLabel} ·{" "}
                     <span className="tabular-nums">
                       {campaign.placedOrders} orders
@@ -98,7 +102,7 @@ export function CampaignComparisonCard({
                 </div>
                 <div>
                   <p className="text-[11px] text-muted-foreground">
-                    Net Profit
+                    Contribution
                   </p>
                   <p className="font-semibold text-ink tabular-nums">
                     {campaign.contributionProfitBdt}
@@ -118,7 +122,7 @@ export function CampaignComparisonCard({
                 <TableHead className="text-right">Deliv.</TableHead>
                 <TableHead className="text-right">Rep. ROAS</TableHead>
                 <TableHead className="text-right">Ver. ROAS</TableHead>
-                <TableHead className="text-right">Net Profit</TableHead>
+                <TableHead className="text-right">Contribution</TableHead>
                 <TableHead className="text-right">Signal</TableHead>
               </TableRow>
             </TableHeader>
@@ -127,7 +131,13 @@ export function CampaignComparisonCard({
                 <TableRow key={campaign.id}>
                   <TableCell>
                     <p className="font-medium text-ink">{campaign.name}</p>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                      <ToolBrandIcon
+                        brand={resolveBrandIdFromProvider(
+                          campaign.channelLabel,
+                        )}
+                        className="size-3"
+                      />
                       {campaign.channelLabel} ·{" "}
                       <span className="tabular-nums">
                         {campaign.placedOrders} orders

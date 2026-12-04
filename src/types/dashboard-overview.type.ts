@@ -113,3 +113,50 @@ export type OverviewSnapshot = {
   aiInsight: AiGrowthInsight;
   recentOutcomes: readonly RecentVerifiedOutcome[];
 };
+
+export type OverviewKpiGridProps = {
+  kpis: readonly OverviewKpiMetric[];
+  trends: readonly OverviewTrendPoint[];
+};
+
+export type ContributionProfitHeroCardProps = {
+  metric: OverviewKpiMetric;
+  trends: readonly OverviewTrendPoint[];
+};
+
+export type OverviewFilterBarProps = {
+  dateRange: OverviewDateRange;
+  source: OverviewSourceFilter;
+  onDateRangeChange: (value: OverviewDateRange) => void;
+  onSourceChange: (value: OverviewSourceFilter) => void;
+};
+
+export type RevenueProfitChartProps = {
+  trends: readonly OverviewTrendPoint[];
+};
+
+export type VerificationFunnelCardProps = {
+  stages: readonly VerificationFunnelStage[];
+  deliveryHealth: DeliveryHealthSummary;
+};
+
+export type AiGrowthInsightCardProps = {
+  insight: AiGrowthInsight;
+};
+
+export type CampaignComparisonCardProps = {
+  campaigns: readonly CampaignComparisonRow[];
+};
+
+export type ProductProfitabilityCardProps = {
+  products: readonly ProductProfitRow[];
+};
+
+export type RecentOutcomesCardProps = {
+  outcomes: readonly RecentVerifiedOutcome[];
+};
+
+export type IntegrationHealthCardProps = {
+  integrations: readonly IntegrationFreshnessItem[];
+  warnings: readonly MissingEvidenceWarning[];
+};

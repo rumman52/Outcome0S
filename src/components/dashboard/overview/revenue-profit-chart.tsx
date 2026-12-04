@@ -17,21 +17,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { OverviewTrendPoint } from "@/types/dashboard-overview.type";
-
-type RevenueProfitChartProps = {
-  trends: readonly OverviewTrendPoint[];
-};
-
-function formatAxisBdt(value: number): string {
-  if (value === 0) return "৳0";
-  if (value >= 100000) return `৳${(value / 100000).toFixed(1)}L`;
-  return `৳${Math.round(value / 1000)}k`;
-}
-
-function formatTooltipBdt(value: number): string {
-  return `৳${value.toLocaleString("en-IN")}`;
-}
+import { formatAxisBdt, formatTooltipBdt } from "@/lib/dashboard-overview.util";
+import type { RevenueProfitChartProps } from "@/types/dashboard-overview.type";
 
 export function RevenueProfitChart({ trends }: RevenueProfitChartProps) {
   const chartData = trends.map((point) => ({ ...point }));
@@ -45,8 +32,8 @@ export function RevenueProfitChart({ trends }: RevenueProfitChartProps) {
             Revenue &amp; Contribution Profit Trend
           </CardTitle>
           <CardDescription>
-            Compares gross placed orders against courier-collected revenue and
-            net profit.
+            Gross placed orders vs. courier-collected revenue and contribution
+            profit (before fixed overhead).
           </CardDescription>
         </div>
 
@@ -77,14 +64,15 @@ export function RevenueProfitChart({ trends }: RevenueProfitChartProps) {
 
       <CardContent className="flex flex-col gap-3">
         <div
-          className="h-56 w-full rounded-xl border border-border bg-background/60 p-3"
+          className="h-60 w-full rounded-xl border border-border bg-background/60 p-3"
           aria-label="Revenue and contribution profit bar chart"
         >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}
               margin={{ top: 8, right: 8, left: -12, bottom: 0 }}
-              barGap={4}
+              barGap={5}
+              barCategoryGap="22%"
             >
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -104,7 +92,7 @@ export function RevenueProfitChart({ trends }: RevenueProfitChartProps) {
                 tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
               />
               <Tooltip
-                cursor={{ fill: "var(--secondary)", opacity: 0.55 }}
+                cursor={{ fill: "var(--secondary)", opacity: 0.5 }}
                 formatter={(value, name) => {
                   const numeric =
                     typeof value === "number" ? value : Number(value);
@@ -129,29 +117,29 @@ export function RevenueProfitChart({ trends }: RevenueProfitChartProps) {
               <Bar
                 dataKey="placedRevenue"
                 fill="var(--border)"
-                radius={[4, 4, 0, 0]}
-                maxBarSize={24}
+                radius={[5, 5, 0, 0]}
+                maxBarSize={22}
               />
               <Bar
                 dataKey="verifiedRevenue"
                 fill="var(--chart-1)"
-                radius={[4, 4, 0, 0]}
-                maxBarSize={24}
+                radius={[5, 5, 0, 0]}
+                maxBarSize={22}
               />
               <Bar
                 dataKey="contributionProfit"
                 fill="var(--chart-2)"
-                radius={[4, 4, 0, 0]}
-                maxBarSize={24}
+                radius={[5, 5, 0, 0]}
+                maxBarSize={22}
               />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         {latest ? (
-          <div className="grid grid-cols-3 gap-2 rounded-lg bg-secondary/70 px-3 py-2 text-xs">
+          <div className="grid grid-cols-1 gap-2 rounded-xl border border-border/80 bg-secondary/55 px-3 py-2.5 text-xs sm:grid-cols-3">
             <div>
-              <p className="text-muted-foreground">
+              <p className="text-[11px] text-muted-foreground">
                 Latest Placed ({latest.label})
               </p>
               <p className="font-semibold text-ink tabular-nums">
@@ -159,13 +147,17 @@ export function RevenueProfitChart({ trends }: RevenueProfitChartProps) {
               </p>
             </div>
             <div>
-              <p className="text-muted-foreground">Verified Collected</p>
+              <p className="text-[11px] text-muted-foreground">
+                Verified Collected
+              </p>
               <p className="font-semibold text-emerald tabular-nums">
                 {formatTooltipBdt(latest.verifiedRevenue)}
               </p>
             </div>
             <div>
-              <p className="text-muted-foreground">Net Contribution</p>
+              <p className="text-[11px] text-muted-foreground">
+                Contribution Profit
+              </p>
               <p className="font-semibold text-ink tabular-nums">
                 {formatTooltipBdt(latest.contributionProfit)}
               </p>

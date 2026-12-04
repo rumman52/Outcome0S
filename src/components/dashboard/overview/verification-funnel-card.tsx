@@ -6,15 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type {
-  DeliveryHealthSummary,
-  VerificationFunnelStage,
-} from "@/types/dashboard-overview.type";
-
-type VerificationFunnelCardProps = {
-  stages: readonly VerificationFunnelStage[];
-  deliveryHealth: DeliveryHealthSummary;
-};
+import type { VerificationFunnelCardProps } from "@/types/dashboard-overview.type";
 
 const STAGE_BAR_CLASS = {
   neutral: "bg-muted-foreground/35",
@@ -36,7 +28,8 @@ export function VerificationFunnelCard({
               Order Verification Funnel
             </CardTitle>
             <CardDescription>
-              How placed orders convert to collected cash and profit.
+              Order conversion to verified cash collection (not all paid orders
+              are individually profitable).
             </CardDescription>
           </div>
           <Badge variant="verified">

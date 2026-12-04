@@ -7,12 +7,12 @@ import { LinkButton } from "@/components/ui/button";
 
 export default function CopilotPage() {
   return (
-    <DashboardContent className="gap-3 py-4 lg:h-[calc(100dvh-3.5rem)] lg:flex-none lg:overflow-hidden">
+    <DashboardContent className="gap-3 py-3 sm:py-4 lg:h-[calc(100dvh-3.5rem)] lg:flex-none lg:overflow-hidden">
       <DashboardPageHeader
         title="AI Copilot"
         description="Diagnose profit leaks, audit courier RTOs, and review budget actions grounded in verified ledger data."
         actions={
-          <>
+          <div className="hidden items-center gap-2 sm:flex">
             <LinkButton href="/dashboard/outcomes" variant="outline" size="sm">
               Outcome Ledger
             </LinkButton>
@@ -24,7 +24,7 @@ export default function CopilotPage() {
               Growth Studio
               <ArrowRight className="size-3.5" aria-hidden="true" />
             </LinkButton>
-          </>
+          </div>
         }
       />
 

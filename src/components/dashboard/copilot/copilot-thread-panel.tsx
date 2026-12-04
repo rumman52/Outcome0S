@@ -23,8 +23,8 @@ export function CopilotThreadPanel({
 }: CopilotThreadPanelProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/70 px-4 py-2.5">
-        <div className="flex min-w-0 flex-col gap-0.5">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border bg-background/70 px-3.5 py-2.5 sm:px-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <div className="flex items-center gap-2">
             <h2 className="truncate font-heading text-sm font-semibold text-ink">
               {thread.title}
@@ -38,7 +38,7 @@ export function CopilotThreadPanel({
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 xl:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 xl:hidden">
           <Button
             type="button"
             variant="outline"
@@ -62,7 +62,7 @@ export function CopilotThreadPanel({
         </div>
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-border bg-muted/40 px-4 py-2">
+      <div className="hidden shrink-0 flex-wrap items-center gap-1.5 border-b border-border bg-muted/40 px-4 py-2 sm:flex">
         <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-muted-foreground">
           <ShieldCheck className="size-3 text-emerald" aria-hidden="true" />
           Grounded in:

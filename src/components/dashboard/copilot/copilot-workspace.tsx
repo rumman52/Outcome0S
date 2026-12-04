@@ -138,7 +138,9 @@ export function CopilotWorkspace() {
 
   function handleTriggerAction(action: CopilotNextAction) {
     if (action.intent === "open_draft") {
-      setMobileEvidenceOpen(true);
+      if (window.innerWidth < 1280) {
+        setMobileEvidenceOpen(true);
+      }
     } else if (action.intent === "ask_followup" && action.followUpPrompt) {
       handleSubmitPrompt(action.followUpPrompt);
     }
@@ -159,7 +161,7 @@ export function CopilotWorkspace() {
 
       <section
         aria-label="Active Copilot briefing"
-        className="flex min-h-[30rem] flex-col overflow-hidden rounded-2xl border border-border bg-card lg:min-h-0"
+        className="flex h-[calc(100dvh-11rem)] min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-border bg-card lg:h-auto lg:min-h-0"
       >
         <CopilotThreadPanel
           thread={activeThread}

@@ -7,11 +7,10 @@ import { LinkButton } from "@/components/ui/button";
 
 export default function DashboardPage() {
   return (
-    <DashboardContent>
+    <DashboardContent className="gap-5 py-5">
       <DashboardPageHeader
-        eyebrow="Financial Intelligence"
         title="Executive Overview"
-        description="Track verified cash-collected revenue, contribution profit, ad efficiency, and courier reconciliation across your active channels."
+        description="Verified cash-collected revenue, contribution profit, ad efficiency, and courier reconciliation."
         actions={
           <>
             <LinkButton href="/dashboard/outcomes" variant="outline" size="sm">

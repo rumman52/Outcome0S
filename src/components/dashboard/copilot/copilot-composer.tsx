@@ -29,8 +29,8 @@ export function CopilotComposer({
 
   return (
     <div className="flex shrink-0 flex-col gap-2 border-t border-border bg-card px-4 py-3">
-      <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-0.5 inline-flex items-center gap-1 text-[0.6875rem] font-medium text-muted-foreground">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+        <span className="mr-0.5 inline-flex shrink-0 items-center gap-1 text-[0.6875rem] font-medium text-muted-foreground">
           <Sparkles className="size-3 text-emerald" aria-hidden="true" />
           Quick checks:
         </span>
@@ -40,7 +40,7 @@ export function CopilotComposer({
             type="button"
             disabled={isAnalyzing}
             onClick={() => onSubmit(preset.prompt)}
-            className="rounded-full border border-border bg-background px-2.5 py-0.5 text-[0.6875rem] font-medium text-ink transition-colors hover:border-emerald/40 hover:bg-mint-soft/50 disabled:opacity-50"
+            className="shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-[0.6875rem] font-medium text-ink transition-colors hover:border-emerald/40 hover:bg-mint-soft/50 disabled:opacity-50"
           >
             {preset.label}
           </button>

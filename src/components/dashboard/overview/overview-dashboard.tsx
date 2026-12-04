@@ -36,7 +36,7 @@ export function OverviewDashboard() {
         onSourceChange={setSource}
       />
 
-      <OverviewKpiGrid kpis={snapshot.kpis} />
+      <OverviewKpiGrid kpis={snapshot.kpis} trends={snapshot.trends} />
 
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-7">
