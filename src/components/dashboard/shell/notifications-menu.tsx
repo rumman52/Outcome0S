@@ -10,7 +10,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -59,9 +58,7 @@ export function NotificationsMenu({
 
       <DropdownMenuContent align="end" className="w-80 sm:w-96">
         <div className="flex items-center justify-between px-2.5 py-1.5">
-          <DropdownMenuLabel className="p-0 text-xs font-semibold text-ink">
-            Notifications
-          </DropdownMenuLabel>
+          <span className="text-xs font-semibold text-ink">Notifications</span>
           {unreadCount > 0 ? (
             <button
               type="button"
