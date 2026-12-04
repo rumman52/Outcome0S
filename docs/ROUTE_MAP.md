@@ -28,6 +28,7 @@
 | `/dashboard/products` | `(dashboard)` | `src/app/(dashboard)/dashboard/products/page.tsx` | **Completed** — Storefront-synced Products catalog, BDT unit economics, COGS simulation, and detail drawer |
 | `/dashboard/analytics` | `(dashboard)` | `src/app/(dashboard)/dashboard/analytics/page.tsx` | **Completed** — Illustrative contribution report, filters, simulator and CSV export |
 | `/dashboard/campaigns` | `(dashboard)` | `src/app/(dashboard)/dashboard/campaigns/page.tsx` | **In progress** — Initial campaign comparison and session-only draft flow |
+| `/dashboard/growth-studio` | `(dashboard)` | `src/app/(dashboard)/dashboard/growth-studio/page.tsx` | **Completed** — Fictional research, strategy, creative and experiment planning workspace |
 | `/dashboard/inbox` | `(dashboard)` | `src/app/(dashboard)/dashboard/inbox/page.tsx` | **Completed** — Session-only unified conversation workspace and customer context |
 
 ---
@@ -44,7 +45,7 @@ The routes below are **not yet implemented**; planned dashboard destinations sho
 - `/dashboard/products` — Products & Margin Catalog (completed).
 - `/dashboard/campaigns` — Campaign & Attribution Performance (initial view in progress; trend, filters, detail and draft work remain).
 - `/dashboard/analytics` — Profit Analytics & Contribution Waterfall (completed prototype).
-- `/dashboard/growth-studio` — Growth Studio Prototype (Plan -> Approve spending limit -> Measure).
+- `/dashboard/growth-studio` — Growth Studio planning workspace (completed prototype).
 - `/dashboard/integrations` — Connected Channels & Couriers (mock status cards for Meta, Shopify/WooCommerce, Steadfast, Pathao, RedX, payment gateways).
 - `/dashboard/settings` — Workspace, Team Roles, and Performance Billing summary.
 
