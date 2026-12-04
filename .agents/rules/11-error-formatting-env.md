@@ -13,10 +13,11 @@
 - Never swallow errors silently (`catch {}`).
 - Provide clear UI loading, empty, error, and disabled states for client-side prototype interactions.
 
-## Formatting
+## Formatting & Linting
 
-- Use 2-space indentation, double quotes, semicolons, and trailing commas on multiline structures.
-- Remove all unused imports and variables; verify with `npm run typecheck`, `npm run lint`, and `npm run build` before finishing work.
+- Follow `.prettierrc` (`2-space` indentation, double quotes, semicolons, trailing commas on multiline structures, `80`-column print width) and `eslint.config.js` (`@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-config-prettier`).
+- `.vscode/settings.json` enables Prettier format-on-save and `source.fixAll.eslint`.
+- Remove all unused imports and variables; verify with `npm run format:check` (or `npm run format`), `npm run lint`, `npm run typecheck`, and `npm run build` before finishing work.
 
 ## Public Repository & Security Hygiene
 

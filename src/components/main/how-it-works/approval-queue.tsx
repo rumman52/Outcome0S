@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { APPROVAL_PROPOSALS_MOCK } from "@/mocks/how-it-works-actions.mock";
 
-type ProposalDecision = "pending" | "approved" | "held";
+import type { ProposalDecision } from "@/types/how-it-works.type";
 
 export function ApprovalQueue() {
   const [decisions, setDecisions] = useState<Record<string, ProposalDecision>>(
@@ -62,7 +62,9 @@ export function ApprovalQueue() {
                   <p className="text-sm font-semibold text-foreground">
                     {proposal.title}
                   </p>
-                  <p className="text-xs text-muted-foreground">{proposal.scope}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {proposal.scope}
+                  </p>
                 </div>
                 <Badge variant={badgeVariant}>{statusText}</Badge>
               </div>
@@ -71,7 +73,9 @@ export function ApprovalQueue() {
                 <span className="font-semibold text-emerald">
                   {proposal.expectedImpact}
                 </span>
-                <span className="text-muted-foreground">{proposal.riskNote}</span>
+                <span className="text-muted-foreground">
+                  {proposal.riskNote}
+                </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">

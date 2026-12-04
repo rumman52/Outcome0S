@@ -8,4 +8,3 @@ import type { EvidenceRecord } from "@/types/home.type";
 export const PLATFORM_EVIDENCE_PREVIEW_MOCK: EvidenceRecord = {
   ...SAMPLE_EVIDENCE_RECORD,
 };
-

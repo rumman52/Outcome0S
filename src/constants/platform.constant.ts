@@ -1,4 +1,7 @@
-import type { PlatformDetailsCopy, PlatformHeroCopy } from "@/types/platform.type";
+import type {
+  PlatformDetailsCopy,
+  PlatformHeroCopy,
+} from "@/types/platform.type";
 
 export const PLATFORM_HERO_COPY: PlatformHeroCopy = {
   eyebrow: "PLATFORM",
@@ -39,4 +42,3 @@ export const PLATFORM_DETAILS_COPY: PlatformDetailsCopy = {
     },
   ],
 };
-

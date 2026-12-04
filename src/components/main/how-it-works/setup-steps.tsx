@@ -34,7 +34,10 @@ export function SetupSteps() {
             </p>
             <ul className="flex flex-col gap-2.5 pt-1">
               {stage1.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-foreground">
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm text-foreground"
+                >
                   <CheckCircle2
                     className="mt-0.5 size-4 shrink-0 text-emerald"
                     aria-hidden="true"
@@ -106,7 +109,10 @@ export function SetupSteps() {
             </p>
             <ul className="flex flex-col gap-2.5 pt-1">
               {stage2.highlights.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-foreground">
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm text-foreground"
+                >
                   <CheckCircle2
                     className="mt-0.5 size-4 shrink-0 text-emerald"
                     aria-hidden="true"
@@ -121,4 +127,3 @@ export function SetupSteps() {
     </section>
   );
 }
-

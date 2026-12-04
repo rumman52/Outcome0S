@@ -137,15 +137,18 @@ export const PROVIDER_SCOPE_CARDS: readonly ProviderScopeCard[] = [
     id: "meta-ads",
     provider: "Meta Ads & Business",
     category: "Ad Attribution",
-    requestedScope: "Read campaign spend, ad set metrics, and conversion events",
-    excludedScope: "No page posting, personal messages, or unapproved budget edits",
+    requestedScope:
+      "Read campaign spend, ad set metrics, and conversion events",
+    excludedScope:
+      "No page posting, personal messages, or unapproved budget edits",
     statusLabel: "Planned: OAuth Read-First",
   },
   {
     id: "bd-couriers",
     provider: "Steadfast, Pathao & RedX",
     category: "COD Delivery Proof",
-    requestedScope: "Read parcel delivery status, COD collected amount, and return reason",
+    requestedScope:
+      "Read parcel delivery status, COD collected amount, and return reason",
     excludedScope: "No parcel creation, cancellation, or rider dispatch access",
     statusLabel: "Planned: API Key Scoped",
   },
@@ -153,8 +156,10 @@ export const PROVIDER_SCOPE_CARDS: readonly ProviderScopeCard[] = [
     id: "storefronts",
     provider: "Shopify & WooCommerce",
     category: "Order & Refund Ledger",
-    requestedScope: "Read order totals, payment status, and refund/cancellation events",
-    excludedScope: "No storefront theme editing, customer password, or checkout control",
+    requestedScope:
+      "Read order totals, payment status, and refund/cancellation events",
+    excludedScope:
+      "No storefront theme editing, customer password, or checkout control",
     statusLabel: "Planned: Minimal Webhook Scope",
   },
 ];
@@ -163,7 +168,8 @@ export const APPROVAL_RULE_ITEMS: readonly ApprovalRuleItem[] = [
   {
     id: "budget-shift",
     action: "Pause or reallocate ad campaign budget",
-    aiCapability: "Drafts recommendation with cited BDT profit & return-rate evidence",
+    aiCapability:
+      "Drafts recommendation with cited BDT profit & return-rate evidence",
     humanGate: "Requires explicit Owner or authorized Marketer approval",
     exampleImpact: "Prevent scaling campaigns with >28% COD return rate",
   },
@@ -177,8 +183,10 @@ export const APPROVAL_RULE_ITEMS: readonly ApprovalRuleItem[] = [
   {
     id: "conflict-override",
     action: "Resolve conflicting courier vs. payment status",
-    aiCapability: "Flags discrepancy and highlights mismatched source timestamps",
-    humanGate: "Operator selects authoritative proof with mandatory reason note",
+    aiCapability:
+      "Flags discrepancy and highlights mismatched source timestamps",
+    humanGate:
+      "Operator selects authoritative proof with mandatory reason note",
     exampleImpact: "Keeps BDT reconciliation accurate for finance review",
   },
 ];
@@ -209,4 +217,3 @@ export const RETENTION_CONTROL_ITEMS: readonly RetentionControlItem[] = [
     statusLabel: "Planned Control",
   },
 ];
-

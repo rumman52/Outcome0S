@@ -36,4 +36,3 @@ export const APPROVAL_PROPOSALS_MOCK: readonly ApprovalProposalItem[] = [
     defaultState: "pending",
   },
 ];
-

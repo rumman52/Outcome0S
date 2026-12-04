@@ -67,4 +67,3 @@ export function TrustSection({ copy = TRUST_SECTION_COPY }: TrustSectionProps) {
     </section>
   );
 }
-

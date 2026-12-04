@@ -59,7 +59,9 @@ export function AiControls() {
                     {item.action}
                   </p>
                   <p className="text-xs leading-5 text-muted-foreground">
-                    <span className="font-semibold text-emerald">AI role: </span>
+                    <span className="font-semibold text-emerald">
+                      AI role:{" "}
+                    </span>
                     {item.aiCapability}
                   </p>
                   <p className="text-xs leading-5 text-muted-foreground">
@@ -117,4 +119,3 @@ export function AiControls() {
     </section>
   );
 }
-

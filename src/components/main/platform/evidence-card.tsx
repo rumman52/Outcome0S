@@ -67,4 +67,3 @@ export function EvidenceCard({ record }: EvidenceCardProps) {
     </aside>
   );
 }
-

@@ -1,10 +1,7 @@
 import type { EvidenceStep } from "@/types/home.type";
 
 export type SolutionProfileId =
-  | "ecommerce"
-  | "f-commerce"
-  | "agencies"
-  | "services";
+  "ecommerce" | "f-commerce" | "agencies" | "services";
 
 export type SolutionAnchorLink = {
   id: SolutionProfileId;
@@ -169,4 +166,3 @@ export function isSolutionProfile(value: unknown): value is SolutionProfile {
     Array.isArray(record.steps)
   );
 }
-

@@ -47,5 +47,6 @@ export const PROBLEM_COMPARISON_MOCK: ProblemComparisonData = {
     { label: "Returned / unsettled", value: "26" },
     { label: "Delivered & paid", value: "102" },
   ],
-  footnote: "Illustrative figures. Fees and exclusions are shown in the workspace.",
+  footnote:
+    "Illustrative figures. Fees and exclusions are shown in the workspace.",
 };

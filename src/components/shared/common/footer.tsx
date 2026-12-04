@@ -27,7 +27,11 @@ export function Footer({
           </div>
 
           {columns.map((column) => (
-            <nav key={column.id} aria-label={column.heading} className="flex flex-col gap-1">
+            <nav
+              key={column.id}
+              aria-label={column.heading}
+              className="flex flex-col gap-1"
+            >
               <h2 className="mb-1 text-xs font-semibold tracking-wide text-mint">
                 {column.heading}
               </h2>
@@ -54,4 +58,3 @@ export function Footer({
     </footer>
   );
 }
-

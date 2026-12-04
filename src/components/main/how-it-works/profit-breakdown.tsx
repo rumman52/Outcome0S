@@ -106,7 +106,9 @@ export function ProfitBreakdown() {
                     />
                   </div>
 
-                  <p className="text-[0.6875rem] text-sage-border">{row.note}</p>
+                  <p className="text-[0.6875rem] text-sage-border">
+                    {row.note}
+                  </p>
                 </div>
               ))}
             </div>
@@ -116,4 +118,3 @@ export function ProfitBreakdown() {
     </section>
   );
 }
-

@@ -17,4 +17,3 @@ export function EvidenceStepRow({ step }: EvidenceStepRowProps) {
     </li>
   );
 }
-

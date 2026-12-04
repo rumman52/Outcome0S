@@ -5,7 +5,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: "solutions", label: "Solutions", href: "/solutions" },
   { id: "how", label: "How it works", href: "/how-it-works" },
   { id: "security", label: "Security", href: "/security" },
-  { id: "pricing", label: "Pricing", href: "/#growth" },
+  { id: "pricing", label: "Pricing", href: "/pricing" },
 ];
 
 export const NAV_AUTH_LINKS: NavAuthLinks = {
@@ -51,10 +51,9 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     heading: "Company",
     links: [
       { label: "Security", href: "/security" },
-      { label: "Pricing", href: "/#growth" },
+      { label: "Pricing", href: "/pricing" },
       { label: "Request access", href: "/#access" },
       { label: "Sign in", href: "/login" },
     ],
   },
 ];
-

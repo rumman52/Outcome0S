@@ -59,4 +59,3 @@ export function isNavItem(value: unknown): value is NavItem {
     typeof record.href === "string"
   );
 }
-

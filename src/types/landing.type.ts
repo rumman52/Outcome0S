@@ -110,4 +110,3 @@ export function isWorkflowStep(value: unknown): value is WorkflowStep {
     typeof record.description === "string"
   );
 }
-

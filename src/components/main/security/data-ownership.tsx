@@ -36,10 +36,7 @@ export function DataOwnership() {
           </p>
         </div>
 
-        <div
-          id="privacy"
-          className="grid grid-cols-1 gap-5 lg:grid-cols-2"
-        >
+        <div id="privacy" className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {OWNERSHIP_PRIVACY_CARDS.map((pillar) => {
             const Icon = pillar.category === "ownership" ? DatabaseZap : EyeOff;
 
@@ -98,4 +95,3 @@ export function DataOwnership() {
     </section>
   );
 }
-

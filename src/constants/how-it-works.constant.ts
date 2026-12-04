@@ -32,21 +32,24 @@ export const HOW_IT_WORKS_HERO_COPY: HowItWorksHeroCopy = {
       phase: "Ingest & Define",
       stages: "Stages 01–02",
       metric: "CSV / Demo / API",
-      detail: "Start with a spreadsheet or sandbox, then lock your outcome rules.",
+      detail:
+        "Start with a spreadsheet or sandbox, then lock your outcome rules.",
     },
     {
       id: "collect-verify",
       phase: "Collect & Verify",
       stages: "Stages 03–04",
       metric: "918 / 1,240 verified",
-      detail: "Match order, courier POD, and settlement rows; flag RTO or missing proof.",
+      detail:
+        "Match order, courier POD, and settlement rows; flag RTO or missing proof.",
     },
     {
       id: "profit-approve",
       phase: "Profit & Approve",
       stages: "Stages 05–07",
       metric: "৳ 1,84,600 net",
-      detail: "Calculate BDT contribution profit and review AI-proposed actions.",
+      detail:
+        "Calculate BDT contribution profit and review AI-proposed actions.",
     },
   ],
 };
@@ -54,7 +57,8 @@ export const HOW_IT_WORKS_HERO_COPY: HowItWorksHeroCopy = {
 export const STAGE_COPY = {
   stage1: {
     eyebrow: "STAGE 01 · CONNECT OR IMPORT",
-    title: "Start with CSV imports or a demo workspace—no full integration required.",
+    title:
+      "Start with CSV imports or a demo workspace—no full integration required.",
     description:
       "You do not need to connect every ad platform, store, or courier API on day one. Upload a CSV export from your existing spreadsheet or explore a pre-loaded Bangladeshi BDT demo workspace immediately.",
     highlights: [
@@ -114,4 +118,3 @@ export const HOW_IT_WORKS_CTA_COPY: RequestAccessCopy = {
   ctaLabel: "Request early access",
   ctaHref: "/#access",
 };
-

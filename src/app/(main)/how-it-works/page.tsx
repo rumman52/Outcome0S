@@ -6,6 +6,14 @@ import { SetupSteps } from "@/components/main/how-it-works/setup-steps";
 import { VerificationSteps } from "@/components/main/how-it-works/verification-steps";
 import { HOW_IT_WORKS_CTA_COPY } from "@/constants/how-it-works.constant";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "How It Works — OutcomeOS",
+  description:
+    "Seven-stage walkthrough from campaign activity and COD reconciliation to verified outcomes and profit.",
+};
+
 export default function HowItWorksPage() {
   return (
     <>
@@ -18,4 +26,3 @@ export default function HowItWorksPage() {
     </>
   );
 }
-

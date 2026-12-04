@@ -19,7 +19,8 @@ export const PROBLEM_SECTION_COPY: ProblemSectionCopy = {
 export const HOW_IT_WORKS_COPY: HowItWorksCopy = {
   eyebrow: "HOW IT WORKS",
   title: "Follow the result from start to finish.",
-  description: "Use the same verification workflow for different business models.",
+  description:
+    "Use the same verification workflow for different business models.",
   steps: [
     {
       sequence: "01",
@@ -154,4 +155,3 @@ export const REQUEST_ACCESS_COPY: RequestAccessCopy = {
   ctaLabel: "Request access",
   ctaHref: "/#access",
 };
-

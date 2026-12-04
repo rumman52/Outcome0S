@@ -22,7 +22,11 @@ export const SOLUTION_PROFILES_MOCK: readonly SolutionProfile[] = [
     kpis: [
       { label: "Reported sales", value: "৳4,82,000", note: "194 checkouts" },
       { label: "Verified revenue", value: "৳3,96,400", note: "161 settled" },
-      { label: "Net contribution", value: "৳1,18,900", note: "After COGS & ads" },
+      {
+        label: "Net contribution",
+        value: "৳1,18,900",
+        note: "After COGS & ads",
+      },
     ],
     breakdownTitle: "Order outcome breakdown (30d mock cycle)",
     breakdownSegments: [
@@ -46,9 +50,21 @@ export const SOLUTION_PROFILES_MOCK: readonly SolutionProfile[] = [
       },
     ],
     steps: [
-      { sequence: "01", label: "Storefront checkout captured", timestamp: "10:12" },
-      { sequence: "02", label: "Courier POD signed by recipient", timestamp: "16:40" },
-      { sequence: "03", label: "SSLCommerz payout settled", timestamp: "18:05" },
+      {
+        sequence: "01",
+        label: "Storefront checkout captured",
+        timestamp: "10:12",
+      },
+      {
+        sequence: "02",
+        label: "Courier POD signed by recipient",
+        timestamp: "16:40",
+      },
+      {
+        sequence: "03",
+        label: "SSLCommerz payout settled",
+        timestamp: "18:05",
+      },
     ],
   },
   {
@@ -93,8 +109,16 @@ export const SOLUTION_PROFILES_MOCK: readonly SolutionProfile[] = [
       },
     ],
     steps: [
-      { sequence: "01", label: "Messenger order confirmed (৳1,500)", timestamp: "11:04" },
-      { sequence: "02", label: "Pathao courier marked delivered", timestamp: "15:28" },
+      {
+        sequence: "01",
+        label: "Messenger order confirmed (৳1,500)",
+        timestamp: "11:04",
+      },
+      {
+        sequence: "02",
+        label: "Pathao courier marked delivered",
+        timestamp: "15:28",
+      },
       { sequence: "03", label: "COD remittance deposited", timestamp: "19:10" },
     ],
   },
@@ -140,9 +164,21 @@ export const SOLUTION_PROFILES_MOCK: readonly SolutionProfile[] = [
       },
     ],
     steps: [
-      { sequence: "01", label: "Campaign UTMs matched to orders", timestamp: "Day 01" },
-      { sequence: "02", label: "7-day return exclusions applied", timestamp: "Day 08" },
-      { sequence: "03", label: "Client & agency signed off ledger", timestamp: "Day 30" },
+      {
+        sequence: "01",
+        label: "Campaign UTMs matched to orders",
+        timestamp: "Day 01",
+      },
+      {
+        sequence: "02",
+        label: "7-day return exclusions applied",
+        timestamp: "Day 08",
+      },
+      {
+        sequence: "03",
+        label: "Client & agency signed off ledger",
+        timestamp: "Day 30",
+      },
     ],
   },
   {
@@ -187,9 +223,21 @@ export const SOLUTION_PROFILES_MOCK: readonly SolutionProfile[] = [
       },
     ],
     steps: [
-      { sequence: "01", label: "WhatsApp booking confirmed", timestamp: "09:40" },
-      { sequence: "02", label: "Reminder & deposit link sent", timestamp: "12:00" },
-      { sequence: "03", label: "Awaiting front-desk check-in", timestamp: "16:00" },
+      {
+        sequence: "01",
+        label: "WhatsApp booking confirmed",
+        timestamp: "09:40",
+      },
+      {
+        sequence: "02",
+        label: "Reminder & deposit link sent",
+        timestamp: "12:00",
+      },
+      {
+        sequence: "03",
+        label: "Awaiting front-desk check-in",
+        timestamp: "16:00",
+      },
     ],
   },
 ];

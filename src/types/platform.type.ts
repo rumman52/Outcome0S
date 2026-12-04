@@ -39,7 +39,9 @@ export type CapabilityCardProps = Readonly<{
   item: PlatformDetailItem;
 }>;
 
-export function isPlatformDetailItem(value: unknown): value is PlatformDetailItem {
+export function isPlatformDetailItem(
+  value: unknown,
+): value is PlatformDetailItem {
   if (typeof value !== "object" || value === null) return false;
   const record = value as Record<string, unknown>;
   return (
@@ -50,4 +52,3 @@ export function isPlatformDetailItem(value: unknown): value is PlatformDetailIte
     typeof record.ctaHref === "string"
   );
 }
-
