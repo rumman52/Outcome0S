@@ -135,3 +135,7 @@
 ## Dashboard consistency
 
 Workspace selection is limited to the available Dhaka Thread dataset. Source filters show only matching records. Planned dashboard sections show an availability message.
+
+### Unified Inbox (`/dashboard/inbox`)
+
+The inbox provides a responsive conversation list, message thread, and customer context panel. Search, status filters, assignment, resolution, drafts, simulated replies, notes, and human takeover use session-only state with fictional data. No messages are transmitted and AI suggestions are prewritten.
