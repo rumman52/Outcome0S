@@ -29,3 +29,4 @@
 - Use `shadcn/ui` primitives, Lucide icons, and centralized semantic CSS variables (`bg-background`, `text-foreground`, `bg-primary` `#17251E` for primary buttons, `border-border`) — never hardcode repeated design tokens across components.
 - Use the shared `.container` utility in `src/app/globals.css` (`max-width: 70rem`) instead of repeating `max-w-*` wrappers across sections, and use `rem` units (or Tailwind scales) instead of hardcoded `px` values.
 - Enforce semantic HTML, explicit form labels, keyboard navigation, visible focus indicators, accessible dialogs/menus, proper ARIA attributes, responsive layouts, and explicit loading/empty/error/disabled states.
+- Keep static option lists, mode configs, and mock datasets in `src/constants/` or `src/mocks/`, and extract reusable pure helpers into `src/lib/` instead of defining them inside component files.

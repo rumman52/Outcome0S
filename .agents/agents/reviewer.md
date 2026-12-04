@@ -3,7 +3,7 @@ name: reviewer
 description: Independent read-only review of substantial or high-risk changes and explicit review requests. Returns actionable findings with evidence and impact.
 subagent: true
 mainAgent: false
-model: pro
+model: flash
 commandExecutionPolicy: off
 tools:
   - read_file

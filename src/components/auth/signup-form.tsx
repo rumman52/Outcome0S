@@ -42,8 +42,8 @@ export function SignupForm() {
       <GoogleAuthButton
         label="Sign up with Google"
         disabled={isPending}
-        onSuccess={(demoEmail) => {
-          router.push(`/verify-email?email=${encodeURIComponent(demoEmail)}`);
+        onSuccess={() => {
+          router.push("/onboarding");
         }}
       />
 

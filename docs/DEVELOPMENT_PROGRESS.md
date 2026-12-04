@@ -68,6 +68,11 @@
   - `/auth-error` — Recoverable authentication error states (`AuthErrorCard`) supporting `invalid-credentials`, `expired-otp`, `oauth-cancelled`, `access-pending`, and `account-locked`.
 - **Navigation Updated:** `NAV_AUTH_LINKS.requestAccess` and `FOOTER_COLUMNS` in `src/constants/nav.constant.ts` now point `Request access` to `/request-access`.
 
+### Business Onboarding (`/onboarding`)
+- **Entry:** `src/app/(onboarding)/onboarding/page.tsx` with dedicated forest header (`BrandLogo tone="dark"`) and two-column responsive layout.
+- **Wizard (`src/components/onboarding/`):** `OnboardingWizard`, `OnboardingProgress`, `OnboardingPreview` (live dark-forest workspace & profit preview), and 7 modular step components (`WorkspaceSetupStep`, `BusinessProfileStep`, `CategoryGoalsStep`, `CurrencyBudgetStep`, `DataSourcesStep`, `WorkspaceModeStep`, `OnboardingCompleteStep`).
+- **Features:** Per-step Zod validation (`src/validators/onboarding.validator.ts`), `BDT`/`USD`/`GBP`/`EUR` currency & budget tiers, non-forced CSV import preview or optional platform toggles (`Meta Ads`, `WhatsApp Business`, `Google Ads`, `Shopify`, `WooCommerce`, `Steadfast`, `Pathao`, `RedX`), demo vs. clean workspace mode, and completion summary.
+
 ---
 
 ## 2. Key Decisions Made
@@ -92,8 +97,7 @@
 
 ## 4. Remaining Implementation Roadmap (Static Prototype)
 
-1. **Onboarding Wizard:** `/onboarding` (business profile + `BDT`, outcome template choice, mock BD channel/courier toggles).
-2. **Dashboard Shell & Overview (`/dashboard`):** Collapsible sidebar, workspace switcher, `BDT` profit reconciliation overview.
+1. **Dashboard Shell & Overview (`/dashboard`):** Collapsible sidebar, workspace switcher, `BDT` profit reconciliation overview.
 3. **Outcome Verification Ledger (`/dashboard/outcomes`):** Filterable table (`Verified` / `Pending` / `Rejected`) + `Sheet` evidence drawer.
 4. **Campaigns & Attribution (`/dashboard/campaigns`):** Ad spend (`BDT`), reported vs. verified ROAS, contribution margin.
 5. **Growth Studio (`/dashboard/growth-studio`) & Rules (`/dashboard/rules`):** Plan -> Approve -> Measure prototype and rule-version inspector.

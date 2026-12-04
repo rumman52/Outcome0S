@@ -3,7 +3,7 @@ name: architect
 description: Read-only frontend architecture design for component boundaries, routing, state contracts, and static Cloudflare deployment. Returns contracts, sequencing, risks, and checks. Skip routine fixes.
 subagent: true
 mainAgent: false
-model: pro
+model: flash
 commandExecutionPolicy: off
 tools:
   - read_file

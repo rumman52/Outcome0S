@@ -7,6 +7,7 @@ src/
 ├── app/                        # vinext App Router pages, layouts, and globals.css
 │   ├── (main)/                 # Public landing and main pages
 │   ├── (auth)/                 # Authentication pages (create when implementing)
+│   ├── (onboarding)/           # Guided workspace onboarding wizard
 │   ├── (dashboard)/            # Dashboard pages (create when implementing)
 │   ├── layout.tsx
 │   └── globals.css
@@ -17,6 +18,7 @@ src/
 │   │   └── common/             # Navbar, BrandLogo, DesktopNavLinks, MobileNavLinks
 │   ├── main/                   # Public/main page components grouped by page (e.g., main/home/)
 │   ├── auth/                   # Auth feature components (create when implementing)
+│   ├── onboarding/             # Guided onboarding wizard components
 │   └── dashboard/              # Dashboard feature components (create when implementing)
 │
 ├── hooks/                      # Reusable React hooks (use-*.ts)
