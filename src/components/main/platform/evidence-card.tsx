@@ -11,11 +11,9 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-import type { PlatformEvidencePreviewProps } from "@/types/platform.type";
+import type { EvidenceCardProps } from "@/types/platform.type";
 
-export function PlatformEvidencePreview({
-  record,
-}: PlatformEvidencePreviewProps) {
+export function EvidenceCard({ record }: EvidenceCardProps) {
   return (
     <aside aria-label={record.mastheadTitle} className="w-full">
       <Card className="gap-2.5 rounded-[0.875rem] border-0 p-6 shadow-none">

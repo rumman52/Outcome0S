@@ -4,11 +4,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { SOLUTIONS_HERO_COPY } from "@/constants/solutions.constant";
 import { cn } from "@/lib/utils";
 
-import type { SolutionsHeroSectionProps } from "@/types/solutions.type";
+import type { SolutionsHeroProps } from "@/types/solutions.type";
 
-export function SolutionsHeroSection({
+export function SolutionsHero({
   copy = SOLUTIONS_HERO_COPY,
-}: SolutionsHeroSectionProps) {
+}: SolutionsHeroProps) {
   return (
     <section
       aria-labelledby="solutions-hero-heading"

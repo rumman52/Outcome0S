@@ -132,19 +132,19 @@ export type ServicesSectionCopy = {
   steps: readonly EvidenceStep[];
 };
 
-export type SolutionsHeroSectionProps = Readonly<{
+export type SolutionsHeroProps = Readonly<{
   copy?: SolutionsHeroCopy;
 }>;
 
-export type SolutionsShowcaseSectionProps = Readonly<{
+export type IndustryTabsProps = Readonly<{
   profiles?: readonly SolutionProfile[];
 }>;
 
-export type SolutionsPreviewPanelProps = Readonly<{
+export type IndustryPanelProps = Readonly<{
   profile: SolutionProfile;
 }>;
 
-export type CommerceSolutionsSectionProps = Readonly<{
+export type CommerceSectionProps = Readonly<{
   copy?: CommerceSolutionsCopy;
   orders?: readonly CourierOrderRecord[];
 }>;

@@ -11,8 +11,8 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 import type {
+  IndustryPanelProps,
   OutcomeBreakdownSegment,
-  SolutionsPreviewPanelProps,
 } from "@/types/solutions.type";
 
 const SEGMENT_TONE_CLASS: Record<OutcomeBreakdownSegment["tone"], string> = {
@@ -27,7 +27,7 @@ const SEGMENT_DOT_CLASS: Record<OutcomeBreakdownSegment["tone"], string> = {
   rejected: "bg-destructive",
 };
 
-export function SolutionsPreviewPanel({ profile }: SolutionsPreviewPanelProps) {
+export function IndustryPanel({ profile }: IndustryPanelProps) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
       <div className="flex flex-col gap-5 lg:col-span-5">

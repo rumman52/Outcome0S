@@ -1,17 +1,17 @@
 import { RequestAccessSection } from "@/components/main/home/request-access-section";
 import { AgenciesSection } from "@/components/main/solutions/agencies-section";
-import { CommerceSolutionsSection } from "@/components/main/solutions/commerce-solutions-section";
+import { CommerceSection } from "@/components/main/solutions/commerce-section";
+import { SolutionsHero } from "@/components/main/solutions/hero";
+import { IndustryTabs } from "@/components/main/solutions/industry-tabs";
 import { ServicesSection } from "@/components/main/solutions/services-section";
-import { SolutionsHeroSection } from "@/components/main/solutions/solutions-hero-section";
-import { SolutionsShowcaseSection } from "@/components/main/solutions/solutions-showcase-section";
 import { SOLUTIONS_CTA_COPY } from "@/constants/solutions.constant";
 
 export default function SolutionsPage() {
   return (
     <>
-      <SolutionsHeroSection />
-      <SolutionsShowcaseSection />
-      <CommerceSolutionsSection />
+      <SolutionsHero />
+      <IndustryTabs />
+      <CommerceSection />
       <AgenciesSection />
       <ServicesSection />
       <RequestAccessSection copy={SOLUTIONS_CTA_COPY} />
