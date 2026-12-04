@@ -3,10 +3,9 @@ import type { PricingFaqItem } from "@/types/pricing.type";
 export const PRICING_FAQ_MOCK: readonly PricingFaqItem[] = [
   {
     id: "illustrative-pricing",
-    question:
-      "Are these confirmed commercial prices or illustrative prototype plans?",
+    question: "Are these final prices?",
     answer:
-      "All BDT figures and allowances on this page are illustrative prototype concepts for the OutcomeOS preview. Self-serve checkout, payment processing, and live billing are intentionally not active in this static frontend prototype.",
+      "No. Prices and allowances are examples. Checkout, payments, and billing are not available yet.",
   },
   {
     id: "verified-outcome-meaning",
@@ -20,7 +19,7 @@ export const PRICING_FAQ_MOCK: readonly PricingFaqItem[] = [
     question:
       "Are Meta Ads, Steadfast, Pathao, and RedX connectors live today?",
     answer:
-      "No. In this preliminary static prototype, connectors and reconciliation tables use clearly labeled BDT demo data and static rule previews. Automated OAuth and webhook connectors are part of the planned post-prototype architecture.",
+      "No. Connectors and reconciliation tables use sample data. Automated connections are planned.",
   },
   {
     id: "agency-workspaces",

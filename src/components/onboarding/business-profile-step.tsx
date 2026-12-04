@@ -76,7 +76,7 @@ export function BusinessProfileStep({
         onChange={(e) => onChange("businessNotes", e.target.value)}
         placeholder="e.g., Women's ethnic wear and festive accessories via Facebook Live and COD."
         rows={2}
-        hint="Helps tailor demo examples and outcome labels to your products."
+        hint="Helps tailor examples and outcome labels to your products."
       />
     </FieldGroup>
   );

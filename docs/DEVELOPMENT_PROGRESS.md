@@ -84,6 +84,11 @@
 - **Components (`src/components/dashboard/copilot/`):** `CopilotWorkspace`, `CopilotHistorySidebar`, `CopilotThreadPanel`, `CopilotMessageCard`, `CopilotComposer`, `CopilotEvidencePanel`, `CopilotActionDraftCard`.
 - **Features:** 3-column evidence-cited decision workspace (desktop) with responsive `Sheet` drawers (mobile/tablet), searchable briefing history grouped by timeframe, context scope bar (`Meta Ads`, `Steadfast COD`, `Pathao Courier`, `Shopify Store`, `COGS Rules v2.4`), structured AI briefings with `BDT` metric callouts, clickable source citation chips, explicit confidence & limitation notes, interactive prototype prompt presets & simulated responses, and human-in-the-loop Approval Gate (`Approve Draft (Prototype)` / `Hold` / `Dismiss`).
 
+### Products Catalog (`(dashboard)/dashboard/products`)
+- **Entry:** `src/app/(dashboard)/dashboard/products/page.tsx` inside `DashboardShell`.
+- **Components (`src/components/dashboard/products/`):** `ProductsWorkspace`, `ProductsSyncBar`, `ProductsKpiStrip`, `ProductsToolbar`, `ProductsTable`, `ProductsMobileList`, `ProductsEmptyState`, `ProductDetailSheet`, `ProductSyncDialog`.
+- **Features:** Storefront-synced catalog (`Shopify` / `WooCommerce` primary-source strip + `CSV Import`), 4 BDT KPI cards, search + status tabs + source/category filters, responsive table/mobile cards with pagination (`5` per page) and empty state, interactive `ProductDetailSheet` with live simulated COGS editor, courier delivery/RTO breakdown (`Steadfast`, `Pathao`, `RedX`), and simulated storefront sync / CSV COGS import dialogs.
+
 ---
 
 ## 2. Key Decisions Made

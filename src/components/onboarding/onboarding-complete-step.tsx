@@ -71,7 +71,7 @@ export function OnboardingCompleteStep({
           <dt className="text-xs text-muted-foreground">Starting mode</dt>
           <dd className="font-semibold text-ink">
             {data.workspaceMode === "demo"
-              ? "Interactive demo workspace"
+              ? "Workspace with sample data"
               : "Clean empty workspace"}
           </dd>
         </div>

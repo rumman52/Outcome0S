@@ -28,7 +28,7 @@ export const SOLUTION_PROFILES_MOCK: readonly SolutionProfile[] = [
         note: "After COGS & ads",
       },
     ],
-    breakdownTitle: "Order outcome breakdown (30d mock cycle)",
+    breakdownTitle: "Order outcome breakdown (30-day sample)",
     breakdownSegments: [
       {
         label: "Delivered & paid",
@@ -87,7 +87,7 @@ export const SOLUTION_PROFILES_MOCK: readonly SolutionProfile[] = [
       { label: "COD collected", value: "186", note: "77.5% delivery rate" },
       { label: "Verified profit", value: "৳74,200", note: "After RTO & fees" },
     ],
-    breakdownTitle: "COD parcel settlement mix (BDT mock)",
+    breakdownTitle: "COD parcel settlement mix (BDT sample)",
     breakdownSegments: [
       {
         label: "COD settled",
@@ -142,7 +142,7 @@ export const SOLUTION_PROFILES_MOCK: readonly SolutionProfile[] = [
       { label: "Reported ROAS", value: "4.6x", note: "Ad manager view" },
       { label: "Verified ROAS", value: "3.4x", note: "Settled cash basis" },
     ],
-    breakdownTitle: "Attributed revenue quality (BDT mock)",
+    breakdownTitle: "Attributed revenue quality (BDT sample)",
     breakdownSegments: [
       {
         label: "Verified eligible",

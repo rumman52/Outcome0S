@@ -10,7 +10,7 @@ export const DEMO_WORKSPACES: readonly WorkspaceOption[] = [
     name: "Dhaka Thread Co.",
     industry: "E-commerce & COD",
     currency: "BDT",
-    planLabel: "Growth · Demo",
+    planLabel: "Growth",
     initials: "DT",
   },
   {
@@ -18,7 +18,7 @@ export const DEMO_WORKSPACES: readonly WorkspaceOption[] = [
     name: "Chattogram Craft",
     industry: "F-commerce & Social",
     currency: "BDT",
-    planLabel: "Starter · Demo",
+    planLabel: "Starter",
     initials: "CC",
   },
   {
@@ -26,7 +26,7 @@ export const DEMO_WORKSPACES: readonly WorkspaceOption[] = [
     name: "Apex Growth Agency",
     industry: "Multi-client Portfolio",
     currency: "BDT",
-    planLabel: "Agency · Demo",
+    planLabel: "Agency",
     initials: "AG",
   },
 ];

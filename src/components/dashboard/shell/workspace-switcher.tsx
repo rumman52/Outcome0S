@@ -66,7 +66,7 @@ export function WorkspaceSwitcher({
             sideOffset={6}
           >
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Workspaces (Demo)</DropdownMenuLabel>
+              <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
               {workspaces.map((workspace) => {
                 const isSelected = workspace.id === activeWorkspace.id;
 

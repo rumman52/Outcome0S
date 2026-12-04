@@ -30,7 +30,7 @@ export function ApprovalQueue() {
             Human Approval Queue
           </CardTitle>
           <p className="text-xs text-muted-foreground">
-            Interactive prototype · Test approving or holding actions
+            Preview · Try approving or holding actions
           </p>
         </div>
         <Badge variant="sandbox">Audit logged</Badge>

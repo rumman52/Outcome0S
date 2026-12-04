@@ -116,7 +116,7 @@ export function IndustryPanel({ profile }: IndustryPanelProps) {
                   {profile.breakdownTitle}
                 </span>
                 <span className="text-[0.6875rem] font-medium text-muted-foreground">
-                  Illustrative BDT data
+                  Sample BDT data
                 </span>
               </div>
 

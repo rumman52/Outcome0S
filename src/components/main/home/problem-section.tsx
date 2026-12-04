@@ -44,7 +44,7 @@ export function ProblemSection({
           </div>
 
           <aside
-            aria-label="Illustrative Bangladesh commerce reconciliation"
+            aria-label="Sample Bangladesh commerce reconciliation"
             className="flex flex-col gap-3 rounded-[0.875rem] border border-pine bg-forest-surface p-6 text-light"
           >
             <p className="text-[0.6875rem] leading-4 font-bold tracking-[0.1em] uppercase text-mint">

@@ -56,7 +56,7 @@ export function ProfitBreakdown() {
                 BDT Contribution Profit Waterfall
               </h3>
               <span className="text-[0.625rem] font-bold tracking-[0.08em] uppercase text-sage-border">
-                30-Day Demo Ledger
+                30-Day Sample Ledger
               </span>
             </div>
 

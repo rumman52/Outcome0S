@@ -34,9 +34,9 @@ export const OWNERSHIP_PRIVACY_CARDS: readonly SecurityPillarCard[] = [
     points: [
       "Customer phone numbers and street addresses are excluded from analytics views where order IDs suffice.",
       "Merchant records are never pooled to train public or cross-competitor AI models.",
-      "Prototype phase uses 100% synthetic BDT demo data with zero real PII.",
+      "The current preview uses synthetic BDT data and no real personal information.",
     ],
-    statusLabel: "Prototype: Synthetic Data · Planned Minimization",
+    statusLabel: "Synthetic data · Planned minimization",
     tone: "prototype",
   },
 ];

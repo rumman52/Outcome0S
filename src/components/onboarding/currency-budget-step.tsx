@@ -123,9 +123,9 @@ export function CurrencyBudgetStep({
           aria-hidden="true"
         />
         <p>
-          Your budget range only calibrates alert thresholds and illustrative
-          ROAS benchmarks. OutcomeOS never charges your ad account or changes
-          live ad spend without your explicit approval.
+          Your budget range only calibrates alert thresholds and sample ROAS
+          benchmarks. OutcomeOS never charges your ad account or changes live ad
+          spend without your explicit approval.
         </p>
       </div>
     </div>

@@ -5,13 +5,13 @@ import type {
 } from "@/types/pricing.type";
 
 export const PRICING_HERO_COPY: PricingHeroCopy = {
-  eyebrow: "PRICING · ILLUSTRATIVE PROTOTYPE",
+  eyebrow: "PRICING",
   headlinePrimary: "Transparent plans built around",
   headlineAccent: "verified outcomes.",
   description:
     "Compare Starter, Growth, and Agency workspace concepts in BDT. Designed for merchants and agencies who measure profit after cancellations, COD returns, and courier settlement.",
   prototypeNotice:
-    "Illustrative prototype pricing — commercial billing, checkout, and live provider connectors are not active in this static preview.",
+    "Sample pricing. Billing, checkout, and live integrations are not available yet.",
   anchors: [
     { id: "plans", label: "Plans", href: "#plans" },
     { id: "comparison", label: "Feature comparison", href: "#comparison" },
@@ -38,9 +38,8 @@ export const PRICING_SECTION_HEADERS: Record<
   },
   faq: {
     eyebrow: "PRICING FAQ",
-    title: "Common questions about plans, BDT billing, and prototype scope.",
-    description:
-      "Clear answers on what is illustrative today and how workspace metering works in the OutcomeOS model.",
+    title: "Common questions about plans and billing.",
+    description: "Learn how plans and workspace metering work.",
   },
 };
 
@@ -48,7 +47,7 @@ export const PRICING_CTA_COPY: RequestAccessCopy = {
   eyebrow: "EARLY ACCESS & PILOT WORKSPACES",
   title: "Need a tailored agency or multi-brand setup?",
   description:
-    "Request early access to walk through the BDT demo workspace, review outcome verification rules, or discuss multi-client agency pilots.",
+    "Request early access to explore the workspace, review verification rules, or discuss agency pilots.",
   ctaLabel: "Request early access",
   ctaHref: "/request-access",
 };

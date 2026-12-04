@@ -16,7 +16,7 @@ export function PricingHero() {
           <p className="text-[0.6875rem] leading-4 font-bold tracking-widest uppercase text-mint">
             {copy.eyebrow}
           </p>
-          <Badge variant="elevated">BDT Prototype Preview</Badge>
+          <Badge variant="elevated">Sample pricing · BDT</Badge>
         </div>
 
         <h1
