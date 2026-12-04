@@ -51,6 +51,11 @@ export function CampaignComparisonCard({
       </CardHeader>
 
       <CardContent>
+        {campaigns.length === 0 && (
+          <p className="py-4 text-sm text-muted-foreground">
+            No campaigns for this source.
+          </p>
+        )}
         <div className="flex flex-col gap-2.5 md:hidden">
           {campaigns.map((campaign) => (
             <div

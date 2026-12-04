@@ -22,18 +22,18 @@
 | `/onboarding` | `(onboarding)` | `src/app/(onboarding)/onboarding/page.tsx` | **Completed** — 7-step guided business onboarding wizard with live workspace preview |
 | `/dashboard` | `(dashboard)` | `src/app/(dashboard)/dashboard/page.tsx` | **Completed** — Executive Profit & Outcome Overview inside `DashboardShell` |
 | `/dashboard/copilot` | `(dashboard)` | `src/app/(dashboard)/dashboard/copilot/page.tsx` | **Completed** — Evidence-cited AI Copilot, briefing history, and approval gate prototype |
+| `/dashboard/outcomes` | `(dashboard)` | `src/app/(dashboard)/dashboard/outcomes/page.tsx` | **Completed** — Verification ledger and evidence inspection prototype |
 | `/dashboard/products` | `(dashboard)` | `src/app/(dashboard)/dashboard/products/page.tsx` | **Completed** — Storefront-synced Products catalog, BDT unit economics, COGS simulation, and detail drawer |
 
 ---
 
 ## 2. Planned Routes (Static Prototype Phase)
 
-All routes below are **not yet implemented** and must use client-side prototype interactions and `BDT` mock data only.
+The routes below are **not yet implemented**; planned dashboard destinations show an availability message. Future implementations must use client-side prototype interactions and `BDT` mock data only.
 
 ### Workspace `(dashboard)`
 *(Uses `DashboardLayout` -> `DashboardShell` with collapsible sidebar, workspace switcher, dynamic breadcrumbs, `⌘K` command search, notifications, user menu, and `Demo Data · BDT` indicator)*
 - `/dashboard` — Executive Profit & Outcome Overview (completed).
-- `/dashboard/outcomes` — Outcome Verification Ledger (searchable/filterable table + `Sheet` evidence audit drawer).
 - `/dashboard/rules` — Contracts & Verification Rules (versioned rule criteria & exclusion windows).
 - `/dashboard/orders` — Orders & COD Reconciliation.
 - `/dashboard/products` — Products & Margin Catalog (completed).

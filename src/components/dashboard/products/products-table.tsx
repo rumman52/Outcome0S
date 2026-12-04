@@ -1,12 +1,12 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import { ProductsEmptyState } from "@/components/dashboard/products/products-empty-state";
 import { ProductsMobileList } from "@/components/dashboard/products/products-mobile-list";
 import { ToolBrandIcon } from "@/components/shared/common/tool-brand-icon";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { TablePagination } from "@/components/shared/common/table-pagination";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Table,
@@ -41,10 +41,6 @@ export function ProductsTable({
   onSelectProduct,
   onResetFilters,
 }: ProductsTableProps) {
-  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
-  const startItem = totalCount === 0 ? 0 : (page - 1) * pageSize + 1;
-  const endItem = Math.min(page * pageSize, totalCount);
-
   if (totalCount === 0) {
     return <ProductsEmptyState onResetFilters={onResetFilters} />;
   }
@@ -180,40 +176,13 @@ export function ProductsTable({
           </Table>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground sm:flex-row">
-          <p className="tabular-nums">
-            Showing <span className="font-medium text-ink">{startItem}</span>–
-            <span className="font-medium text-ink">{endItem}</span> of{" "}
-            <span className="font-medium text-ink">{totalCount}</span> synced
-            products
-          </p>
-
-          <div className="flex items-center gap-1.5">
-            <Button
-              type="button"
-              variant="outline"
-              size="xs"
-              disabled={page <= 1}
-              onClick={() => onPageChange(page - 1)}
-            >
-              <ChevronLeft className="size-3.5" aria-hidden="true" />
-              Previous
-            </Button>
-            <span className="px-2 font-medium text-ink tabular-nums">
-              Page {page} of {totalPages}
-            </span>
-            <Button
-              type="button"
-              variant="outline"
-              size="xs"
-              disabled={page >= totalPages}
-              onClick={() => onPageChange(page + 1)}
-            >
-              Next
-              <ChevronRight className="size-3.5" aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
+        <TablePagination
+          page={page}
+          pageSize={pageSize}
+          totalCount={totalCount}
+          itemLabel="synced products"
+          onPageChange={onPageChange}
+        />
       </CardContent>
     </Card>
   );

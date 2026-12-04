@@ -22,7 +22,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
   return (
     <SidebarProvider defaultOpen>
       <DashboardSidebar
-        workspaces={DEMO_WORKSPACES}
+        workspaces={DEMO_WORKSPACES.slice(0, 1)}
         activeWorkspace={activeWorkspace}
         onSelectWorkspace={setActiveWorkspace}
       />
@@ -35,7 +35,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
       <DashboardCommandMenu
         open={commandOpen}
         onOpenChange={setCommandOpen}
-        workspaces={DEMO_WORKSPACES}
+        workspaces={DEMO_WORKSPACES.slice(0, 1)}
         onSelectWorkspace={setActiveWorkspace}
       />
     </SidebarProvider>

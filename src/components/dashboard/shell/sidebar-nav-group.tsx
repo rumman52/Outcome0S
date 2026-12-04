@@ -58,9 +58,9 @@ export function SidebarNavGroup({ group, pathname }: SidebarNavGroupProps) {
                   onClick={() => toggleExpanded(item.id)}
                   aria-expanded={isOpen}
                   className={cn(
-                    "h-10 py-2.5 text-light/85 group-data-[collapsible=icon]:gap-0 hover:bg-forest-surface hover:text-light",
+                    "h-10 py-2.5 font-normal text-light/85 data-active:font-normal group-data-[collapsible=icon]:gap-0 hover:bg-forest-surface hover:text-light",
                     isActive &&
-                      "bg-forest-elevated font-semibold text-mint hover:bg-forest-elevated hover:text-mint [&_svg]:text-accent",
+                      "bg-forest-elevated text-mint hover:bg-forest-elevated hover:text-mint [&_svg]:text-accent",
                   )}
                 >
                   <Icon aria-hidden="true" />
@@ -90,9 +90,8 @@ export function SidebarNavGroup({ group, pathname }: SidebarNavGroupProps) {
                             isActive={subActive}
                             render={<Link href={subItem.href} />}
                             className={cn(
-                              "h-9 py-2 text-sage-border hover:bg-forest-surface hover:text-light",
-                              subActive &&
-                                "bg-forest-surface font-semibold text-mint",
+                              "h-9 py-2 font-normal text-sage-border data-active:font-normal hover:bg-forest-surface hover:text-light",
+                              subActive && "bg-forest-surface text-mint",
                             )}
                           >
                             <span>{subItem.label}</span>
@@ -113,9 +112,9 @@ export function SidebarNavGroup({ group, pathname }: SidebarNavGroupProps) {
                 isActive={isActive}
                 render={<Link href={item.href} />}
                 className={cn(
-                  "h-10 py-2.5 text-light/85 group-data-[collapsible=icon]:gap-0 hover:bg-forest-surface hover:text-light",
+                  "h-10 py-2.5 font-normal text-light/85 data-active:font-normal group-data-[collapsible=icon]:gap-0 hover:bg-forest-surface hover:text-light",
                   isActive &&
-                    "bg-forest-elevated font-semibold text-mint hover:bg-forest-elevated hover:text-mint [&_svg]:text-accent",
+                    "bg-forest-elevated text-mint hover:bg-forest-elevated hover:text-mint [&_svg]:text-accent",
                 )}
               >
                 <Icon aria-hidden="true" />

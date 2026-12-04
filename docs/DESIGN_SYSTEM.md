@@ -23,7 +23,7 @@ Light-mode `:root` is active (`color-scheme: light`). Never hardcode repeated he
 | `--green` | `#20b981` | `bg-green` / `--chart-3` — Positive chart accents |
 | `--mint` | `#bdf3d8` | `text-mint` / `bg-mint` — Hero accent headline, dark-surface eyebrows, CTA band, `::selection` |
 | `--mint-soft` | `#e1f6e8` | `bg-mint-soft` — Verified badge & step sequence chip background |
-| `--lime` | `#d7f4a8` | `bg-lime` / `--accent` — Primary CTA button on dark (`variant="accent"`) |
+| `--lime` | `#8ce383` | `bg-lime` / `--accent` — Primary CTA button on dark (`variant="accent"`) |
 | `--sage-border` | `#aec3b5` | `text-sage-border` — Secondary/muted copy on dark surfaces |
 
 ### Semantic & Status Tokens
@@ -55,7 +55,7 @@ Light-mode `:root` is active (`color-scheme: light`). Never hardcode repeated he
 
 ## 3. Layout, Spacing & Component Conventions
 
-- **Container:** Use the shared `.container` utility in `src/app/globals.css` (`max-width: 70rem`, `padding-inline: 1rem` -> `1.5rem` at `40rem` -> `2rem` at `64rem`).
+- **Container:** Use the shared `.container` utility in `src/app/globals.css` (`max-width: 80rem`, `padding-inline: 1rem` -> `1.5rem` at `40rem` -> `2rem` at `64rem`).
 - **Section Rhythm:** Alternating full-bleed bands (`bg-forest`, `bg-background`, `bg-card border-y border-border`, `bg-secondary`, `bg-mint` closing CTA, `bg-forest-deep` footer) with `py-16 lg:py-20`.
 - **Radii & Borders:** `--radius: 0.75rem`; `Card` uses `rounded-[14px]` (`0.875rem`) with `border-border` and `shadow-none`; dark ledger frames use `rounded-[1.1875rem] border border-pine bg-forest-surface`; `Button` uses `rounded-lg` (`h-10` default, `h-12` `lg`).
 - **Button Variants (`src/components/ui/button.tsx`):** `default` (ink), `accent` (lime), `outline`, `outline-dark` (pine border on forest), `secondary`, `ghost`, `destructive`, `link`.
@@ -72,3 +72,8 @@ Light-mode `:root` is active (`color-scheme: light`). Never hardcode repeated he
   - `RequestAccessSection` (`src/components/main/home/request-access-section.tsx`) — reusable closing `bg-mint` CTA band accepting custom `copy`.
   - `IndustryPanel` (`src/components/main/solutions/industry-panel.tsx`) — KPI strip + evidence timeline + stacked outcome breakdown bar.
 
+
+
+Dashboard pages use `DashboardContent` and `DashboardPageHeader` in `src/components/dashboard/shell/`; Overview, Copilot and Products in `src/components/dashboard/` provide the current dashboard visual reference. The verification ledger uses compact status summaries and an evidence inspection sheet.
+
+- **Table pagination:** `TablePagination` in `src/components/shared/common/table-pagination.tsx` provides the shared responsive range and previous/next controls used by Products and the Verification Ledger.

@@ -16,7 +16,7 @@
 - **Event & Phase:** AetherMind 2026 Hackathon — **Preliminary Static Frontend Prototype**.
 - **Restriction Window:** Active until **December 11, 2026, 12:00 PM Bangladesh Time (UTC+6)**, and continuing until explicit authorization is given.
 - **Allowed:** Static frontend pages, landing/auth/onboarding/dashboard UI, client-side prototype interactions, navigation/routing, clearly labeled mock business data (`BDT` currency for Bangladeshi demos), static/CSS/SVG charts and tables, responsive WCAG 2.2 AA layouts, and frontend-only Cloudflare deployment.
-- **Prohibited:** Functional backend services, Server Actions with business logic, functional API routes, database schemas/migrations/connections (Neon/Drizzle/Hyperdrive), Better Auth or real auth, external provider APIs, webhooks, Workers AI / LLM calls, runtime AI agents, Durable Objects, Queues, Workflows, Cron automation, R2/KV business persistence, or fake `fetch` calls.
+- **Prohibited:** Functional backend services, real backend business logic, functional API routes, database schemas/migrations/connections (Neon/Drizzle/Hyperdrive), Better Auth or real auth, external provider APIs, webhooks, Workers AI / LLM calls, runtime AI agents, Durable Objects, Queues, Workflows, Cron automation, R2/KV business persistence, or fake `fetch` calls.
 - **Planned Post-Prototype Architecture (Do NOT install or scaffold yet):** Cloudflare Workers, Hono, Neon PostgreSQL, Drizzle ORM, Hyperdrive, Better Auth, Cloudflare Agents SDK, Workers AI, Vercel AI SDK, Cloudflare AI Gateway, Durable Objects, Workflows, Queues, Cron Triggers, R2, KV, and external integrations (Meta Ads, Messenger, Instagram, WhatsApp Business, Google Ads, GA, Shopify, WooCommerce, Steadfast, Pathao, RedX, payment providers, CSV/spreadsheets).
 
 ---
@@ -32,7 +32,7 @@
 
 ### Approved `src/` Structure
 
-- `src/app/` — App Router pages, layouts, `globals.css` (`(main)`, `(auth)`, `(dashboard)`)
+- `src/app/` — App Router pages, layouts, `globals.css` (`(main)`, `(auth)`, `(onboarding)`, `(dashboard)`)
 - `src/components/ui/` — `shadcn/ui` primitives
 - `src/components/shared/common/` — Cross-route shared chrome (`Navbar`, `Footer`, `BrandLogo`, `DesktopNavLinks`, `MobileNavLinks`)
 - `src/components/{main,auth,dashboard}/` — Feature/page components (one React component per file, max 250 lines)
@@ -42,5 +42,12 @@
 - `src/validators/` — Optional client-side Zod schemas (`<name>.validator.ts`)
 - `src/constants/` — Static UI copy and configuration (`<name>.constant.ts`)
 - `src/mocks/` — Clearly labeled mock `BDT` demo data (`<name>.mock.ts`)
+- `src/actions/` — Prototype form flow and validation, including existing simulated Server Actions; no API calls, real auth, persistence, or backend business logic.
 - `src/lib/` — Frontend utilities (`utils.ts`, `nav.util.ts`)
+
+
+
+## Working conventions
+
+Project rules are in `.agents/rules/`, agent configurations in `.agents/agents/`, and task-specific skills are routed by `AGENTS.md`. Follow the branch workflow there. Dashboard demo outcomes illustrate verification against evidence; they do not establish advertising causation.
 
