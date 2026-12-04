@@ -16,6 +16,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { axisMoney, money, profitTotals } from "@/lib/profit-analytics.util";
 import type { AnalyticsDataProps } from "@/types/profit-analytics.type";
 
@@ -46,7 +54,7 @@ export function ProfitTrend({ entries }: AnalyticsDataProps) {
         <div
           className="h-64"
           role="img"
-          aria-label="Weekly revenue, variable costs and contribution profit. Values are available in the tooltip."
+          aria-label="Weekly revenue, variable costs and contribution profit. The data table follows the chart."
         >
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
@@ -94,6 +102,31 @@ export function ProfitTrend({ entries }: AnalyticsDataProps) {
             </LineChart>
           </ResponsiveContainer>
         </div>
+        <details className="mt-4 text-sm">
+          <summary className="cursor-pointer font-medium focus-visible:outline-2 focus-visible:outline-ring">
+            View weekly data
+          </summary>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead scope="col">Week</TableHead>
+                <TableHead scope="col">Revenue</TableHead>
+                <TableHead scope="col">Variable costs</TableHead>
+                <TableHead scope="col">Contribution</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {data.map((row) => (
+                <TableRow key={row.week}>
+                  <TableHead scope="row">{row.week}</TableHead>
+                  <TableCell>{money(row.Revenue)}</TableCell>
+                  <TableCell>{money(row.Costs)}</TableCell>
+                  <TableCell>{money(row.Contribution)}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </details>
       </CardContent>
     </Card>
   );
