@@ -1,14 +1,11 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DashboardPreviewFrame } from "@/components/shared/common/dashboard-preview-frame";
 import { Separator } from "@/components/ui/separator";
 import { COMMERCE_SOLUTIONS_COPY } from "@/constants/solutions.constant";
-import { COURIER_RECONCILIATION_MOCK } from "@/mocks/solutions-ledger.mock";
 
 import type { CommerceSectionProps } from "@/types/solutions.type";
 
 export function CommerceSection({
   copy = COMMERCE_SOLUTIONS_COPY,
-  orders = COURIER_RECONCILIATION_MOCK,
 }: CommerceSectionProps) {
   return (
     <section
@@ -76,54 +73,11 @@ export function CommerceSection({
               </span>
             </div>
 
-            <Card className="gap-0 border-0 shadow-none">
-              <CardHeader className="border-b border-border py-3">
-                <CardTitle className="text-sm font-semibold">
-                  Courier &amp; COD Settlement Ledger
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="overflow-x-auto p-0">
-                <table className="w-full min-w-[30rem] text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-border bg-muted/60 text-[0.6875rem] font-bold tracking-[0.06em] uppercase text-muted-foreground">
-                      <th className="px-4 py-2.5">Order</th>
-                      <th className="px-4 py-2.5">Courier</th>
-                      <th className="px-4 py-2.5 text-right">COD</th>
-                      <th className="px-4 py-2.5 text-right">Net Margin</th>
-                      <th className="px-4 py-2.5 text-right">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {orders.map((order) => (
-                      <tr key={order.orderId} className="bg-card">
-                        <td className="px-4 py-3">
-                          <p className="font-mono font-semibold text-foreground">
-                            {order.orderId}
-                          </p>
-                          <p className="text-[0.6875rem] text-muted-foreground">
-                            {order.merchant}
-                          </p>
-                        </td>
-                        <td className="px-4 py-3 font-medium text-foreground">
-                          {order.courier}
-                        </td>
-                        <td className="px-4 py-3 text-right font-semibold tabular-nums text-foreground">
-                          {order.amountBdt}
-                        </td>
-                        <td className="px-4 py-3 text-right font-semibold tabular-nums text-emerald">
-                          {order.marginBdt}
-                        </td>
-                        <td className="px-4 py-3 text-right">
-                          <Badge variant={order.statusVariant}>
-                            {order.statusLabel}
-                          </Badge>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </CardContent>
-            </Card>
+            <DashboardPreviewFrame
+              src="/images/previews/orders-cod.png"
+              alt="OutcomeOS Orders and COD courier reconciliation across Steadfast, Pathao, and RedX"
+              tone="dark"
+            />
           </aside>
         </div>
       </div>

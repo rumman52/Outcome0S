@@ -1,17 +1,13 @@
 import { TrendingUp } from "lucide-react";
+import Image from "next/image";
 
-import { EvidenceLedger } from "@/components/main/home/evidence-ledger";
 import { HeroHeadline } from "@/components/main/home/hero-headline";
 import { LinkButton } from "@/components/ui/button";
 import { HERO_COPY } from "@/constants/home.constant";
-import { SAMPLE_EVIDENCE_RECORD } from "@/mocks/home.mock";
 
 import type { HeroSectionProps } from "@/types/home.type";
 
-export function HeroSection({
-  copy = HERO_COPY,
-  record = SAMPLE_EVIDENCE_RECORD,
-}: HeroSectionProps) {
+export function HeroSection({ copy = HERO_COPY }: HeroSectionProps) {
   return (
     <section
       aria-labelledby="hero-heading"
@@ -61,8 +57,15 @@ export function HeroSection({
           </div>
         </div>
 
-        <div className="w-full max-w-4xl">
-          <EvidenceLedger record={record} />
+        <div className="w-full max-w-5xl">
+          <Image
+            src="/images/home/dashboard-mockup.png"
+            alt="OutcomeOS Executive Overview dashboard showing BDT contribution profit, verified revenue, and order verification funnel"
+            width={1447}
+            height={1087}
+            priority
+            className="h-auto w-full rounded-2xl"
+          />
         </div>
       </div>
     </section>

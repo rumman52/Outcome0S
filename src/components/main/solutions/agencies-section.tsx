@@ -1,20 +1,11 @@
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { DashboardPreviewFrame } from "@/components/shared/common/dashboard-preview-frame";
 import { Separator } from "@/components/ui/separator";
 import { AGENCIES_SECTION_COPY } from "@/constants/solutions.constant";
-import { AGENCY_PORTFOLIO_MOCK } from "@/mocks/solutions-ledger.mock";
 
 import type { AgenciesSectionProps } from "@/types/solutions.type";
 
 export function AgenciesSection({
   copy = AGENCIES_SECTION_COPY,
-  clients = AGENCY_PORTFOLIO_MOCK,
 }: AgenciesSectionProps) {
   return (
     <section
@@ -25,60 +16,10 @@ export function AgenciesSection({
       <div className="container">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="order-2 min-w-0 lg:order-1 lg:col-span-7">
-            <Card className="gap-0 bg-card shadow-none">
-              <CardHeader className="border-b border-border pb-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <CardTitle className="text-lg">
-                      {copy.portfolioTitle}
-                    </CardTitle>
-                    <CardDescription>{copy.portfolioSubtitle}</CardDescription>
-                  </div>
-                  <Badge variant="sandbox">Shared Client View</Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="overflow-x-auto p-0">
-                <table className="w-full min-w-[30rem] text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-border bg-muted/50 text-[0.6875rem] font-bold tracking-[0.06em] uppercase text-muted-foreground">
-                      <th className="px-5 py-3">Client</th>
-                      <th className="px-4 py-3 text-right">Ad Spend</th>
-                      <th className="px-4 py-3 text-right">Reported</th>
-                      <th className="px-4 py-3 text-right">Verified</th>
-                      <th className="px-5 py-3 text-right">Fee Eligibility</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {clients.map((client) => (
-                      <tr key={client.clientName}>
-                        <td className="px-5 py-3.5">
-                          <p className="font-semibold text-foreground">
-                            {client.clientName}
-                          </p>
-                          <p className="text-[0.6875rem] text-muted-foreground">
-                            {client.channel}
-                          </p>
-                        </td>
-                        <td className="px-4 py-3.5 text-right font-medium tabular-nums text-foreground">
-                          {client.spendBdt}
-                        </td>
-                        <td className="px-4 py-3.5 text-right tabular-nums text-muted-foreground">
-                          {client.reportedRoas}
-                        </td>
-                        <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-emerald">
-                          {client.verifiedRoas}
-                        </td>
-                        <td className="px-5 py-3.5 text-right">
-                          <Badge variant={client.statusVariant}>
-                            {client.feeStatus}
-                          </Badge>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </CardContent>
-            </Card>
+            <DashboardPreviewFrame
+              src="/images/previews/campaigns-roas.png"
+              alt="OutcomeOS Campaigns dashboard comparing platform-reported ROAS vs. verified cash-collected ROAS"
+            />
           </div>
 
           <div className="order-1 flex flex-col gap-5 lg:order-2 lg:col-span-5">

@@ -1,14 +1,9 @@
-import { Sparkles } from "lucide-react";
-
 import { ApprovalQueue } from "@/components/main/how-it-works/approval-queue";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DashboardPreviewFrame } from "@/components/shared/common/dashboard-preview-frame";
 import { STAGE_COPY } from "@/constants/how-it-works.constant";
-import { AI_RECOMMENDATION_MOCK } from "@/mocks/how-it-works-actions.mock";
 
 export function ActionReview() {
   const { stage6, stage7 } = STAGE_COPY;
-  const ai = AI_RECOMMENDATION_MOCK;
 
   return (
     <section
@@ -32,50 +27,15 @@ export function ActionReview() {
             </p>
           </div>
 
-          <Card className="gap-4 border-border shadow-none">
-            <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
-              <div className="flex items-center gap-2">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-mint-soft text-emerald">
-                  <Sparkles className="size-4" aria-hidden="true" />
-                </span>
-                <CardTitle className="text-base font-semibold text-foreground">
-                  {ai.title}
-                </CardTitle>
-              </div>
-              <Badge variant="elevated">{ai.badgeLabel}</Badge>
-            </CardHeader>
-
-            <CardContent className="flex flex-col gap-4">
-              <p className="text-sm leading-6 text-foreground">
-                {ai.observation}
-              </p>
-
-              <div className="rounded-lg bg-secondary/80 p-3">
-                <p className="text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-emerald">
-                  Cited Evidence
-                </p>
-                <ul className="mt-1.5 flex flex-col gap-1 text-xs text-foreground">
-                  {ai.evidenceCitations.map((citation) => (
-                    <li key={citation}>• {citation}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border-t border-border pt-3">
-                <p className="text-xs font-semibold text-foreground">
-                  Proposed Action: {ai.proposedAction}
-                </p>
-                <p className="mt-1 font-mono text-xs font-semibold text-emerald">
-                  {ai.projectedImpact}
-                </p>
-              </div>
-            </CardContent>
-          </Card>
+          <DashboardPreviewFrame
+            src="/images/previews/ai-copilot.png"
+            alt="OutcomeOS AI Copilot briefing with cited evidence and human approval gate"
+          />
         </div>
 
         <div id="stage-7" className="flex flex-col gap-5 lg:col-span-6">
           <div className="flex flex-col gap-2">
-            <p className="text-[0.6875rem] leading-4 font-bold tracking-[0.1em] uppercase text-emerald">
+            <p className="text-[0.6875rem] leading-4 font-bold tracking-widest uppercase text-emerald">
               {stage7.eyebrow}
             </p>
             <h2
