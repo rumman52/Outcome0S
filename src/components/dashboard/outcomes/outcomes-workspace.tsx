@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { Search, ShieldCheck } from "lucide-react";
 import { OutcomeDetail } from "@/components/dashboard/outcomes/outcome-detail";
 import { OutcomeTable } from "@/components/dashboard/outcomes/outcome-table";
 import { TablePagination } from "@/components/shared/common/table-pagination";
@@ -18,6 +16,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DISPUTED_OUTCOMES } from "@/mocks/disputed-outcomes.mock";
 import { LEDGER_OUTCOMES } from "@/mocks/outcomes.mock";
 import type { LedgerOutcome } from "@/types/outcomes.type";
+import { Search, ShieldCheck } from "lucide-react";
+import { useState } from "react";
 
 const OUTCOMES = [...LEDGER_OUTCOMES, ...DISPUTED_OUTCOMES];
 const PAGE_SIZE = 5;
@@ -68,10 +68,7 @@ export function OutcomesWorkspace() {
         </div>
         <div className="grid grid-cols-2 rounded-xl border border-border bg-card sm:grid-cols-4">
           {STATUSES.slice(1).map((item) => (
-            <div
-              key={item}
-              className="border-border p-4 even:border-l sm:border-l"
-            >
+            <div key={item} className="p-4">
               <p className="text-xs text-muted-foreground capitalize">{item}</p>
               <p className="mt-3 text-2xl font-semibold tabular-nums">
                 {OUTCOMES.filter((outcome) => outcome.status === item).length}
@@ -85,7 +82,7 @@ export function OutcomesWorkspace() {
         className="overflow-hidden rounded-xl border border-border bg-card [&_nav]:border-t-0"
         aria-label="Verification ledger records"
       >
-        <div className="px-4 pt-4 sm:px-5">
+        <div className="px-4 py-4 sm:px-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <h2 className="font-semibold">Outcome records</h2>
