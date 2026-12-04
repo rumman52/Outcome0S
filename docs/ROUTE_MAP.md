@@ -19,15 +19,13 @@
 | `/reset-password` | `(auth)` | `src/app/(auth)/reset-password/page.tsx` | **Completed** — New password form with live requirements checklist |
 | `/verify-email` | `(auth)` | `src/app/(auth)/verify-email/page.tsx` | **Completed** — 6-digit email verification OTP |
 | `/auth-error` | `(auth)` | `src/app/(auth)/auth-error/page.tsx` | **Completed** — Recoverable authentication error states (`?reason=...`) |
+| `/onboarding` | `(onboarding)` | `src/app/(onboarding)/onboarding/page.tsx` | **Completed** — 7-step guided business onboarding wizard with live workspace preview |
 
 ---
 
 ## 2. Planned Routes (Static Prototype Phase)
 
 All routes below are **not yet implemented** and must use client-side prototype interactions and `BDT` mock data only.
-
-### Onboarding `(auth)` or `(onboarding)`
-- `/onboarding` — 4-step client wizard: Business & `BDT` setup -> Outcome template -> Mock channel/courier connectors (`Meta Ads`, `Steadfast`, `Pathao`, `RedX`, `bKash`) -> Launch `/dashboard`.
 
 ### Workspace `(dashboard)`
 *(Dedicated `DashboardLayout` with sidebar, workspace header, date-range filter, and `Demo Data · BDT` indicator)*

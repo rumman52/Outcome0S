@@ -24,6 +24,9 @@ const INITIAL_STATE: AuthActionState<LoginInputs> = { success: false };
 
 export function LoginForm() {
   const [googleMessage, setGoogleMessage] = useState<string | null>(null);
+  const [activeFeedback, setActiveFeedback] = useState<"form" | "google">(
+    "form",
+  );
   const [rememberMe, setRememberMe] = useState(true);
   const [state, formAction, isPending] = useActionState(
     handleLoginSubmit,
@@ -31,17 +34,28 @@ export function LoginForm() {
   );
 
   const errorBanner =
-    !state.errors && state.message && !state.success ? state.message : null;
-  const successBanner = state.success ? state.message : googleMessage;
+    activeFeedback === "form" &&
+    !state.errors &&
+    state.message &&
+    !state.success
+      ? state.message
+      : null;
+  const successBanner =
+    activeFeedback === "google"
+      ? googleMessage
+      : state.success
+        ? state.message
+        : null;
 
   return (
     <div className="flex flex-col gap-5">
       <GoogleAuthButton
         label="Continue with Google"
         disabled={isPending}
-        onSuccess={(email) =>
-          setGoogleMessage(`Google sign-in ready for ${email}.`)
-        }
+        onSuccess={(email) => {
+          setActiveFeedback("google");
+          setGoogleMessage(`Google sign-in ready for ${email}.`);
+        }}
       />
 
       <FieldSeparator className="**:data-[slot=field-separator-content]:bg-card">
@@ -56,11 +70,19 @@ export function LoginForm() {
         actionLabel="Recover account access"
         actionHref="/auth-error?reason=invalid-credentials"
       />
-      <FormAlert variant="success" message={successBanner} />
+      <FormAlert
+        variant="success"
+        message={successBanner}
+        actionLabel={successBanner ? "Continue to workspace setup" : undefined}
+        actionHref={successBanner ? "/onboarding" : undefined}
+      />
 
       <form
         action={formAction}
-        onSubmit={() => setGoogleMessage(null)}
+        onSubmit={() => {
+          setActiveFeedback("form");
+          setGoogleMessage(null);
+        }}
         noValidate
         className="flex flex-col gap-5"
       >
@@ -75,7 +97,7 @@ export function LoginForm() {
             placeholder="founder@brand.com"
             autoComplete="email"
             required
-            error={state.errors?.email}
+            error={activeFeedback === "form" ? state.errors?.email : undefined}
             disabled={isPending}
           />
 
@@ -88,7 +110,9 @@ export function LoginForm() {
             placeholder="Enter your password"
             autoComplete="current-password"
             required
-            error={state.errors?.password}
+            error={
+              activeFeedback === "form" ? state.errors?.password : undefined
+            }
             disabled={isPending}
             rightSlot={
               <Link

@@ -3,7 +3,7 @@ name: debugger
 description: Investigates persistent build, runtime, dependency, or performance failures. Returns root cause and evidence. Start read-only. Skip obvious syntax fixes.
 subagent: true
 mainAgent: false
-model: pro
+model: flash
 commandExecutionPolicy: off
 tools:
   - read_file

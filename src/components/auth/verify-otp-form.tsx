@@ -58,13 +58,13 @@ export function VerifyOtpForm({
             <p className="text-sm font-semibold">Email verified</p>
             <p className="text-xs leading-relaxed">
               <span className="break-all font-medium">{defaultEmail}</span> is
-              confirmed. Sign in to access your workspace.
+              confirmed. Continue to set up your business workspace.
             </p>
           </div>
         </div>
 
-        <LinkButton href="/login" size="lg" className="w-full">
-          Continue to sign in
+        <LinkButton href="/onboarding" size="lg" className="w-full">
+          Continue to workspace setup
         </LinkButton>
       </div>
     );
@@ -87,8 +87,16 @@ export function VerifyOtpForm({
       <FormAlert
         variant="error"
         message={hasOtpRejection ? state.message : null}
-        actionLabel="Request a new code"
-        actionHref="/auth-error?reason=expired-otp"
+        actionLabel={
+          mode === "email-verification"
+            ? "Return to sign up"
+            : "Request a new code"
+        }
+        actionHref={
+          mode === "email-verification"
+            ? "/signup"
+            : "/auth-error?reason=expired-otp"
+        }
       />
 
       {resentNote ? (
@@ -98,7 +106,12 @@ export function VerifyOtpForm({
         </p>
       ) : null}
 
-      <form action={formAction} noValidate className="flex flex-col gap-5">
+      <form
+        action={formAction}
+        onSubmit={() => setResentNote(false)}
+        noValidate
+        className="flex flex-col gap-5"
+      >
         <input type="hidden" name="mode" value={mode} />
         <input type="hidden" name="email" value={defaultEmail} />
 
