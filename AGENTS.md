@@ -6,8 +6,9 @@ Authoritative AI development entry point for the **OutcomeOS** frontend reposito
 
 1. Read this file fully.
 2. Read every file in `.agents/rules/` — these are non-negotiable project standards.
-3. Check the Skill Routing Table below. If a skill matches the task, read its `SKILL.md` before acting.
-4. Only then plan or write code.
+3. Read the persistent context docs in `docs/` (`PROJECT_CONTEXT.md`, `DESIGN_SYSTEM.md`, `DEVELOPMENT_PROGRESS.md`, `ROUTE_MAP.md`) to recover visual tokens, completed routes, and remaining roadmap.
+4. Check the Skill Routing Table below. If a skill matches the task, read its `SKILL.md` before acting.
+5. Only then plan or write code.
 
 If a rule and a skill conflict, **`.agents/rules/` win**.
 
@@ -56,6 +57,15 @@ Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `comp
 | `.agents/rules/09-components.md` | 250-line max, 1 component/file, `"use client"` on leaf, WCAG 2.2 AA, BDT mocks |
 | `.agents/rules/10-imports-exports.md` | Named exports (App Router default exception), `@/` alias only |
 | `.agents/rules/11-error-formatting-env.md` | Error states, formatting, comments ("why"), public-repo hygiene |
+
+### Project Memory & Context Docs (`docs/`)
+
+| Document | Purpose |
+| --- | --- |
+| `docs/PROJECT_CONTEXT.md` | Product scope, hackathon phase restrictions, stack, `src/` architecture |
+| `docs/DESIGN_SYSTEM.md` | Exact CSS variables (`globals.css`), typography, layout, reusable components |
+| `docs/DEVELOPMENT_PROGRESS.md` | Completed pages (`/`, `/platform`, `/solutions`), decisions, roadmap |
+| `docs/ROUTE_MAP.md` | Completed and planned `(main)`, `(auth)`, onboarding, and `(dashboard)` routes |
 
 ---
 
