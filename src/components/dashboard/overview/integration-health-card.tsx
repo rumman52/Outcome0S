@@ -1,5 +1,9 @@
 import { AlertTriangle, ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
 
+import {
+  ToolBrandIcon,
+  resolveBrandIdFromProvider,
+} from "@/components/shared/common/tool-brand-icon";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import {
@@ -57,11 +61,19 @@ export function IntegrationHealthCard({
                   className="flex flex-col justify-between gap-2 rounded-xl border border-border bg-background/60 p-3 text-xs"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-ink">{item.name}</p>
-                      <p className="text-[11px] text-muted-foreground">
-                        {item.category}
-                      </p>
+                    <div className="flex items-center gap-2">
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
+                        <ToolBrandIcon
+                          brand={resolveBrandIdFromProvider(item.name)}
+                          className="size-4"
+                        />
+                      </span>
+                      <div>
+                        <p className="font-semibold text-ink">{item.name}</p>
+                        <p className="text-[11px] text-muted-foreground">
+                          {item.category}
+                        </p>
+                      </div>
                     </div>
                     {healthy ? (
                       <CheckCircle2
