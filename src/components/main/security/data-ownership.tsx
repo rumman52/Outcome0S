@@ -51,6 +51,7 @@ export function DataOwnership() {
                       variant={
                         pillar.tone === "prototype" ? "verified" : "neutral"
                       }
+                      className="h-auto min-h-6.5 max-w-full whitespace-normal text-left"
                     >
                       {pillar.statusLabel}
                     </Badge>

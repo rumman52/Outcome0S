@@ -64,7 +64,7 @@ export const COMMERCE_SOLUTIONS_COPY: CommerceSolutionsCopy = {
   eyebrow: "E-COMMERCE & F-COMMERCE COD",
   title: "Stop paying ad platforms for returned parcels.",
   description:
-    "In Bangladesh e-commerce and Facebook Messenger commerce, a checkout click is not revenue. OutcomeOS reconciles Meta Ads and website orders against Steadfast, Pathao, and RedX delivery settlements before marking an outcome verified.",
+    "Across global e-commerce and social/COD commerce, a checkout click is not revenue. OutcomeOS reconciles Meta Ads and website orders against courier delivery settlements (including Steadfast, Pathao, and RedX) before marking an outcome verified.",
   pairs: [
     {
       id: "cod-rto",

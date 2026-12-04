@@ -98,7 +98,7 @@ export function OtpInput({
         role="group"
         aria-labelledby={labelledBy}
         aria-label={labelledBy ? undefined : `${OTP_LENGTH}-digit code`}
-        className="grid grid-cols-6 gap-2 sm:gap-2.5"
+        className="grid grid-cols-6 gap-1.5 sm:gap-2.5"
       >
         {digits.map((digit, index) => (
           <input

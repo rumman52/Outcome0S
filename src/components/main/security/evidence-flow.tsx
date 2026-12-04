@@ -98,7 +98,7 @@ export function EvidenceFlow() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {PROVIDER_SCOPE_CARDS.map((card) => (
               <article
                 key={card.id}

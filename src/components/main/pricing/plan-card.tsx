@@ -1,8 +1,7 @@
 import { Check } from "lucide-react";
-import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import type { PlanCardProps } from "@/types/pricing.type";
@@ -18,13 +17,13 @@ export function PlanCard({ plan, cadence }: PlanCardProps) {
     <article
       aria-labelledby={`plan-heading-${plan.id}`}
       className={cn(
-        "flex flex-col justify-between gap-6 rounded-[1.1875rem] border bg-forest-surface p-6 transition-colors",
+        "flex flex-col justify-between gap-6 rounded-[1.1875rem] border bg-forest-surface p-5 transition-colors sm:p-6",
         plan.highlighted ? "border-mint/70 ring-1 ring-mint/25" : "border-pine",
       )}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2
               id={`plan-heading-${plan.id}`}
               className="font-heading text-xl font-semibold text-light"
@@ -55,25 +54,25 @@ export function PlanCard({ plan, cadence }: PlanCardProps) {
         </div>
 
         <dl className="grid grid-cols-1 gap-2 rounded-xl border border-pine bg-forest p-3.5 text-xs">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <dt className="text-sage-border">Workspaces</dt>
             <dd className="font-semibold text-light tabular-nums">
               {plan.workspacesLimit}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <dt className="text-sage-border">Verified outcomes</dt>
             <dd className="font-semibold text-light tabular-nums">
               {plan.outcomesLimit}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <dt className="text-sage-border">AI Copilot</dt>
             <dd className="font-semibold text-mint tabular-nums">
               {plan.aiAllowance}
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <dt className="text-sage-border">Team access</dt>
             <dd className="font-semibold text-light tabular-nums">
               {plan.seatsLimit}
@@ -94,18 +93,14 @@ export function PlanCard({ plan, cadence }: PlanCardProps) {
         </ul>
       </div>
 
-      <Link
+      <LinkButton
         href={plan.ctaHref}
-        className={cn(
-          buttonVariants({
-            variant: plan.highlighted ? "accent" : "outline-dark",
-            size: "lg",
-          }),
-          "w-full focus-visible:border-mint focus-visible:ring-mint/80",
-        )}
+        variant={plan.highlighted ? "accent" : "outline-dark"}
+        size="lg"
+        className="w-full focus-visible:border-mint focus-visible:ring-mint/80"
       >
         {plan.ctaLabel}
-      </Link>
+      </LinkButton>
     </article>
   );
 }

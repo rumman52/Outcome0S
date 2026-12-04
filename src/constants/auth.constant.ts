@@ -62,7 +62,7 @@ export const AUTH_ERROR_DETAILS: Record<AuthErrorReason, AuthErrorDetail> = {
     code: "ACCESS_PENDING",
     title: "Your early-access invite is still pending",
     description:
-      "OutcomeOS is onboarding Bangladeshi merchants and agencies in batches. You can submit or update your access request below.",
+      "OutcomeOS is onboarding e-commerce brands, agencies, and COD merchants in batches. You can submit or update your access request below.",
     primaryActionLabel: "Request early access",
     primaryActionHref: "/request-access",
     secondaryActionLabel: "Back to sign in",

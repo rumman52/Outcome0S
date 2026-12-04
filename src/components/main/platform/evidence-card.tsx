@@ -18,7 +18,7 @@ export function EvidenceCard({ record }: EvidenceCardProps) {
     <aside aria-label={record.mastheadTitle} className="w-full">
       <Card className="gap-2.5 rounded-[0.875rem] border-0 p-6 shadow-none">
         <CardHeader className="gap-2 p-0">
-          <div className="flex w-full items-center justify-between gap-2 text-[0.6875rem] leading-4">
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 text-[0.6875rem] leading-4">
             <span className="font-bold tracking-[0.1em] uppercase text-emerald">
               {record.recordCode}
             </span>
@@ -46,7 +46,7 @@ export function EvidenceCard({ record }: EvidenceCardProps) {
             ))}
           </ol>
 
-          <div className="flex items-center justify-between gap-3 rounded-lg bg-muted px-2.5 py-[0.4375rem]">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted px-2.5 py-2">
             <Badge variant="verified">
               <Image
                 src="/images/home/status-dot-emerald.svg"

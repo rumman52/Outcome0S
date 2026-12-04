@@ -3,9 +3,10 @@ import type { HeroCopy } from "@/types/home.type";
 export const HERO_COPY: HeroCopy = {
   eyebrow: "OUTCOME VERIFICATION FOR GROWTH TEAMS",
   headlinePrimary: "Stop chasing orders.",
-  headlineAccent: "Start growing real profit.",
+  headlineAccentPrefix: "Start growing ",
+  headlinePhrases: ["real profit.", "true margin.", "verified ROI."],
   description:
-    "Ad platforms count cancelled and returned COD orders as wins. OutcomeOS reconciles Meta Ads, courier deliveries, and settled BDT revenue into one verified ledger.",
+    "Ad platforms count cancelled, returned, and unpaid orders as wins. OutcomeOS reconciles ad spend, deliveries, and settled revenue into one verified ledger.",
   primaryAction: {
     label: "Request access",
     href: "/request-access",

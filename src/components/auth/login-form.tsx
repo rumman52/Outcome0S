@@ -93,7 +93,7 @@ export function LoginForm() {
             rightSlot={
               <Link
                 href="/forgot-password"
-                className="text-xs font-medium text-emerald transition-colors hover:text-forest hover:underline"
+                className="inline-flex min-h-8 items-center rounded px-1 text-xs font-medium text-emerald transition-colors hover:text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Forgot password?
               </Link>

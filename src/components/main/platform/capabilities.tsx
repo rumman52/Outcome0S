@@ -9,16 +9,16 @@ export function Capabilities({
   return (
     <section
       aria-labelledby="platform-details-heading"
-      className="w-full bg-card py-16 lg:py-[5.25rem]"
+      className="w-full bg-card py-16 lg:py-20"
     >
-      <div className="container flex flex-col gap-[1.875rem]">
-        <div className="flex flex-col items-start gap-[0.6875rem]">
+      <div className="container flex flex-col gap-8">
+        <div className="flex flex-col items-start gap-3">
           <p className="text-[0.6875rem] leading-4 font-bold tracking-[0.1em] uppercase text-emerald">
             {copy.eyebrow}
           </p>
           <h2
             id="platform-details-heading"
-            className="font-heading text-3xl font-semibold tracking-[-0.052em] text-foreground sm:text-4xl lg:text-[3.25rem] lg:leading-[1.115]"
+            className="font-heading text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[3.25rem] lg:leading-[1.12]"
           >
             {copy.title}
           </h2>

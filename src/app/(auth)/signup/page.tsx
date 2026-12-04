@@ -6,7 +6,7 @@ import { SignupForm } from "@/components/auth/signup-form";
 export const metadata: Metadata = {
   title: "Create account — OutcomeOS",
   description:
-    "Create your invited OutcomeOS early-access account or request access for your Bangladeshi e-commerce or agency team.",
+    "Create your OutcomeOS account or request early access for your e-commerce, agency, or service team.",
 };
 
 export default function SignupPage() {

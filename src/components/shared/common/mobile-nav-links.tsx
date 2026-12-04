@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { BrandLogo } from "@/components/shared/common/brand-logo";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, LinkButton } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
@@ -63,7 +63,7 @@ export function MobileNavLinks({
               variant="outline-dark"
               size="icon"
               aria-label="Open navigation menu"
-              className="focus-visible:border-mint focus-visible:ring-mint/80"
+              className="size-11 focus-visible:border-mint focus-visible:ring-mint/80"
             />
           }
         >
@@ -72,10 +72,10 @@ export function MobileNavLinks({
         <SheetContent
           side="right"
           showCloseButton={false}
-          className="overflow-y-auto border-pine bg-forest text-light lg:hidden"
+          className="data-[side=right]:w-[min(88vw,24rem)] overflow-y-auto border-pine bg-forest text-light lg:hidden"
         >
-          <SheetHeader className="flex flex-row items-center justify-between gap-4 border-b border-pine px-6 py-4">
-            <div>
+          <SheetHeader className="flex flex-row items-center justify-between gap-3 border-b border-pine px-4 py-4 sm:px-6">
+            <div className="min-w-0">
               <BrandLogo tone="dark" onClick={handleClose} />
               <SheetTitle className="sr-only">Primary navigation</SheetTitle>
               <SheetDescription className="sr-only">
@@ -89,7 +89,7 @@ export function MobileNavLinks({
                   variant="outline-dark"
                   size="icon"
                   aria-label="Close navigation menu"
-                  className="focus-visible:border-mint focus-visible:ring-mint/80"
+                  className="size-11 focus-visible:border-mint focus-visible:ring-mint/80"
                 />
               }
             >
@@ -131,26 +131,24 @@ export function MobileNavLinks({
           </div>
 
           <div className="flex flex-col gap-3 px-6 py-4">
-            <Link
+            <LinkButton
               href={signInHref}
               onClick={handleClose}
-              className={cn(
-                buttonVariants({ variant: "outline-dark", size: "lg" }),
-                "w-full focus-visible:border-mint focus-visible:ring-mint/80",
-              )}
+              variant="outline-dark"
+              size="lg"
+              className="w-full focus-visible:border-mint focus-visible:ring-mint/80"
             >
               {signInLabel}
-            </Link>
-            <Link
+            </LinkButton>
+            <LinkButton
               href={requestAccessHref}
               onClick={handleClose}
-              className={cn(
-                buttonVariants({ variant: "accent", size: "lg" }),
-                "w-full focus-visible:border-mint focus-visible:ring-mint/80",
-              )}
+              variant="accent"
+              size="lg"
+              className="w-full focus-visible:border-mint focus-visible:ring-mint/80"
             >
               {requestAccessLabel}
-            </Link>
+            </LinkButton>
           </div>
         </SheetContent>
       </Sheet>

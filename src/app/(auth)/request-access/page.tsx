@@ -6,7 +6,7 @@ import { RequestAccessForm } from "@/components/auth/request-access-form";
 export const metadata: Metadata = {
   title: "Request early access — OutcomeOS",
   description:
-    "Request early access to OutcomeOS for Bangladeshi e-commerce, F-commerce COD merchants, and marketing agencies.",
+    "Request early access to OutcomeOS for e-commerce brands, COD merchants, marketing agencies, and service teams.",
 };
 
 export default function RequestAccessPage() {

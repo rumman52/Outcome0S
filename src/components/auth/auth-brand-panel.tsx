@@ -40,7 +40,7 @@ export function AuthBrandPanel() {
 
       <div className="relative z-10 my-auto flex max-w-[33rem] flex-col gap-5 py-8">
         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-pine bg-forest-surface/90 px-3 py-1.5 text-xs font-medium text-light">
-          <span className="inline-flex size-5 items-center justify-center rounded-full bg-green/20 text-mint">
+          <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-green/20 text-mint">
             <TrendingUp className="size-3" aria-hidden="true" />
           </span>
           <span>Your Outcome Verification Partner</span>

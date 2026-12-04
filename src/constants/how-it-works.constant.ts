@@ -60,7 +60,7 @@ export const STAGE_COPY = {
     title:
       "Start with CSV imports or a demo workspace—no full integration required.",
     description:
-      "You do not need to connect every ad platform, store, or courier API on day one. Upload a CSV export from your existing spreadsheet or explore a pre-loaded Bangladeshi BDT demo workspace immediately.",
+      "You do not need to connect every ad platform, store, or courier API on day one. Upload a CSV export from your existing spreadsheet or explore a pre-loaded BDT demo workspace immediately.",
     highlights: [
       "Upload CSV or Excel order and courier sheets in under two minutes",
       "Launch a pre-populated Demo Workspace with realistic BDT data",

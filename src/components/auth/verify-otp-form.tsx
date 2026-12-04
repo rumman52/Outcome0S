@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { handleVerifyOtpSubmit } from "@/actions/auth.action";
 import { OtpInput } from "@/components/auth/otp-input";
 import { FormAlert } from "@/components/shared/common/form-alert";
-import { Button } from "@/components/ui/button";
+import { Button, LinkButton } from "@/components/ui/button";
 import { Field, FieldLegend, FieldSet } from "@/components/ui/field";
 
 import type {
@@ -57,14 +57,15 @@ export function VerifyOtpForm({
           <div className="flex flex-col gap-1">
             <p className="text-sm font-semibold">Email verified</p>
             <p className="text-xs leading-relaxed">
-              {defaultEmail} is confirmed. Sign in to access your workspace.
+              <span className="break-all font-medium">{defaultEmail}</span> is
+              confirmed. Sign in to access your workspace.
             </p>
           </div>
         </div>
 
-        <Button size="lg" className="w-full" render={<Link href="/login" />}>
+        <LinkButton href="/login" size="lg" className="w-full">
           Continue to sign in
-        </Button>
+        </LinkButton>
       </div>
     );
   }
@@ -77,7 +78,10 @@ export function VerifyOtpForm({
     <div className="flex flex-col gap-5">
       <p className="text-xs text-muted-foreground">
         Code sent to{" "}
-        <span className="font-semibold text-foreground">{defaultEmail}</span>.
+        <span className="break-all font-semibold text-foreground">
+          {defaultEmail}
+        </span>
+        .
       </p>
 
       <FormAlert
@@ -89,7 +93,8 @@ export function VerifyOtpForm({
 
       {resentNote ? (
         <p role="status" className="text-xs font-medium text-emerald">
-          A new 6-digit code was sent to {defaultEmail}.
+          A new 6-digit code was sent to{" "}
+          <span className="break-all">{defaultEmail}</span>.
         </p>
       ) : null}
 
@@ -146,7 +151,7 @@ export function VerifyOtpForm({
         </Button>
       </form>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 text-xs">
         <button
           type="button"
           onClick={() => {
@@ -155,14 +160,14 @@ export function VerifyOtpForm({
             setResentNote(true);
           }}
           disabled={cooldown > 0}
-          className="cursor-pointer font-semibold text-emerald transition-colors hover:text-forest disabled:cursor-not-allowed disabled:text-muted-foreground"
+          className="inline-flex min-h-10 cursor-pointer items-center font-semibold text-emerald transition-colors hover:text-forest disabled:cursor-not-allowed disabled:text-muted-foreground"
         >
           {cooldown > 0 ? `Resend code in ${cooldown}s` : "Resend code"}
         </button>
 
         <Link
           href={mode === "forgot-password" ? "/forgot-password" : "/signup"}
-          className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground"
+          className="inline-flex min-h-10 items-center gap-1 font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           Change email

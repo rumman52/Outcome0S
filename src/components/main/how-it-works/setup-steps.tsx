@@ -48,7 +48,7 @@ export function SetupSteps() {
             </ul>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <DataSourceTabs />
           </div>
         </div>
@@ -59,7 +59,7 @@ export function SetupSteps() {
         >
           <div className="order-2 lg:order-1 lg:col-span-7">
             <Card className="gap-4 border-border shadow-none">
-              <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border pb-4">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-8 items-center justify-center rounded-lg bg-mint-soft text-emerald">
                     <ShieldCheck className="size-4" aria-hidden="true" />
@@ -85,7 +85,10 @@ export function SetupSteps() {
                     <span className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
                       {rule.label}
                     </span>
-                    <Badge variant={rule.tone} className="w-fit text-xs">
+                    <Badge
+                      variant={rule.tone}
+                      className="h-auto min-h-6.5 max-w-full whitespace-normal text-left text-xs"
+                    >
                       {rule.value}
                     </Badge>
                   </div>

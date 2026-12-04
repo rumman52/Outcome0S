@@ -24,7 +24,7 @@ export function ApprovalQueue() {
 
   return (
     <Card className="gap-4 border-border shadow-none">
-      <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border pb-4">
+      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
         <div>
           <CardTitle className="text-base font-semibold text-foreground">
             Human Approval Queue
@@ -82,6 +82,7 @@ export function ApprovalQueue() {
                 <Button
                   type="button"
                   size="sm"
+                  className="h-10 sm:h-8"
                   variant={decision === "approved" ? "default" : "outline"}
                   onClick={() => updateDecision(proposal.id, "approved")}
                 >
@@ -91,6 +92,7 @@ export function ApprovalQueue() {
                 <Button
                   type="button"
                   size="sm"
+                  className="h-10 sm:h-8"
                   variant={decision === "held" ? "secondary" : "ghost"}
                   onClick={() => updateDecision(proposal.id, "held")}
                 >

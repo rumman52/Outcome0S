@@ -1,9 +1,8 @@
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { SECURITY_HERO_COPY } from "@/constants/security.constant";
-import { cn } from "@/lib/utils";
 
 export function SecurityHero() {
   const copy = SECURITY_HERO_COPY;
@@ -33,24 +32,22 @@ export function SecurityHero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
+              <LinkButton
                 href={copy.primaryCta.href}
-                className={cn(
-                  buttonVariants({ variant: "accent", size: "lg" }),
-                  "focus-visible:border-mint focus-visible:ring-mint/80",
-                )}
+                variant="accent"
+                size="lg"
+                className="focus-visible:border-mint focus-visible:ring-mint/80"
               >
                 {copy.primaryCta.label}
-              </Link>
-              <Link
+              </LinkButton>
+              <LinkButton
                 href={copy.secondaryCta.href}
-                className={cn(
-                  buttonVariants({ variant: "outline-dark", size: "lg" }),
-                  "focus-visible:border-mint focus-visible:ring-mint/80",
-                )}
+                variant="outline-dark"
+                size="lg"
+                className="focus-visible:border-mint focus-visible:ring-mint/80"
               >
                 {copy.secondaryCta.label}
-              </Link>
+              </LinkButton>
             </div>
 
             <nav
@@ -61,7 +58,7 @@ export function SecurityHero() {
                 <Link
                   key={anchor.id}
                   href={anchor.href}
-                  className="inline-flex h-8 items-center rounded-md border border-pine bg-forest-surface px-2.5 text-xs font-semibold text-light transition-colors hover:border-mint hover:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+                  className="inline-flex min-h-10 items-center rounded-md border border-pine bg-forest-surface px-2.5 text-xs font-semibold text-light transition-colors hover:border-mint hover:text-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-forest sm:min-h-8"
                 >
                   {anchor.label}
                 </Link>
