@@ -32,6 +32,17 @@
   - Shared `RequestAccessSection` with `HOW_IT_WORKS_CTA_COPY`.
 - **Navigation Updated:** `NAV_ITEMS` and `FOOTER_COLUMNS` in `src/constants/nav.constant.ts` point `How it works` to `/how-it-works`.
 
+### Security Page (`/security`)
+- **Entry:** `src/app/(main)/security/page.tsx` inside `MainLayout`.
+- **Sections (`src/components/main/security/`):**
+  - `SecurityHero` — *"Trust is built into every outcome."* + anchor pills (`#ownership`, `#isolation`, `#evidence`, `#providers`, `#ai-approval`, `#retention`) + Prototype vs. Planned Architecture transparency card.
+  - `DataOwnership` (`#ownership`, `#privacy`) — Business Data Ownership & Privacy-Aware Data Processing cards.
+  - `WorkspaceIsolation` (`#isolation`) — Planned Workspace Isolation Boundary Diagram + Planned Role-Based Access Matrix (`Owner`, `Finance / Ops`, `Agency Partner`, `Read-Only Auditor`).
+  - `EvidenceFlow` (`#evidence`, `#providers`) — Dark editorial section with 4-stage Evidence Integrity & Audit Trail Flow diagram + Secure Provider Authorization least-privilege scope cards (`Meta Ads`, `Steadfast/Pathao/RedX`, `Shopify/WooCommerce`).
+  - `AiControls` (`#ai-approval`, `#retention`) — Human Approval Gates for Sensitive AI Actions + Planned Data Retention & Deletion Controls.
+  - Shared `RequestAccessSection` with `SECURITY_CTA_COPY`.
+- **Navigation Updated:** `NAV_ITEMS` and `FOOTER_COLUMNS` in `src/constants/nav.constant.ts` plus `TRUST_SECTION_COPY.linkHref` in `src/constants/landing.constant.ts` now point to `/security`.
+
 ---
 
 ## 2. Key Decisions Made

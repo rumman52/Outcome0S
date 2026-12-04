@@ -143,7 +143,7 @@ export const TRUST_SECTION_COPY: TrustSectionCopy = {
     },
   ],
   linkLabel: "Explore security",
-  linkHref: "/#access",
+  linkHref: "/security",
 };
 
 export const REQUEST_ACCESS_COPY: RequestAccessCopy = {
