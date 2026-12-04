@@ -152,3 +152,7 @@ The contribution report uses the Overview's 30-day weekly revenue and contributi
 ### Growth Studio (`/dashboard/growth-studio`)
 
 A responsive planning workspace with fictional market research, an editable strategy and review, creative concept preview, and an experiment draft. Changes are session-only; no research, publishing, generation, or experiments run. Components live in `src/components/dashboard/growth-studio/`, with initial plan data in `src/mocks/growth-studio.mock.ts`.
+
+### Integrations (`/dashboard/integrations`)
+
+The marketplace offers category and status filters, search, illustrative source health, simulated connection and disconnection states, and a seven-step CSV preview using a fixed fictional order sample. No provider access, file upload, synchronization, or import occurs. Components are in `src/components/dashboard/integrations/`, with data in `src/mocks/integrations.mock.ts`. Provider availability is illustrative and does not imply partnerships or approved access.
