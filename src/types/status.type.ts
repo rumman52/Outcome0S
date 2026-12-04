@@ -17,4 +17,3 @@ export type StatusScreenProps = {
   showBrand?: boolean;
   fullViewport?: boolean;
 };
-
