@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { AuthHeader } from "@/components/auth/auth-header";
 import { VerifyOtpForm } from "@/components/auth/verify-otp-form";
 
+import type { AuthEmailSearchParamsPageProps } from "@/types/auth.type";
+
 export const metadata: Metadata = {
   title: "Verify reset code — OutcomeOS",
   description:
@@ -11,19 +13,19 @@ export const metadata: Metadata = {
 
 export default async function ForgotPasswordVerifyPage({
   searchParams,
-}: {
-  searchParams: Promise<{ email?: string }>;
-}) {
+}: AuthEmailSearchParamsPageProps) {
   const params = await searchParams;
 
   return (
     <div className="flex flex-col gap-7">
       <AuthHeader
-        badge="Password Recovery"
         title="Check your email for a code"
-        description="Enter the 6-digit verification code below to set a new password for your workspace."
+        description="Enter the 6-digit verification code below to set a new password."
       />
-      <VerifyOtpForm mode="forgot-password" defaultEmail={params.email} />
+      <VerifyOtpForm
+        mode="forgot-password"
+        defaultEmail={params.email?.trim() || undefined}
+      />
     </div>
   );
 }

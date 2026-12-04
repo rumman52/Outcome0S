@@ -1,57 +1,25 @@
 "use client";
 
-import { useState } from "react";
-import { Check, CheckCircle2, Loader2 } from "lucide-react";
+import { useActionState } from "react";
+import { CheckCircle2, Loader2, Lock } from "lucide-react";
 import Link from "next/link";
 
-import { PasswordInput } from "@/components/auth/password-input";
+import { handleResetPasswordSubmit } from "@/actions/auth.action";
+import { FormInput } from "@/components/shared/common/form-input";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
-import {
-  validateConfirmPassword,
-  validatePassword,
-} from "@/lib/auth-validation.util";
-import { cn } from "@/lib/utils";
 
-import type {
-  AuthFormStatus,
-  ResetPasswordFieldErrors,
-} from "@/types/auth.type";
+import type { AuthActionState, ResetPasswordInputs } from "@/types/auth.type";
+
+const INITIAL_STATE: AuthActionState<ResetPasswordInputs> = { success: false };
 
 export function ResetPasswordForm() {
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [errors, setErrors] = useState<ResetPasswordFieldErrors>({});
-  const [status, setStatus] = useState<AuthFormStatus>("idle");
+  const [state, formAction, isPending] = useActionState(
+    handleResetPasswordSubmit,
+    INITIAL_STATE,
+  );
 
-  const rules = [
-    { label: "At least 8 characters", met: password.length >= 8 },
-    { label: "Includes a letter", met: /[A-Za-z]/.test(password) },
-    { label: "Includes a number", met: /\d/.test(password) },
-  ];
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const nextErrors: ResetPasswordFieldErrors = {
-      password: validatePassword(password, true),
-      confirmPassword: validateConfirmPassword(password, confirmPassword),
-    };
-
-    if (nextErrors.password || nextErrors.confirmPassword) {
-      setErrors(nextErrors);
-      setStatus("error");
-      return;
-    }
-
-    setErrors({});
-    setStatus("submitting");
-
-    window.setTimeout(() => {
-      setStatus("success");
-    }, 550);
-  }
-
-  if (status === "success") {
+  if (state.success) {
     return (
       <div className="flex flex-col gap-5">
         <div
@@ -60,12 +28,10 @@ export function ResetPasswordForm() {
         >
           <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
           <div className="flex flex-col gap-1">
-            <p className="text-sm font-semibold">
-              Password updated (Prototype)
-            </p>
+            <p className="text-sm font-semibold">Password updated</p>
             <p className="text-xs leading-relaxed">
-              Your password reset flow is complete in this static preview. You
-              can now return to sign in.
+              Your new password is saved. Return to sign in with your updated
+              credentials.
             </p>
           </div>
         </div>
@@ -78,54 +44,33 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+    <form action={formAction} noValidate className="flex flex-col gap-5">
       <FieldGroup>
-        <PasswordInput
+        <FormInput
           id="reset-password"
           name="password"
+          type="password"
           label="New password"
-          value={password}
-          onChange={setPassword}
+          icon={Lock}
           placeholder="Create a new password"
           autoComplete="new-password"
-          error={errors.password}
-          disabled={status === "submitting"}
+          hint="Use at least 8 characters with one letter and one number."
+          required
+          error={state.errors?.password}
+          disabled={isPending}
         />
 
-        <ul
-          aria-label="Password requirements"
-          className="grid gap-1.5 rounded-lg border border-border bg-secondary/60 px-3.5 py-2.5 text-xs"
-        >
-          {rules.map((rule) => (
-            <li
-              key={rule.label}
-              className={cn(
-                "flex items-center gap-2 transition-colors",
-                rule.met ? "font-medium text-emerald" : "text-muted-foreground",
-              )}
-            >
-              <Check
-                className={cn(
-                  "size-3.5 shrink-0",
-                  rule.met ? "opacity-100" : "opacity-35",
-                )}
-                aria-hidden="true"
-              />
-              <span>{rule.label}</span>
-            </li>
-          ))}
-        </ul>
-
-        <PasswordInput
+        <FormInput
           id="reset-confirm-password"
           name="confirmPassword"
+          type="password"
           label="Confirm new password"
-          value={confirmPassword}
-          onChange={setConfirmPassword}
+          icon={Lock}
           placeholder="Re-enter your new password"
           autoComplete="new-password"
-          error={errors.confirmPassword}
-          disabled={status === "submitting"}
+          required
+          error={state.errors?.confirmPassword}
+          disabled={isPending}
         />
       </FieldGroup>
 
@@ -133,11 +78,16 @@ export function ResetPasswordForm() {
         type="submit"
         size="lg"
         className="w-full"
-        disabled={status === "submitting"}
+        disabled={isPending}
+        aria-busy={isPending}
       >
-        {status === "submitting" ? (
+        {isPending ? (
           <>
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            <Loader2
+              className="animate-spin"
+              data-icon="inline-start"
+              aria-hidden="true"
+            />
             <span>Updating password...</span>
           </>
         ) : (

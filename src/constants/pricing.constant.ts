@@ -50,5 +50,5 @@ export const PRICING_CTA_COPY: RequestAccessCopy = {
   description:
     "Request early access to walk through the BDT demo workspace, review outcome verification rules, or discuss multi-client agency pilots.",
   ctaLabel: "Request early access",
-  ctaHref: "/#access",
+  ctaHref: "/request-access",
 };

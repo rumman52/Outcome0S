@@ -2,37 +2,25 @@ import { CheckCircle2, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 
 import { BrandLogo } from "@/components/shared/common/brand-logo";
 
-const PANEL_PILLARS: readonly {
-  id: string;
-  label: string;
-  icon: "verified" | "couriers" | "copilot";
-}[] = [
+import type { AuthPillarItem } from "@/types/auth.type";
+
+const PANEL_PILLARS: readonly AuthPillarItem[] = [
   {
     id: "verified",
     label: "BDT-native profit verification",
-    icon: "verified",
+    icon: CheckCircle2,
   },
   {
     id: "couriers",
     label: "Steadfast, Pathao & RedX synced",
-    icon: "couriers",
+    icon: ShieldCheck,
   },
   {
     id: "copilot",
     label: "AI copilots with human approval",
-    icon: "copilot",
+    icon: Sparkles,
   },
 ];
-
-function PillarIcon({ icon }: { icon: "verified" | "couriers" | "copilot" }) {
-  if (icon === "verified") {
-    return <CheckCircle2 className="size-3.5" aria-hidden="true" />;
-  }
-  if (icon === "couriers") {
-    return <ShieldCheck className="size-3.5" aria-hidden="true" />;
-  }
-  return <Sparkles className="size-3.5" aria-hidden="true" />;
-}
 
 export function AuthBrandPanel() {
   return (
@@ -58,9 +46,9 @@ export function AuthBrandPanel() {
           <span>Your Outcome Verification Partner</span>
         </div>
 
-        <h2 className="font-heading text-[2.35rem] leading-[1.08] font-semibold tracking-[-0.035em] text-light xl:text-[2.85rem]">
+        <p className="font-heading text-[2.35rem] leading-[1.08] font-semibold tracking-[-0.035em] text-light xl:text-[2.85rem]">
           From ad click to verified profit, in one operating system.
-        </h2>
+        </p>
 
         <p className="max-w-[28rem] text-sm leading-relaxed text-sage-border sm:text-base">
           Connect Meta Ads, COD couriers, and BDT settlements — so every growth
@@ -70,16 +58,19 @@ export function AuthBrandPanel() {
 
       <div className="relative z-10 border-t border-pine pt-6">
         <ul className="grid grid-cols-3 gap-5">
-          {PANEL_PILLARS.map((pillar) => (
-            <li key={pillar.id} className="flex flex-col gap-2.5">
-              <span className="inline-flex size-7 items-center justify-center rounded-lg bg-forest-elevated text-mint">
-                <PillarIcon icon={pillar.icon} />
-              </span>
-              <span className="text-xs leading-snug font-medium text-sage-border">
-                {pillar.label}
-              </span>
-            </li>
-          ))}
+          {PANEL_PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <li key={pillar.id} className="flex flex-col gap-2.5">
+                <span className="inline-flex size-7 items-center justify-center rounded-lg bg-forest-elevated text-mint">
+                  <Icon className="size-3.5" aria-hidden="true" />
+                </span>
+                <span className="text-xs leading-snug font-medium text-sage-border">
+                  {pillar.label}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </aside>

@@ -13,7 +13,6 @@ export default function RequestAccessPage() {
   return (
     <div className="flex flex-col gap-7">
       <AuthHeader
-        badge="Early Access Cohort"
         title="Request early access"
         description="Tell us about your store or agency. We onboard teams in batches with BDT ledger templates."
       />

@@ -4,6 +4,8 @@ import { AuthErrorCard } from "@/components/auth/auth-error-card";
 import { AuthHeader } from "@/components/auth/auth-header";
 import { isAuthErrorReason } from "@/types/auth.type";
 
+import type { AuthErrorPageProps } from "@/types/auth.type";
+
 export const metadata: Metadata = {
   title: "Authentication issue — OutcomeOS",
   description:
@@ -12,9 +14,7 @@ export const metadata: Metadata = {
 
 export default async function AuthErrorPage({
   searchParams,
-}: {
-  searchParams: Promise<{ reason?: string }>;
-}) {
+}: AuthErrorPageProps) {
   const params = await searchParams;
   const reason = isAuthErrorReason(params.reason)
     ? params.reason

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { AuthHeader } from "@/components/auth/auth-header";
 import { VerifyOtpForm } from "@/components/auth/verify-otp-form";
 
+import type { AuthEmailSearchParamsPageProps } from "@/types/auth.type";
+
 export const metadata: Metadata = {
   title: "Verify your email — OutcomeOS",
   description:
@@ -11,19 +13,19 @@ export const metadata: Metadata = {
 
 export default async function VerifyEmailPage({
   searchParams,
-}: {
-  searchParams: Promise<{ email?: string }>;
-}) {
+}: AuthEmailSearchParamsPageProps) {
   const params = await searchParams;
 
   return (
     <div className="flex flex-col gap-7">
       <AuthHeader
-        badge="Email Verification"
         title="Verify your work email"
-        description="Enter the 6-digit code we sent to confirm your early-access workspace email."
+        description="Enter the 6-digit code we sent to confirm your email address."
       />
-      <VerifyOtpForm mode="email-verification" defaultEmail={params.email} />
+      <VerifyOtpForm
+        mode="email-verification"
+        defaultEmail={params.email?.trim() || undefined}
+      />
     </div>
   );
 }

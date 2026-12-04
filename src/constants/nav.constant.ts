@@ -30,9 +30,9 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     heading: "Platform",
     links: [
       { label: "Overview", href: "/platform" },
-      { label: "Outcome verification", href: "/#how" },
-      { label: "Contracts & rules", href: "/#solutions" },
-      { label: "Performance billing", href: "/#growth" },
+      { label: "Outcome verification", href: "/how-it-works" },
+      { label: "Contracts & rules", href: "/solutions" },
+      { label: "Performance billing", href: "/pricing" },
       { label: "How it works", href: "/how-it-works" },
     ],
   },

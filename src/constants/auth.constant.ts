@@ -1,59 +1,7 @@
-import type {
-  AuthErrorDetail,
-  AuthErrorReason,
-  AuthLedgerHighlight,
-} from "@/types/auth.type";
+import type { AuthErrorDetail, AuthErrorReason } from "@/types/auth.type";
 
 export const AUTH_DEMO_OTP = "123456";
 export const AUTH_ERROR_OTP = "000000";
-
-export const AUTH_BRAND_PANEL_COPY = {
-  eyebrow: "Outcome Verification",
-  headline: "Stop chasing orders. Start growing real profit.",
-  subtext:
-    "Connect Meta Ads, COD couriers, and settlement records into one verified ledger before scaling spend.",
-  footerNote: "Prototype preview · Illustrative BDT data · No live auth",
-} as const;
-
-export const AUTH_LEDGER_HIGHLIGHT: AuthLedgerHighlight = {
-  workspaceTag: "Dhaka · BDT",
-  recordCode: "OUTCOME #ORD-8492",
-  title: "Verified Paid Order",
-  subtitle: "Meta Ads → Steadfast COD → bKash Settlement",
-  verifiedLabel: "Verified Outcome",
-  ruleVersion: "Contract Rule v2.4",
-  netProfitLabel: "Net Contribution",
-  netProfitAmount: "৳1,420",
-  steps: [
-    {
-      sequence: "01",
-      source: "Meta Ads",
-      event: "Campaign click attributed (Eid Collection)",
-      timestamp: "10:14 AM",
-      amount: "৳180 spend",
-    },
-    {
-      sequence: "02",
-      source: "Steadfast",
-      event: "COD parcel delivered & signed in Mirpur",
-      timestamp: "Day 2 · 04:32 PM",
-      amount: "৳2,450 COD",
-    },
-    {
-      sequence: "03",
-      source: "Settlement",
-      event: "COGS, courier fee & gateway net settled",
-      timestamp: "Day 3 · 11:05 AM",
-      amount: "৳1,420 net",
-    },
-  ],
-};
-
-export const AUTH_TRUST_METRICS: readonly { label: string; value: string }[] = [
-  { label: "Currency", value: "BDT native" },
-  { label: "Couriers", value: "Steadfast · Pathao · RedX" },
-  { label: "AI Guardrail", value: "Human approval required" },
-];
 
 export const BUSINESS_MODEL_OPTIONS: readonly {
   value: string;
@@ -81,7 +29,7 @@ export const AUTH_ERROR_DETAILS: Record<AuthErrorReason, AuthErrorDetail> = {
     code: "AUTH_401",
     title: "We couldn't verify those credentials",
     description:
-      "The email or password didn't match an active early-access workspace. Check your details or reset your password.",
+      "The email or password didn't match an active workspace. Check your details or reset your password.",
     primaryActionLabel: "Try signing in again",
     primaryActionHref: "/login",
     secondaryActionLabel: "Reset password",

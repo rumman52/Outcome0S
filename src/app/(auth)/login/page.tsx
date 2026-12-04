@@ -13,9 +13,8 @@ export default function LoginPage() {
   return (
     <div className="flex flex-col gap-7">
       <AuthHeader
-        badge="Early Access"
-        title="Sign in to OutcomeOS"
-        description="Access your verified outcome ledger, courier reconciliation, and profit analytics."
+        title="Welcome back"
+        description="Sign in to access your verified outcome ledger and profit analytics."
       />
       <LoginForm />
     </div>

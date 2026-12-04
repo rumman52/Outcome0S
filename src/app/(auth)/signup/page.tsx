@@ -13,9 +13,8 @@ export default function SignupPage() {
   return (
     <div className="flex flex-col gap-7">
       <AuthHeader
-        badge="Invited Workspace"
         title="Create your account"
-        description="Set up your OutcomeOS login to verify your work email and preview the workspace."
+        description="Set up your OutcomeOS workspace to start tracking verified outcomes."
       />
       <SignupForm />
     </div>

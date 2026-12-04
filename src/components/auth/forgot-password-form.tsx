@@ -1,81 +1,66 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { useActionState, useEffect } from "react";
+import { ArrowLeft, Loader2, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { handleForgotPasswordSubmit } from "@/actions/auth.action";
+import { FormInput } from "@/components/shared/common/form-input";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { validateEmail } from "@/lib/auth-validation.util";
+import { FieldGroup } from "@/components/ui/field";
 
-import type { AuthFormStatus } from "@/types/auth.type";
+import type { AuthActionState, ForgotPasswordInputs } from "@/types/auth.type";
+
+const INITIAL_STATE: AuthActionState<ForgotPasswordInputs> = { success: false };
 
 export function ForgotPasswordForm() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [emailError, setEmailError] = useState<string | undefined>(undefined);
-  const [status, setStatus] = useState<AuthFormStatus>("idle");
+  const [state, formAction, isPending] = useActionState(
+    handleForgotPasswordSubmit,
+    INITIAL_STATE,
+  );
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const error = validateEmail(email);
-    if (error) {
-      setEmailError(error);
-      setStatus("error");
-      return;
+  useEffect(() => {
+    if (state.success && state.redirectTo) {
+      router.push(state.redirectTo);
     }
-
-    setEmailError(undefined);
-    setStatus("submitting");
-
-    window.setTimeout(() => {
-      router.push(
-        `/forgot-password/verify?email=${encodeURIComponent(email.trim())}`,
-      );
-    }, 500);
-  }
+  }, [state, router]);
 
   return (
     <div className="flex flex-col gap-5">
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+      <form action={formAction} noValidate className="flex flex-col gap-5">
         <FieldGroup>
-          <Field data-invalid={emailError ? "true" : undefined}>
-            <FieldLabel htmlFor="forgot-email">Work email</FieldLabel>
-            <Input
-              id="forgot-email"
-              name="email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="founder@brand.com"
-              autoComplete="email"
-              disabled={status === "submitting"}
-              aria-invalid={emailError ? true : undefined}
-              aria-describedby={emailError ? "forgot-email-error" : undefined}
-            />
-            {emailError ? (
-              <FieldError id="forgot-email-error">{emailError}</FieldError>
-            ) : null}
-          </Field>
+          <FormInput
+            id="forgot-email"
+            name="email"
+            type="email"
+            label="Work email"
+            icon={Mail}
+            defaultValue={state.inputs?.email}
+            placeholder="founder@brand.com"
+            autoComplete="email"
+            required
+            error={state.errors?.email}
+            disabled={isPending}
+          />
         </FieldGroup>
 
         <Button
           type="submit"
           size="lg"
           className="w-full"
-          disabled={status === "submitting"}
+          disabled={isPending}
+          aria-busy={isPending}
         >
-          {status === "submitting" ? (
+          {isPending ? (
             <>
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              <span>Sending verification code...</span>
+              <Loader2
+                className="animate-spin"
+                data-icon="inline-start"
+                aria-hidden="true"
+              />
+              <span>Sending code...</span>
             </>
           ) : (
             <span>Send 6-digit code</span>

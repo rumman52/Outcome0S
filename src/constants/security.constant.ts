@@ -94,5 +94,5 @@ export const SECURITY_CTA_COPY: RequestAccessCopy = {
   description:
     "Talk with our team about planned workspace isolation, Bangladesh courier/ad connector scopes, or how OutcomeOS handles merchant data.",
   ctaLabel: "Contact & request access",
-  ctaHref: "/#access",
+  ctaHref: "/request-access",
 };

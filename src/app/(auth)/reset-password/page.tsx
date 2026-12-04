@@ -12,7 +12,6 @@ export default function ResetPasswordPage() {
   return (
     <div className="flex flex-col gap-7">
       <AuthHeader
-        badge="Step 3 of 3"
         title="Set a new password"
         description="Choose a strong password you have not used on another service."
       />

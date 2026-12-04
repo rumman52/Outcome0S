@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { AlertCircle, Info, Loader2 } from "lucide-react";
+import { useActionState, useEffect, useState } from "react";
+import { Building2, Loader2, Lock, Mail, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { handleSignupSubmit } from "@/actions/auth.action";
 import { AuthModeTabs } from "@/components/auth/auth-mode-tabs";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
-import { PasswordInput } from "@/components/auth/password-input";
+import { FormInput } from "@/components/shared/common/form-input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -17,90 +18,32 @@ import {
   FieldLabel,
   FieldSeparator,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import {
-  validateEmail,
-  validatePassword,
-  validateRequiredText,
-} from "@/lib/auth-validation.util";
 
-import type { AuthFormStatus, SignupFieldErrors } from "@/types/auth.type";
+import type { AuthActionState, SignupInputs } from "@/types/auth.type";
+
+const INITIAL_STATE: AuthActionState<SignupInputs> = { success: false };
 
 export function SignupForm() {
   const router = useRouter();
-  const [fullName, setFullName] = useState("");
-  const [businessName, setBusinessName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [errors, setErrors] = useState<SignupFieldErrors>({});
-  const [status, setStatus] = useState<AuthFormStatus>("idle");
-  const [bannerError, setBannerError] = useState<string | null>(null);
+  const [state, formAction, isPending] = useActionState(
+    handleSignupSubmit,
+    INITIAL_STATE,
+  );
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const nextErrors: SignupFieldErrors = {
-      fullName: validateRequiredText(fullName, "Full name"),
-      businessName: validateRequiredText(businessName, "Business name"),
-      email: validateEmail(email),
-      password: validatePassword(password, true),
-      acceptedTerms: acceptedTerms
-        ? undefined
-        : "Confirm you accept the early-access terms to continue.",
-    };
-
-    if (
-      nextErrors.fullName ||
-      nextErrors.businessName ||
-      nextErrors.email ||
-      nextErrors.password ||
-      nextErrors.acceptedTerms
-    ) {
-      setErrors(nextErrors);
-      setStatus("error");
-      setBannerError(null);
-      return;
+  useEffect(() => {
+    if (state.success && state.redirectTo) {
+      router.push(state.redirectTo);
     }
-
-    setErrors({});
-    setStatus("submitting");
-    setBannerError(null);
-
-    window.setTimeout(() => {
-      const targetEmail = encodeURIComponent(email.trim());
-      router.push(`/verify-email?email=${targetEmail}`);
-    }, 550);
-  }
+  }, [state, router]);
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-start gap-2.5 rounded-lg border border-border bg-secondary px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
-        <Info
-          className="mt-0.5 size-4 shrink-0 text-emerald"
-          aria-hidden="true"
-        />
-        <p>
-          OutcomeOS is onboarding teams via early access. Creating an account
-          here simulates an invited workspace flow—or{" "}
-          <Link
-            href="/request-access"
-            className="font-semibold text-foreground underline underline-offset-4"
-          >
-            request early access
-          </Link>{" "}
-          for your team.
-        </p>
-      </div>
-
       <GoogleAuthButton
         label="Sign up with Google"
-        disabled={status === "submitting"}
+        disabled={isPending}
         onSuccess={(demoEmail) => {
           router.push(`/verify-email?email=${encodeURIComponent(demoEmail)}`);
-        }}
-        onError={(message) => {
-          setStatus("error");
-          setBannerError(message);
         }}
       />
 
@@ -110,102 +53,110 @@ export function SignupForm() {
 
       <AuthModeTabs active="signup" />
 
-      {bannerError ? (
-        <div
-          role="alert"
-          className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-status-rejected-bg px-3.5 py-3 text-sm text-status-rejected-fg"
-        >
-          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <p className="font-medium">{bannerError}</p>
-        </div>
-      ) : null}
-
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+      <form action={formAction} noValidate className="flex flex-col gap-5">
         <FieldGroup>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field data-invalid={errors.fullName ? "true" : undefined}>
-              <FieldLabel htmlFor="signup-name">Full name</FieldLabel>
-              <Input
-                id="signup-name"
-                name="fullName"
-                type="text"
-                value={fullName}
-                onChange={(event) => setFullName(event.target.value)}
-                placeholder="Tariqul Islam"
-                autoComplete="name"
-                disabled={status === "submitting"}
-                aria-invalid={errors.fullName ? true : undefined}
-              />
-              {errors.fullName ? (
-                <FieldError>{errors.fullName}</FieldError>
-              ) : null}
-            </Field>
+            <FormInput
+              id="signup-name"
+              name="fullName"
+              type="text"
+              label="Full name"
+              icon={User}
+              defaultValue={state.inputs?.fullName}
+              placeholder="Tariqul Islam"
+              autoComplete="name"
+              required
+              error={state.errors?.fullName}
+              disabled={isPending}
+            />
 
-            <Field data-invalid={errors.businessName ? "true" : undefined}>
-              <FieldLabel htmlFor="signup-business">Business name</FieldLabel>
-              <Input
-                id="signup-business"
-                name="businessName"
-                type="text"
-                value={businessName}
-                onChange={(event) => setBusinessName(event.target.value)}
-                placeholder="Dhaka Loom Co."
-                autoComplete="organization"
-                disabled={status === "submitting"}
-                aria-invalid={errors.businessName ? true : undefined}
-              />
-              {errors.businessName ? (
-                <FieldError>{errors.businessName}</FieldError>
-              ) : null}
-            </Field>
+            <FormInput
+              id="signup-business"
+              name="businessName"
+              type="text"
+              label="Business name"
+              icon={Building2}
+              defaultValue={state.inputs?.businessName}
+              placeholder="Dhaka Loom Co."
+              autoComplete="organization"
+              required
+              error={state.errors?.businessName}
+              disabled={isPending}
+            />
           </div>
 
-          <Field data-invalid={errors.email ? "true" : undefined}>
-            <FieldLabel htmlFor="signup-email">Work email</FieldLabel>
-            <Input
-              id="signup-email"
-              name="email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="founder@brand.com"
-              autoComplete="email"
-              disabled={status === "submitting"}
-              aria-invalid={errors.email ? true : undefined}
-            />
-            {errors.email ? <FieldError>{errors.email}</FieldError> : null}
-          </Field>
+          <FormInput
+            id="signup-email"
+            name="email"
+            type="email"
+            label="Work email"
+            icon={Mail}
+            defaultValue={state.inputs?.email}
+            placeholder="founder@brand.com"
+            autoComplete="email"
+            required
+            error={state.errors?.email}
+            disabled={isPending}
+          />
 
-          <PasswordInput
+          <FormInput
             id="signup-password"
             name="password"
+            type="password"
             label="Password"
-            value={password}
-            onChange={setPassword}
+            icon={Lock}
             placeholder="Create a password"
             autoComplete="new-password"
             hint="Use at least 8 characters with one letter and one number."
-            error={errors.password}
-            disabled={status === "submitting"}
+            required
+            error={state.errors?.password}
+            disabled={isPending}
           />
 
-          <Field data-invalid={errors.acceptedTerms ? "true" : undefined}>
-            <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted-foreground">
+          <Field
+            data-invalid={state.errors?.acceptedTerms ? "true" : undefined}
+          >
+            <div className="flex items-start gap-2.5">
               <Checkbox
+                id="signup-terms"
+                name="acceptedTerms"
+                value="on"
                 checked={acceptedTerms}
                 onCheckedChange={(checked) =>
                   setAcceptedTerms(Boolean(checked))
                 }
-                disabled={status === "submitting"}
+                aria-invalid={state.errors?.acceptedTerms ? true : undefined}
+                aria-describedby={
+                  state.errors?.acceptedTerms ? "signup-terms-error" : undefined
+                }
+                disabled={isPending}
                 className="mt-0.5"
               />
-              <span>
-                I understand this is a static frontend prototype and no live
-                workspace account or billing is created.
-              </span>
-            </label>
-            {errors.acceptedTerms ? (
-              <FieldError>{errors.acceptedTerms}</FieldError>
+              <FieldLabel
+                htmlFor="signup-terms"
+                className="block cursor-pointer text-xs leading-relaxed font-normal text-muted-foreground"
+              >
+                I agree to the{" "}
+                <Link
+                  href="/security"
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                >
+                  Terms of Service
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/security"
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </FieldLabel>
+            </div>
+            {state.errors?.acceptedTerms ? (
+              <FieldError id="signup-terms-error">
+                {state.errors.acceptedTerms}
+              </FieldError>
             ) : null}
           </Field>
         </FieldGroup>
@@ -214,26 +165,31 @@ export function SignupForm() {
           type="submit"
           size="lg"
           className="w-full"
-          disabled={status === "submitting"}
+          disabled={isPending}
+          aria-busy={isPending}
         >
-          {status === "submitting" ? (
+          {isPending ? (
             <>
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              <span>Preparing verification...</span>
+              <Loader2
+                className="animate-spin"
+                data-icon="inline-start"
+                aria-hidden="true"
+              />
+              <span>Creating account...</span>
             </>
           ) : (
-            <span>Continue to email verification</span>
+            <span>Create account</span>
           )}
         </Button>
       </form>
 
       <p className="border-t border-border pt-4 text-center text-sm text-muted-foreground">
-        Already have an account?{" "}
+        Don&apos;t have an invite?{" "}
         <Link
-          href="/login"
-          className="font-semibold text-foreground underline-offset-4 hover:underline"
+          href="/request-access"
+          className="font-semibold text-emerald underline-offset-4 hover:underline"
         >
-          Sign in
+          Request access
         </Link>
       </p>
     </div>

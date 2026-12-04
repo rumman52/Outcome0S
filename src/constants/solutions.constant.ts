@@ -14,7 +14,7 @@ export const SOLUTIONS_HERO_COPY: SolutionsHeroCopy = {
     "Whether you ship cash-on-delivery parcels across Dhaka, manage multi-client ad budgets, or qualify booked consultations, OutcomeOS ties every campaign to verified financial results.",
   primaryCta: {
     label: "Request access",
-    href: "/#access",
+    href: "/request-access",
   },
   secondaryCta: {
     label: "Explore the platform",
@@ -170,5 +170,5 @@ export const SOLUTIONS_CTA_COPY: RequestAccessCopy = {
   description:
     "Share your primary sales channel and courier or CRM workflow—we will map your first outcome contract in one session.",
   ctaLabel: "Request access",
-  ctaHref: "/#access",
+  ctaHref: "/request-access",
 };

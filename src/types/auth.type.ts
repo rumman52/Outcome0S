@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 
 export type AuthShellProps = {
   children: ReactNode;
@@ -14,7 +15,55 @@ export type AuthHeaderProps = {
   badge?: string;
 };
 
-export type AuthFormStatus = "idle" | "submitting" | "success" | "error";
+export type AuthPillarItem = {
+  id: string;
+  label: string;
+  icon: LucideIcon;
+};
+
+export type AuthActionState<TInputs extends Record<string, string>> = {
+  success: boolean;
+  message?: string;
+  errors?: Partial<Record<keyof TInputs, string>>;
+  inputs?: Partial<TInputs>;
+  redirectTo?: string;
+  timestamp?: number;
+};
+
+export type LoginInputs = {
+  email: string;
+  password: string;
+};
+
+export type SignupInputs = {
+  fullName: string;
+  businessName: string;
+  email: string;
+  password: string;
+  acceptedTerms: string;
+};
+
+export type RequestAccessInputs = {
+  fullName: string;
+  businessName: string;
+  email: string;
+  businessType: string;
+  monthlyVolume: string;
+  notes: string;
+};
+
+export type ForgotPasswordInputs = {
+  email: string;
+};
+
+export type VerifyOtpInputs = {
+  otp: string;
+};
+
+export type ResetPasswordInputs = {
+  password: string;
+  confirmPassword: string;
+};
 
 export type AuthErrorReason =
   | "invalid-credentials"
@@ -34,53 +83,18 @@ export type AuthErrorDetail = {
   secondaryActionHref: string;
 };
 
-export type AuthLedgerStep = {
-  sequence: string;
-  source: string;
-  event: string;
-  timestamp: string;
-  amount: string;
-};
-
-export type AuthLedgerHighlight = {
-  workspaceTag: string;
-  recordCode: string;
-  title: string;
-  subtitle: string;
-  verifiedLabel: string;
-  ruleVersion: string;
-  netProfitLabel: string;
-  netProfitAmount: string;
-  steps: readonly AuthLedgerStep[];
-};
-
 export type GoogleAuthButtonProps = {
   label: string;
   onSuccess?: (email: string) => void;
-  onError?: (message: string) => void;
   disabled?: boolean;
-};
-
-export type PasswordInputProps = {
-  id: string;
-  name: string;
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  autoComplete?: string;
-  error?: string;
-  hint?: string;
-  disabled?: boolean;
-  rightSlot?: ReactNode;
 };
 
 export type OtpInputProps = {
   id: string;
-  value: string;
-  onChange: (value: string) => void;
-  length?: number;
+  name?: string;
+  labelledBy?: string;
   error?: string;
+  hasError?: boolean;
   disabled?: boolean;
 };
 
@@ -101,30 +115,20 @@ export type RequestReceivedCardProps = {
   businessType?: string;
 };
 
-export type LoginFieldErrors = {
-  email?: string;
-  password?: string;
+export type AuthEmailSearchParamsPageProps = {
+  searchParams: Promise<{ email?: string }>;
 };
 
-export type SignupFieldErrors = {
-  fullName?: string;
-  businessName?: string;
-  email?: string;
-  password?: string;
-  acceptedTerms?: string;
+export type RequestReceivedPageProps = {
+  searchParams: Promise<{
+    email?: string;
+    business?: string;
+    model?: string;
+  }>;
 };
 
-export type RequestAccessFieldErrors = {
-  fullName?: string;
-  businessName?: string;
-  email?: string;
-  businessType?: string;
-  monthlyVolume?: string;
-};
-
-export type ResetPasswordFieldErrors = {
-  password?: string;
-  confirmPassword?: string;
+export type AuthErrorPageProps = {
+  searchParams: Promise<{ reason?: string }>;
 };
 
 export function isAuthErrorReason(value: unknown): value is AuthErrorReason {

@@ -1,7 +1,6 @@
 import { ArrowRight, CheckCircle2, Mail, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -20,7 +19,7 @@ const NEXT_STEPS: readonly { title: string; detail: string }[] = [
   },
   {
     title: "Guided outcome setup",
-    detail: "Start with a pre-loaded BD demo ledger or CSV import.",
+    detail: "Connect Meta Ads, couriers, or CSV exports in minutes.",
   },
 ];
 
@@ -40,9 +39,11 @@ export function RequestReceivedCard({
           <CheckCircle2 className="size-5" aria-hidden="true" />
         </div>
         <div>
-          <Badge variant="verified">Request Logged (Prototype)</Badge>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Simulated confirmation · No email or database record sent
+          <p className="text-sm font-semibold text-foreground">
+            Request received
+          </p>
+          <p className="text-xs text-muted-foreground">
+            We will follow up at your work email.
           </p>
         </div>
       </div>
@@ -117,7 +118,7 @@ export function RequestReceivedCard({
           render={<Link href="/login" />}
         >
           <ShieldCheck className="size-4" aria-hidden="true" />
-          <span>Sign in with invite</span>
+          <span>Sign in</span>
         </Button>
       </div>
     </div>

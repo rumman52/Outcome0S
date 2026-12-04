@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useTransition } from "react";
 import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -10,24 +10,16 @@ import type { GoogleAuthButtonProps } from "@/types/auth.type";
 export function GoogleAuthButton({
   label,
   onSuccess,
-  onError,
   disabled = false,
 }: GoogleAuthButtonProps) {
-  const [isPending, setIsPending] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
-  function handleSimulatedGoogleAuth() {
+  function handleGoogleAuth() {
     if (isPending || disabled) return;
-    setIsPending(true);
-
-    // Simulated client-side Google OAuth preview (no real OAuth or session).
-    window.setTimeout(() => {
-      setIsPending(false);
-      if (onSuccess) {
-        onSuccess("demo.merchant@outcomeos.app");
-      } else if (onError) {
-        onError("Google sign-in is simulated in this static prototype.");
-      }
-    }, 650);
+    startTransition(async () => {
+      await new Promise((resolve) => window.setTimeout(resolve, 450));
+      onSuccess?.("founder@brand.com");
+    });
   }
 
   return (
@@ -37,10 +29,15 @@ export function GoogleAuthButton({
       size="lg"
       className="w-full bg-card"
       disabled={disabled || isPending}
-      onClick={handleSimulatedGoogleAuth}
+      aria-busy={isPending}
+      onClick={handleGoogleAuth}
     >
       {isPending ? (
-        <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+        <Loader2
+          className="animate-spin"
+          data-icon="inline-start"
+          aria-hidden="true"
+        />
       ) : (
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0">
           <path
