@@ -126,7 +126,7 @@
 ## 4. Remaining Implementation Roadmap (Static Prototype)
 
 4. **Campaigns & Attribution (`/dashboard/campaigns`):** Ad spend (`BDT`), reported vs. verified ROAS, contribution margin.
-5. **Growth Studio (`/dashboard/growth-studio`):** Plan -> Approve -> Measure prototype.
+5. **Growth Studio (`/dashboard/growth-studio`):** Completed planning prototype; research, strategy, creative, and experiments use fictional content.
 6. **Integrations (`/dashboard/integrations`) & Settings (`/dashboard/settings`):** Mock Meta/Shopify/Steadfast/Pathao/RedX cards and team/billing views.
 
 
@@ -148,3 +148,7 @@ The campaign route contains an initial 30-day comparison using the Overview's il
 ### Profit Analytics (`/dashboard/analytics`)
 
 The contribution report uses the Overview's 30-day weekly revenue and contribution totals. Its product, campaign, and variable-cost allocations are illustrative, not observed attribution; the sample includes an unprofitable segment. Filters, comparisons, tables, CSV export, and the client-only simulator operate on illustrative data. The cancelled/returned order panel explicitly retains the all-channel 30-day Overview scope. Excluded order value is not treated as a realized loss; contribution excludes fixed overhead, tax, and financing. Components live in `src/components/dashboard/analytics/`, allocations in `src/mocks/profit-analytics.mock.ts`, and calculations in `src/lib/profit-analytics.util.ts`.
+
+### Growth Studio (`/dashboard/growth-studio`)
+
+A responsive planning workspace with fictional market research, an editable strategy and review, creative concept preview, and an experiment draft. Changes are session-only; no research, publishing, generation, or experiments run. Components live in `src/components/dashboard/growth-studio/`, with initial plan data in `src/mocks/growth-studio.mock.ts`.
