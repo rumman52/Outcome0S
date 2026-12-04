@@ -20,7 +20,7 @@
 | `/verify-email` | `(auth)` | `src/app/(auth)/verify-email/page.tsx` | **Completed** — 6-digit email verification OTP |
 | `/auth-error` | `(auth)` | `src/app/(auth)/auth-error/page.tsx` | **Completed** — Recoverable authentication error states (`?reason=...`) |
 | `/onboarding` | `(onboarding)` | `src/app/(onboarding)/onboarding/page.tsx` | **Completed** — 7-step guided business onboarding wizard with live workspace preview |
-| `/dashboard` | `(dashboard)` | `src/app/(dashboard)/dashboard/page.tsx` | **Shell Ready** — Reusable `DashboardShell` layout & workspace entry |
+| `/dashboard` | `(dashboard)` | `src/app/(dashboard)/dashboard/page.tsx` | **Completed** — Executive Profit & Outcome Overview inside `DashboardShell` |
 
 ---
 
