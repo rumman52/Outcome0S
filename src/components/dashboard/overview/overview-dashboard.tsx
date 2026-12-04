@@ -28,7 +28,7 @@ export function OverviewDashboard() {
   const snapshot = getOverviewSnapshot(dateRange, source);
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex min-w-0 flex-col gap-5">
       <OverviewFilterBar
         dateRange={dateRange}
         source={source}
@@ -39,10 +39,10 @@ export function OverviewDashboard() {
       <OverviewKpiGrid kpis={snapshot.kpis} />
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <RevenueProfitChart trends={snapshot.trends} />
         </div>
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <VerificationFunnelCard
             stages={snapshot.funnel}
             deliveryHealth={snapshot.deliveryHealth}
@@ -51,19 +51,19 @@ export function OverviewDashboard() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-12">
-        <div className="xl:col-span-8">
+        <div className="min-w-0 xl:col-span-8">
           <CampaignComparisonCard campaigns={snapshot.campaigns} />
         </div>
-        <div className="xl:col-span-4">
+        <div className="min-w-0 xl:col-span-4">
           <AiGrowthInsightCard insight={snapshot.aiInsight} />
         </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <ProductProfitabilityCard products={snapshot.products} />
         </div>
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <RecentOutcomesCard outcomes={snapshot.recentOutcomes} />
         </div>
       </div>

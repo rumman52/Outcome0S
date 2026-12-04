@@ -25,7 +25,7 @@ export function IntegrationHealthCard({
 }: IntegrationHealthCardProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-12">
-      <Card className="lg:col-span-7">
+      <Card className="min-w-0 lg:col-span-7">
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -86,7 +86,7 @@ export function IntegrationHealthCard({
         </CardContent>
       </Card>
 
-      <Card className="lg:col-span-5">
+      <Card className="min-w-0 lg:col-span-5">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between gap-2">
             <div>
