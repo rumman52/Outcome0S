@@ -9,6 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import type { CampaignComparisonRow } from "@/types/dashboard-overview.type";
 
 type CampaignComparisonCardProps = {
@@ -25,7 +33,7 @@ export function CampaignComparisonCard({
   campaigns,
 }: CampaignComparisonCardProps) {
   return (
-    <Card className="h-full">
+    <Card className="h-full min-w-0">
       <CardHeader className="pb-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -43,29 +51,81 @@ export function CampaignComparisonCard({
       </CardHeader>
 
       <CardContent>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[34rem] border-collapse text-left text-xs">
-            <thead>
-              <tr className="border-b border-border text-[11px] font-semibold text-muted-foreground">
-                <th className="py-2 pr-3 font-semibold">Campaign</th>
-                <th className="px-2 py-2 text-right font-semibold">Spend</th>
-                <th className="px-2 py-2 text-right font-semibold">Deliv.</th>
-                <th className="px-2 py-2 text-right font-semibold">
-                  Rep. ROAS
-                </th>
-                <th className="px-2 py-2 text-right font-semibold">
-                  Ver. ROAS
-                </th>
-                <th className="px-2 py-2 text-right font-semibold">
-                  Net Profit
-                </th>
-                <th className="py-2 pl-2 text-right font-semibold">Signal</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/70">
+        <div className="flex flex-col gap-2.5 md:hidden">
+          {campaigns.map((campaign) => (
+            <div
+              key={campaign.id}
+              className="flex flex-col gap-2.5 rounded-xl border border-border bg-background/60 p-3 text-xs"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-semibold text-ink">{campaign.name}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {campaign.channelLabel} ·{" "}
+                    <span className="tabular-nums">
+                      {campaign.placedOrders} orders
+                    </span>
+                  </p>
+                </div>
+                <Badge variant={RECOMMENDATION_BADGE[campaign.recommendation]}>
+                  {campaign.recommendation}
+                </Badge>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 border-t border-border/60 pt-2">
+                <div>
+                  <p className="text-[11px] text-muted-foreground">Spend</p>
+                  <p className="font-medium text-ink tabular-nums">
+                    {campaign.spendBdt}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] text-muted-foreground">Delivered</p>
+                  <p className="font-medium text-ink tabular-nums">
+                    {campaign.deliveryRate}%
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Ver. ROAS{" "}
+                    <span className="line-through">
+                      {campaign.reportedRoas}
+                    </span>
+                  </p>
+                  <p className="font-semibold text-emerald tabular-nums">
+                    {campaign.verifiedRoas}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Net Profit
+                  </p>
+                  <p className="font-semibold text-ink tabular-nums">
+                    {campaign.contributionProfitBdt}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:block">
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead>Campaign</TableHead>
+                <TableHead className="text-right">Spend</TableHead>
+                <TableHead className="text-right">Deliv.</TableHead>
+                <TableHead className="text-right">Rep. ROAS</TableHead>
+                <TableHead className="text-right">Ver. ROAS</TableHead>
+                <TableHead className="text-right">Net Profit</TableHead>
+                <TableHead className="text-right">Signal</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {campaigns.map((campaign) => (
-                <tr key={campaign.id} className="hover:bg-secondary/40">
-                  <td className="py-2.5 pr-3">
+                <TableRow key={campaign.id}>
+                  <TableCell>
                     <p className="font-medium text-ink">{campaign.name}</p>
                     <p className="text-[11px] text-muted-foreground">
                       {campaign.channelLabel} ·{" "}
@@ -73,33 +133,33 @@ export function CampaignComparisonCard({
                         {campaign.placedOrders} orders
                       </span>
                     </p>
-                  </td>
-                  <td className="px-2 py-2.5 text-right font-medium text-ink tabular-nums">
+                  </TableCell>
+                  <TableCell className="text-right font-medium text-ink tabular-nums">
                     {campaign.spendBdt}
-                  </td>
-                  <td className="px-2 py-2.5 text-right text-ink tabular-nums">
+                  </TableCell>
+                  <TableCell className="text-right text-ink tabular-nums">
                     {campaign.deliveryRate}%
-                  </td>
-                  <td className="px-2 py-2.5 text-right text-muted-foreground line-through tabular-nums">
+                  </TableCell>
+                  <TableCell className="text-right text-muted-foreground line-through tabular-nums">
                     {campaign.reportedRoas}
-                  </td>
-                  <td className="px-2 py-2.5 text-right font-semibold text-emerald tabular-nums">
+                  </TableCell>
+                  <TableCell className="text-right font-semibold text-emerald tabular-nums">
                     {campaign.verifiedRoas}
-                  </td>
-                  <td className="px-2 py-2.5 text-right font-semibold text-ink tabular-nums">
+                  </TableCell>
+                  <TableCell className="text-right font-semibold text-ink tabular-nums">
                     {campaign.contributionProfitBdt}
-                  </td>
-                  <td className="py-2.5 pl-2 text-right">
+                  </TableCell>
+                  <TableCell className="text-right">
                     <Badge
                       variant={RECOMMENDATION_BADGE[campaign.recommendation]}
                     >
                       {campaign.recommendation}
                     </Badge>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </CardContent>
     </Card>
