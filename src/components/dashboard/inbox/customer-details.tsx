@@ -73,7 +73,7 @@ export function CustomerDetails({
             <p className="mt-1 text-xs text-muted-foreground">
               {conversation.order === "No recent orders"
                 ? "No order activity"
-                : `Processing · ${conversation.payment}`}
+                : `${conversation.orderStatus} · ${conversation.payment}`}
             </p>
           </div>
         </div>

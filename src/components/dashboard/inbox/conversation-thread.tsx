@@ -1,6 +1,5 @@
 import {
   ArrowLeft,
-  CheckCheck,
   CircleCheck,
   Paperclip,
   Send,
@@ -102,15 +101,13 @@ export function ConversationThread({
                   ? "AI reply"
                   : "You"}{" "}
               · {message.time}
-              {message.author !== "customer" && (
-                <CheckCheck className="size-3" />
-              )}
+              {message.local && <span>· Local only, not sent</span>}
             </span>
           </div>
         ))}
         <p className="mt-auto flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-emerald" />{" "}
-          {conversation.name} is viewing this conversation
+          <span className="size-1.5 rounded-full bg-emerald" /> Conversation
+          activity is illustrative
         </p>
       </div>
       <div className="border-t border-border bg-card p-3 sm:p-4">
@@ -195,12 +192,12 @@ export function ConversationThread({
               className="ml-auto"
               disabled={!draft.trim() || conversation.resolved}
             >
-              Send <Send />
+              Add reply <Send />
             </Button>
           </div>
         </form>
         <p className="mt-2 text-[0.65rem] text-muted-foreground">
-          Messages are stored in this session only.
+          Replies stay in this session and are not sent.
         </p>
       </div>
     </section>

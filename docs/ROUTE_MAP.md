@@ -26,6 +26,7 @@
 | `/dashboard/outcomes` | `(dashboard)` | `src/app/(dashboard)/dashboard/outcomes/page.tsx` | **Completed** — Verification ledger and evidence inspection prototype |
 | `/dashboard/orders` | `(dashboard)` | `src/app/(dashboard)/dashboard/orders/page.tsx` | **Completed** — Fictional order ledger, fulfillment and COD settlement filters, and detail sheet |
 | `/dashboard/products` | `(dashboard)` | `src/app/(dashboard)/dashboard/products/page.tsx` | **Completed** — Storefront-synced Products catalog, BDT unit economics, COGS simulation, and detail drawer |
+| `/dashboard/campaigns` | `(dashboard)` | `src/app/(dashboard)/dashboard/campaigns/page.tsx` | **In progress** — Initial campaign comparison and session-only draft flow |
 | `/dashboard/inbox` | `(dashboard)` | `src/app/(dashboard)/dashboard/inbox/page.tsx` | **Completed** — Session-only unified conversation workspace and customer context |
 
 ---
@@ -40,7 +41,7 @@ The routes below are **not yet implemented**; planned dashboard destinations sho
 - `/dashboard/rules` — Contracts & Verification Rules (completed prototype).
 - `/dashboard/orders` — Orders & COD Reconciliation (completed prototype).
 - `/dashboard/products` — Products & Margin Catalog (completed).
-- `/dashboard/campaigns` — Campaign & Attribution Performance (ad spend, reported vs. verified ROAS, true CPA).
+- `/dashboard/campaigns` — Campaign & Attribution Performance (initial view in progress; trend, filters, detail and draft work remain).
 - `/dashboard/analytics` — Profit Analytics & Contribution Waterfall.
 - `/dashboard/growth-studio` — Growth Studio Prototype (Plan -> Approve spending limit -> Measure).
 - `/dashboard/integrations` — Connected Channels & Couriers (mock status cards for Meta, Shopify/WooCommerce, Steadfast, Pathao, RedX, payment gateways).
