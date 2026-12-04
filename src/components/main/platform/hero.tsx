@@ -1,14 +1,10 @@
-import { EvidenceCard } from "@/components/main/platform/evidence-card";
+import { DashboardPreviewFrame } from "@/components/shared/common/dashboard-preview-frame";
 import { LinkButton } from "@/components/ui/button";
 import { PLATFORM_HERO_COPY } from "@/constants/platform.constant";
-import { PLATFORM_EVIDENCE_PREVIEW_MOCK } from "@/mocks/platform.mock";
 
 import type { PlatformHeroProps } from "@/types/platform.type";
 
-export function PlatformHero({
-  copy = PLATFORM_HERO_COPY,
-  record = PLATFORM_EVIDENCE_PREVIEW_MOCK,
-}: PlatformHeroProps) {
+export function PlatformHero({ copy = PLATFORM_HERO_COPY }: PlatformHeroProps) {
   return (
     <section
       id="platform"
@@ -16,15 +12,15 @@ export function PlatformHero({
       className="w-full bg-forest py-16 lg:py-20"
     >
       <div className="container">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-6">
-          <div className="flex flex-col items-start gap-4">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
+          <div className="flex flex-col items-start gap-4 lg:col-span-5">
             <p className="text-[0.6875rem] leading-4 font-bold tracking-widest uppercase text-mint">
               {copy.eyebrow}
             </p>
 
             <h1
               id="platform-hero-heading"
-              className="font-heading text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-light sm:text-5xl lg:text-[4.25rem] lg:leading-[1.1]"
+              className="font-heading text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-light sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]"
             >
               {copy.headline}
             </h1>
@@ -43,7 +39,14 @@ export function PlatformHero({
             </LinkButton>
           </div>
 
-          <EvidenceCard record={record} />
+          <div className="lg:col-span-7">
+            <DashboardPreviewFrame
+              src="/images/previews/outcomes-ledger.png"
+              alt="OutcomeOS Verification Ledger showing verified cash-collected value and order evidence records"
+              tone="dark"
+              priority
+            />
+          </div>
         </div>
       </div>
     </section>

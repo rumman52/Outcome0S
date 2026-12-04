@@ -1,6 +1,7 @@
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 
 import { DataSourceTabs } from "@/components/main/how-it-works/data-source-tabs";
+import { DashboardPreviewFrame } from "@/components/shared/common/dashboard-preview-frame";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { STAGE_COPY } from "@/constants/how-it-works.constant";
@@ -51,6 +52,21 @@ export function SetupSteps() {
           <div className="min-w-0 lg:col-span-7">
             <DataSourceTabs />
           </div>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[0.6875rem] font-bold tracking-[0.08em] uppercase text-emerald">
+              Guided 7-Step Workspace Onboarding
+            </p>
+            <span className="text-xs text-muted-foreground">
+              Workspace setup · BDT currency · Data sources · Demo or clean mode
+            </span>
+          </div>
+          <DashboardPreviewFrame
+            src="/images/previews/onboarding-setup.png"
+            alt="OutcomeOS 7-step guided onboarding wizard with live BDT profit workspace preview"
+          />
         </div>
 
         <div

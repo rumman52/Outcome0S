@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
+import { DashboardPreviewFrame } from "@/components/shared/common/dashboard-preview-frame";
 import { LinkButton } from "@/components/ui/button";
 import { GROWTH_STUDIO_COPY } from "@/constants/landing.constant";
 
@@ -14,7 +15,7 @@ export function GrowthStudioSection({
       aria-labelledby="growth-studio-heading"
       className="w-full bg-forest py-16 text-light lg:py-20"
     >
-      <div className="container">
+      <div className="container flex flex-col gap-10 lg:gap-12">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-10">
           <div className="flex flex-col items-start gap-3">
             <p className="text-[0.6875rem] leading-4 font-bold tracking-[0.1em] uppercase text-mint">
@@ -59,6 +60,13 @@ export function GrowthStudioSection({
             </LinkButton>
           </div>
         </div>
+
+        <DashboardPreviewFrame
+          src="/images/previews/growth-studio.png"
+          alt="OutcomeOS Growth Studio workspace with market research, strategy builder, creative studio, and growth experiments"
+          tone="dark"
+          className="mx-auto w-full max-w-5xl"
+        />
       </div>
     </section>
   );
