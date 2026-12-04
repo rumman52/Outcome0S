@@ -143,3 +143,8 @@ The inbox provides a responsive conversation list, message thread, and customer 
 ### Campaigns (`/dashboard/campaigns`) — work in progress
 
 The campaign route contains an initial 30-day comparison using the Overview's illustrative campaign figures, a searchable platform-filtered table with responsive mobile cards and shared pagination, a detail panel, and a validated draft review flow that resets when its review window closes. The requested trend, complete filtering and sorting, richer evidence and detail views, and the full draft experience remain to be implemented and visually verified. Import and publishing are unavailable.
+
+
+### Profit Analytics (`/dashboard/analytics`)
+
+The contribution report uses the Overview's 30-day weekly revenue and contribution totals. Its product, campaign, and variable-cost allocations are illustrative, not observed attribution; the sample includes an unprofitable segment. Filters, comparisons, tables, CSV export, and the client-only simulator operate on illustrative data. The cancelled/returned order panel explicitly retains the all-channel 30-day Overview scope. Excluded order value is not treated as a realized loss; contribution excludes fixed overhead, tax, and financing. Components live in `src/components/dashboard/analytics/`, allocations in `src/mocks/profit-analytics.mock.ts`, and calculations in `src/lib/profit-analytics.util.ts`.
