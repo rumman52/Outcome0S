@@ -21,6 +21,7 @@
 | `/auth-error` | `(auth)` | `src/app/(auth)/auth-error/page.tsx` | **Completed** — Recoverable authentication error states (`?reason=...`) |
 | `/onboarding` | `(onboarding)` | `src/app/(onboarding)/onboarding/page.tsx` | **Completed** — 7-step guided business onboarding wizard with live workspace preview |
 | `/dashboard` | `(dashboard)` | `src/app/(dashboard)/dashboard/page.tsx` | **Completed** — Executive Profit & Outcome Overview inside `DashboardShell` |
+| `/dashboard/copilot` | `(dashboard)` | `src/app/(dashboard)/dashboard/copilot/page.tsx` | **Completed** — Evidence-cited AI Copilot, briefing history, and approval gate prototype |
 
 ---
 
@@ -30,8 +31,7 @@ All routes below are **not yet implemented** and must use client-side prototype 
 
 ### Workspace `(dashboard)`
 *(Uses `DashboardLayout` -> `DashboardShell` with collapsible sidebar, workspace switcher, dynamic breadcrumbs, `⌘K` command search, notifications, user menu, and `Demo Data · BDT` indicator)*
-- `/dashboard` — Executive Profit & Outcome Overview (shell ready; overview metrics pending).
-- `/dashboard/copilot` — AI Copilot (evidence-cited recommendations & approval queue).
+- `/dashboard` — Executive Profit & Outcome Overview (completed).
 - `/dashboard/outcomes` — Outcome Verification Ledger (searchable/filterable table + `Sheet` evidence audit drawer).
 - `/dashboard/rules` — Contracts & Verification Rules (versioned rule criteria & exclusion windows).
 - `/dashboard/orders` — Orders & COD Reconciliation.

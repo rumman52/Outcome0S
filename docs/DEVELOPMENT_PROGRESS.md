@@ -79,6 +79,11 @@
 - **Overview Components (`src/components/dashboard/overview/`):** `OverviewDashboard`, `OverviewFilterBar`, `OverviewKpiGrid`, `RevenueProfitChart`, `VerificationFunnelCard`, `CampaignComparisonCard`, `AiGrowthInsightCard`, `ProductProfitabilityCard`, `RecentOutcomesCard`, `IntegrationHealthCard`.
 - **Features:** Expanded & icon-collapsed sidebar (`⌘B`) + mobile `Sheet` drawer, grouped & nested navigation, `BDT` demo workspace switcher, interactive date-range (`7d` / `30d` / `90d`) and data-source filters, reconciled `BDT` KPIs (Verified Revenue vs. Gross Placed, Contribution Profit, Ad Spend & Verified ROAS, Verified Outcomes), revenue/profit trend chart, 4-stage order verification funnel, campaign & product profitability tables, static AI Growth Insight card, recent verified outcomes ledger, and integration freshness + missing evidence warnings.
 
+### AI Copilot (`(dashboard)/dashboard/copilot`)
+- **Entry:** `src/app/(dashboard)/dashboard/copilot/page.tsx` inside `DashboardShell`.
+- **Components (`src/components/dashboard/copilot/`):** `CopilotWorkspace`, `CopilotHistorySidebar`, `CopilotThreadPanel`, `CopilotMessageCard`, `CopilotComposer`, `CopilotEvidencePanel`, `CopilotActionDraftCard`.
+- **Features:** 3-column evidence-cited decision workspace (desktop) with responsive `Sheet` drawers (mobile/tablet), searchable briefing history grouped by timeframe, context scope bar (`Meta Ads`, `Steadfast COD`, `Pathao Courier`, `Shopify Store`, `COGS Rules v2.4`), structured AI briefings with `BDT` metric callouts, clickable source citation chips, explicit confidence & limitation notes, interactive prototype prompt presets & simulated responses, and human-in-the-loop Approval Gate (`Approve Draft (Prototype)` / `Hold` / `Dismiss`).
+
 ---
 
 ## 2. Key Decisions Made

@@ -1,3 +1,4 @@
+import { BusinessToolsSection } from "@/components/main/home/business-tools-section";
 import { GrowthStudioSection } from "@/components/main/home/growth-studio-section";
 import { HeroSection } from "@/components/main/home/hero-section";
 import { HowItWorksSection } from "@/components/main/home/how-it-works-section";
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <BusinessToolsSection />
       <ProblemSection />
       <HowItWorksSection />
       <OutcomeTemplatesSection />
