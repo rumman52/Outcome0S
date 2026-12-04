@@ -20,6 +20,7 @@
 | `/verify-email` | `(auth)` | `src/app/(auth)/verify-email/page.tsx` | **Completed** — 6-digit email verification OTP |
 | `/auth-error` | `(auth)` | `src/app/(auth)/auth-error/page.tsx` | **Completed** — Recoverable authentication error states (`?reason=...`) |
 | `/onboarding` | `(onboarding)` | `src/app/(onboarding)/onboarding/page.tsx` | **Completed** — 7-step guided business onboarding wizard with live workspace preview |
+| `/dashboard` | `(dashboard)` | `src/app/(dashboard)/dashboard/page.tsx` | **Shell Ready** — Reusable `DashboardShell` layout & workspace entry |
 
 ---
 
@@ -28,12 +29,17 @@
 All routes below are **not yet implemented** and must use client-side prototype interactions and `BDT` mock data only.
 
 ### Workspace `(dashboard)`
-*(Dedicated `DashboardLayout` with sidebar, workspace header, date-range filter, and `Demo Data · BDT` indicator)*
-- `/dashboard` — Executive Profit & Outcome Overview (net contribution, verified vs. reported vs. returned, recent outcome records).
+*(Uses `DashboardLayout` -> `DashboardShell` with collapsible sidebar, workspace switcher, dynamic breadcrumbs, `⌘K` command search, notifications, user menu, and `Demo Data · BDT` indicator)*
+- `/dashboard` — Executive Profit & Outcome Overview (shell ready; overview metrics pending).
+- `/dashboard/copilot` — AI Copilot (evidence-cited recommendations & approval queue).
 - `/dashboard/outcomes` — Outcome Verification Ledger (searchable/filterable table + `Sheet` evidence audit drawer).
-- `/dashboard/campaigns` — Campaign & Attribution Performance (ad spend, reported vs. verified ROAS, true CPA).
-- `/dashboard/growth-studio` — Growth Studio Prototype (Plan -> Approve spending limit -> Measure).
 - `/dashboard/rules` — Contracts & Verification Rules (versioned rule criteria & exclusion windows).
+- `/dashboard/orders` — Orders & COD Reconciliation.
+- `/dashboard/products` — Products & Margin Catalog.
+- `/dashboard/inbox` — Unified Inbox (Messenger/Instagram/WhatsApp order context).
+- `/dashboard/campaigns` — Campaign & Attribution Performance (ad spend, reported vs. verified ROAS, true CPA).
+- `/dashboard/analytics` — Profit Analytics & Contribution Waterfall.
+- `/dashboard/growth-studio` — Growth Studio Prototype (Plan -> Approve spending limit -> Measure).
 - `/dashboard/integrations` — Connected Channels & Couriers (mock status cards for Meta, Shopify/WooCommerce, Steadfast, Pathao, RedX, payment gateways).
 - `/dashboard/settings` — Workspace, Team Roles, and Performance Billing summary.
 

@@ -57,14 +57,14 @@
   --chart-4: var(--lime);
   --chart-5: #52645a;
   --radius: 0.75rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--light);
-  --sidebar-accent: #edf3ec;
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: #dce8de;
-  --sidebar-ring: var(--emerald);
+  --sidebar: var(--forest);
+  --sidebar-foreground: var(--light);
+  --sidebar-primary: var(--mint);
+  --sidebar-primary-foreground: var(--forest);
+  --sidebar-accent: var(--forest-surface);
+  --sidebar-accent-foreground: var(--light);
+  --sidebar-border: var(--pine);
+  --sidebar-ring: var(--mint);
 }
 
 @theme inline {

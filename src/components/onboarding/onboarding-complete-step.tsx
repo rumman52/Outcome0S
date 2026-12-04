@@ -88,8 +88,8 @@ export function OnboardingCompleteStep({
       </dl>
 
       <div className="flex flex-wrap items-center gap-3">
-        <LinkButton href="/how-it-works" size="lg">
-          Explore product walkthrough
+        <LinkButton href="/dashboard" size="lg">
+          Open workspace dashboard
           <ArrowRight className="size-4" aria-hidden="true" />
         </LinkButton>
 
