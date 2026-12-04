@@ -61,7 +61,7 @@ export function DashboardSidebar({
                   width={168}
                   height={52}
                   priority
-                  className="h-10 w-auto shrink-0 object-contain"
+                  className="h-10 w-36 shrink-0 object-contain"
                 />
               </Link>
 
