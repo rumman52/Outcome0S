@@ -70,5 +70,5 @@ Light-mode `:root` is active (`color-scheme: light`). Never hardcode repeated he
 - **Reusable Domain Patterns:**
   - `EvidenceLedger` (`src/components/main/home/evidence-ledger.tsx`) & `EvidenceStepRow` (`src/components/main/home/evidence-step-row.tsx`) — timeline/audit-trail card pattern.
   - `RequestAccessSection` (`src/components/main/home/request-access-section.tsx`) — reusable closing `bg-mint` CTA band accepting custom `copy`.
-  - `SolutionsPreviewPanel` (`src/components/main/solutions/solutions-preview-panel.tsx`) — KPI strip + evidence timeline + stacked outcome breakdown bar.
+  - `IndustryPanel` (`src/components/main/solutions/industry-panel.tsx`) — KPI strip + evidence timeline + stacked outcome breakdown bar.
 

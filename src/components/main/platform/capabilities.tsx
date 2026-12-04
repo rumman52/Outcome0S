@@ -1,11 +1,11 @@
-import { PlatformDetailCard } from "@/components/main/platform/platform-detail-card";
+import { CapabilityCard } from "@/components/main/platform/capability-card";
 import { PLATFORM_DETAILS_COPY } from "@/constants/platform.constant";
 
-import type { PlatformDetailsSectionProps } from "@/types/platform.type";
+import type { CapabilitiesProps } from "@/types/platform.type";
 
-export function PlatformDetailsSection({
+export function Capabilities({
   copy = PLATFORM_DETAILS_COPY,
-}: PlatformDetailsSectionProps) {
+}: CapabilitiesProps) {
   return (
     <section
       aria-labelledby="platform-details-heading"
@@ -26,7 +26,7 @@ export function PlatformDetailsSection({
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {copy.items.map((item) => (
-            <PlatformDetailCard key={item.id} item={item} />
+            <CapabilityCard key={item.id} item={item} />
           ))}
         </div>
       </div>

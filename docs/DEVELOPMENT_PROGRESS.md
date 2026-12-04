@@ -8,18 +8,29 @@
 
 ### Platform Page (`/platform`)
 - **Entry:** `src/app/(main)/platform/page.tsx` inside `MainLayout`.
-- **Sections (`src/components/main/platform/`):** `PlatformHeroSection` (with `PlatformEvidencePreview`), `PlatformDetailsSection` (`PlatformDetailCard`), and shared `RequestAccessSection`.
+- **Sections (`src/components/main/platform/`):** `PlatformHero` (with `EvidenceCard`), `Capabilities` (`CapabilityCard`), and shared `RequestAccessSection`.
 
 ### Solutions Page (`/solutions`)
 - **Entry:** `src/app/(main)/solutions/page.tsx` inside `MainLayout`.
 - **Sections (`src/components/main/solutions/`):**
-  - `SolutionsHeroSection` — *"Different businesses. One standard of proof."* + anchor pills + Outcome Standard Matrix.
-  - `SolutionsShowcaseSection` + `SolutionsPreviewPanel` — interactive `Tabs` switcher (`E-commerce`, `F-commerce & COD`, `Marketing agencies`, `Service & lead-gen`) with KPIs, evidence timeline, and stacked `BDT` outcome breakdown bar.
-  - `CommerceSolutionsSection` (`#ecommerce`, `#f-commerce`) — Steadfast/Pathao/RedX COD reconciliation table + challenge/solution pairs.
+  - `SolutionsHero` — *"Different businesses. One standard of proof."* + anchor pills + Outcome Standard Matrix.
+  - `IndustryTabs` + `IndustryPanel` — interactive `Tabs` switcher (`E-commerce`, `F-commerce & COD`, `Marketing agencies`, `Service & lead-gen`) with KPIs, evidence timeline, and stacked `BDT` outcome breakdown bar.
+  - `CommerceSection` (`#ecommerce`, `#f-commerce`) — Steadfast/Pathao/RedX COD reconciliation table + challenge/solution pairs.
   - `AgenciesSection` (`#agencies`) — multi-client Reported vs. Verified ROAS & performance fee eligibility table.
   - `ServicesSection` (`#services`) — dark editorial section with attended consultation evidence record.
   - Shared `RequestAccessSection` with `SOLUTIONS_CTA_COPY`.
 - **Navigation Updated:** `NAV_ITEMS` in `src/constants/nav.constant.ts` points `Solutions` to `/solutions`, and footer `Solutions` links point to `/solutions#ecommerce`, `/solutions#f-commerce`, `/solutions#agencies`, `/solutions#services`.
+
+### How It Works Page (`/how-it-works`)
+- **Entry:** `src/app/(main)/how-it-works/page.tsx` inside `MainLayout`.
+- **Sections (`src/components/main/how-it-works/`):**
+  - `HowItWorksHero` — *"From campaign activity to verified outcomes."* + 7-stage anchor pills (`#stage-1`–`#stage-7`) + 3-phase pipeline summary.
+  - `SetupSteps` + `DataSourceTabs` (`#stage-1`, `#stage-2`) — interactive `Tabs` (`CSV Import`, `Demo Workspace`, `Platform Connectors`) + Outcome Contract Rule v2.4 card.
+  - `VerificationSteps` (`#stage-3`, `#stage-4`) — 3-source evidence collection timeline + Verification & Conflict Queue (`Verified`, `Missing proof`, `Conflicting`).
+  - `ProfitBreakdown` (`#stage-5`) — dark editorial section with BDT contribution profit waterfall (`Reported` vs. `Verified True ROAS`).
+  - `ActionReview` + `ApprovalQueue` (`#stage-6`, `#stage-7`) — illustrative AI recommendation card with cited evidence + interactive human-in-the-loop approval queue.
+  - Shared `RequestAccessSection` with `HOW_IT_WORKS_CTA_COPY`.
+- **Navigation Updated:** `NAV_ITEMS` and `FOOTER_COLUMNS` in `src/constants/nav.constant.ts` point `How it works` to `/how-it-works`.
 
 ---
 

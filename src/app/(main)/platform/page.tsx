@@ -1,12 +1,12 @@
 import { RequestAccessSection } from "@/components/main/home/request-access-section";
-import { PlatformDetailsSection } from "@/components/main/platform/platform-details-section";
-import { PlatformHeroSection } from "@/components/main/platform/platform-hero-section";
+import { Capabilities } from "@/components/main/platform/capabilities";
+import { PlatformHero } from "@/components/main/platform/hero";
 
 export default function PlatformPage() {
   return (
     <>
-      <PlatformHeroSection />
-      <PlatformDetailsSection />
+      <PlatformHero />
+      <Capabilities />
       <RequestAccessSection />
     </>
   );

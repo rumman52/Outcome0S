@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-import type { PlatformDetailCardProps } from "@/types/platform.type";
+import type { CapabilityCardProps } from "@/types/platform.type";
 
-export function PlatformDetailCard({ item }: PlatformDetailCardProps) {
+export function CapabilityCard({ item }: CapabilityCardProps) {
   return (
-    <article className="flex flex-col items-start gap-2.5 rounded-[0.875rem] border border-border bg-card p-[1.4375rem]">
+    <article className="flex flex-col items-start gap-2.5 rounded-[0.875rem] border border-border bg-card p-5.75">
       <h3 className="font-heading text-[1.375rem] leading-7 font-semibold text-foreground">
         {item.title}
       </h3>

@@ -22,20 +22,20 @@ export type PlatformDetailsCopy = {
   items: readonly PlatformDetailItem[];
 };
 
-export type PlatformHeroSectionProps = Readonly<{
+export type PlatformHeroProps = Readonly<{
   copy?: PlatformHeroCopy;
   record?: EvidenceRecord;
 }>;
 
-export type PlatformEvidencePreviewProps = Readonly<{
+export type EvidenceCardProps = Readonly<{
   record: EvidenceRecord;
 }>;
 
-export type PlatformDetailsSectionProps = Readonly<{
+export type CapabilitiesProps = Readonly<{
   copy?: PlatformDetailsCopy;
 }>;
 
-export type PlatformDetailCardProps = Readonly<{
+export type CapabilityCardProps = Readonly<{
   item: PlatformDetailItem;
 }>;
 

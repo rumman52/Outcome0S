@@ -4,12 +4,12 @@ import { Separator } from "@/components/ui/separator";
 import { COMMERCE_SOLUTIONS_COPY } from "@/constants/solutions.constant";
 import { COURIER_RECONCILIATION_MOCK } from "@/mocks/solutions-ledger.mock";
 
-import type { CommerceSolutionsSectionProps } from "@/types/solutions.type";
+import type { CommerceSectionProps } from "@/types/solutions.type";
 
-export function CommerceSolutionsSection({
+export function CommerceSection({
   copy = COMMERCE_SOLUTIONS_COPY,
   orders = COURIER_RECONCILIATION_MOCK,
-}: CommerceSolutionsSectionProps) {
+}: CommerceSectionProps) {
   return (
     <section
       id="ecommerce"

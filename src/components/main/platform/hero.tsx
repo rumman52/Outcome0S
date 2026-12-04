@@ -1,17 +1,17 @@
 import Link from "next/link";
 
-import { PlatformEvidencePreview } from "@/components/main/platform/platform-evidence-preview";
+import { EvidenceCard } from "@/components/main/platform/evidence-card";
 import { buttonVariants } from "@/components/ui/button";
 import { PLATFORM_HERO_COPY } from "@/constants/platform.constant";
 import { cn } from "@/lib/utils";
 import { PLATFORM_EVIDENCE_PREVIEW_MOCK } from "@/mocks/platform.mock";
 
-import type { PlatformHeroSectionProps } from "@/types/platform.type";
+import type { PlatformHeroProps } from "@/types/platform.type";
 
-export function PlatformHeroSection({
+export function PlatformHero({
   copy = PLATFORM_HERO_COPY,
   record = PLATFORM_EVIDENCE_PREVIEW_MOCK,
-}: PlatformHeroSectionProps) {
+}: PlatformHeroProps) {
   return (
     <section
       id="platform"
@@ -47,7 +47,7 @@ export function PlatformHeroSection({
             </Link>
           </div>
 
-          <PlatformEvidencePreview record={record} />
+          <EvidenceCard record={record} />
         </div>
       </div>
     </section>

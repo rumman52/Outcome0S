@@ -7,6 +7,7 @@
 | `/` | `(main)` | `src/app/(main)/page.tsx` | **Completed** — Landing page (7 sections) |
 | `/platform` | `(main)` | `src/app/(main)/platform/page.tsx` | **Completed** — Platform overview & verification preview |
 | `/solutions` | `(main)` | `src/app/(main)/solutions/page.tsx` | **Completed** — Solutions by business model (`#ecommerce`, `#f-commerce`, `#agencies`, `#services`) |
+| `/how-it-works` | `(main)` | `src/app/(main)/how-it-works/page.tsx` | **Completed** — 7-stage product walkthrough (`#stage-1` through `#stage-7`) |
 
 ---
 

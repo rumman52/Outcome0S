@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 
-import { SolutionsPreviewPanel } from "@/components/main/solutions/solutions-preview-panel";
+import { IndustryPanel } from "@/components/main/solutions/industry-panel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SOLUTION_PROFILES_MOCK } from "@/mocks/solutions.mock";
 
 import type {
+  IndustryTabsProps,
   SolutionProfileId,
-  SolutionsShowcaseSectionProps,
 } from "@/types/solutions.type";
 
-export function SolutionsShowcaseSection({
+export function IndustryTabs({
   profiles = SOLUTION_PROFILES_MOCK,
-}: SolutionsShowcaseSectionProps) {
+}: IndustryTabsProps) {
   const [activeId, setActiveId] = useState<SolutionProfileId>(
     profiles[0]?.id ?? "ecommerce",
   );
@@ -65,7 +65,7 @@ export function SolutionsShowcaseSection({
 
           {profiles.map((profile) => (
             <TabsContent key={profile.id} value={profile.id} className="pt-4">
-              <SolutionsPreviewPanel profile={profile} />
+              <IndustryPanel profile={profile} />
             </TabsContent>
           ))}
         </Tabs>
