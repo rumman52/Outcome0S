@@ -15,6 +15,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { isDashboardRouteActive } from "@/lib/dashboard-nav.util";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ import { cn } from "@/lib/utils";
 import type { SidebarNavGroupProps } from "@/types/dashboard.type";
 
 export function SidebarNavGroup({ group, pathname }: SidebarNavGroupProps) {
+  const { isMobile, setOpenMobile } = useSidebar();
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     outcomes: true,
   });
@@ -88,7 +90,14 @@ export function SidebarNavGroup({ group, pathname }: SidebarNavGroupProps) {
                         <SidebarMenuSubItem key={subItem.id}>
                           <SidebarMenuSubButton
                             isActive={subActive}
-                            render={<Link href={subItem.href} />}
+                            render={
+                              <Link
+                                href={subItem.href}
+                                onNavigate={() => {
+                                  if (isMobile) setOpenMobile(false);
+                                }}
+                              />
+                            }
                             className={cn(
                               "h-9 py-2 font-normal text-sage-border data-active:font-normal hover:bg-forest-surface hover:text-light",
                               subActive && "bg-forest-surface text-mint",
@@ -110,7 +119,14 @@ export function SidebarNavGroup({ group, pathname }: SidebarNavGroupProps) {
               <SidebarMenuButton
                 tooltip={item.label}
                 isActive={isActive}
-                render={<Link href={item.href} />}
+                render={
+                  <Link
+                    href={item.href}
+                    onNavigate={() => {
+                      if (isMobile) setOpenMobile(false);
+                    }}
+                  />
+                }
                 className={cn(
                   "h-10 py-2.5 font-normal text-light/85 data-active:font-normal group-data-[collapsible=icon]:gap-0 hover:bg-forest-surface hover:text-light",
                   isActive &&
