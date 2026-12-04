@@ -24,7 +24,7 @@ export function DashboardSidebar({
   onSelectWorkspace,
 }: DashboardSidebarProps) {
   const pathname = usePathname();
-  const { state, isMobile, toggleSidebar } = useSidebar();
+  const { state, isMobile, toggleSidebar, setOpenMobile } = useSidebar();
   const isCollapsed = state === "collapsed" && !isMobile;
 
   return (
@@ -52,6 +52,9 @@ export function DashboardSidebar({
             <>
               <Link
                 href="/dashboard"
+                onNavigate={() => {
+                  if (isMobile) setOpenMobile(false);
+                }}
                 className="flex h-11 items-center justify-center rounded-lg px-2 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint"
                 aria-label="OutcomeOS Dashboard Home"
               >

@@ -93,11 +93,15 @@
 - **Entry:** `src/app/(dashboard)/dashboard/outcomes/page.tsx`; components in `src/components/dashboard/outcomes/`, with fictional records in `src/mocks/outcomes.mock.ts`.
 - **Features:** status summaries, search and filters, a responsive paginated ledger table, and an evidence inspection sheet with rule version, missing/conflicting evidence, attribution caveat, and audit history. Examples reuse Overview order references and values. Prototype only; no verification engine.
 
+### Contracts & Verification Rules (`/dashboard/rules`)
+- **Entry:** `src/app/(dashboard)/dashboard/rules/page.tsx`; focused components in `src/components/dashboard/rules/`, demo data in `src/mocks/rules.mock.ts`, and types in `src/types/rules.type.ts`.
+- **Features:** contract and rule summaries, searchable status-filtered lists, illustrative contract details, four evidence templates, and a condition builder with live previews and session-only draft/review actions. No contracts are executed, evidence evaluated, or approvals sent. The rule builder and contract detail panels adapt to small screens; dashboard navigation closes the mobile sidebar after following a link.
+
 ---
 
 ## 2. Key Decisions Made
 
-1. **Visual Source of Truth:** Approved the implemented Landing and Platform aesthetic (dark forest `#101f19`, lime `#d7f4a8`, mint `#bdf3d8`, `Geist` + `Noto Sans Bengali`, editorial SaaS rhythm) over old Figma layouts.
+1. **Visual Source of Truth:** Approved the implemented Landing and Platform aesthetic (dark forest `#101f19`, lime `#8ce383`, mint `#bdf3d8`, `Geist` + `Noto Sans Bengali`, editorial SaaS rhythm) over old Figma layouts.
 2. **Mock Data Modularity:** Split Solutions mocks into `src/mocks/solutions.mock.ts` (195 lines) and `src/mocks/solutions-ledger.mock.ts` (79 lines) to strictly honor the 250-line file cap.
 3. **Zero Extra Dependencies for Mini Charts:** Built the Solutions outcome breakdown bar using semantic CSS/Tailwind tokens (`bg-emerald`, `bg-lime`, `bg-destructive/80`) instead of adding a charting library prematurely.
 4. **Known Minor Items:**
@@ -118,7 +122,7 @@
 ## 4. Remaining Implementation Roadmap (Static Prototype)
 
 4. **Campaigns & Attribution (`/dashboard/campaigns`):** Ad spend (`BDT`), reported vs. verified ROAS, contribution margin.
-5. **Growth Studio (`/dashboard/growth-studio`) & Rules (`/dashboard/rules`):** Plan -> Approve -> Measure prototype and rule-version inspector.
+5. **Growth Studio (`/dashboard/growth-studio`):** Plan -> Approve -> Measure prototype.
 6. **Integrations (`/dashboard/integrations`) & Settings (`/dashboard/settings`):** Mock Meta/Shopify/Steadfast/Pathao/RedX cards and team/billing views.
 
 

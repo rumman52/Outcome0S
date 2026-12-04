@@ -7,7 +7,7 @@ Authoritative AI development entry point for the **OutcomeOS** frontend reposito
 1. Read this file fully.
 2. Read every file in `.agents/rules/` — these are non-negotiable project standards.
 3. Read the persistent context docs in `docs/` (`PROJECT_CONTEXT.md`, `DESIGN_SYSTEM.md`, `DEVELOPMENT_PROGRESS.md`, `ROUTE_MAP.md`) to recover visual tokens, completed routes, and remaining roadmap.
-4. Check the Skill Routing Table below. If a skill matches the task, read its `SKILL.md` before acting.
+4. Check the Skill Routing Table below. If a skill matches the task, read its `SKILL.md` before acting; inspect relevant agent configurations in `.agents/agents/` as appropriate.
 5. Inspect existing components and design tokens, the current Git branch and working tree; follow the branch workflow below before implementation.
 6. Implement only the requested scope, verify code and rendered layouts as appropriate, update progress and route docs, and provide a final implementation report.
 
