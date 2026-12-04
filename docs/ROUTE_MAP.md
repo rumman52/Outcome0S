@@ -10,21 +10,21 @@
 | `/how-it-works` | `(main)` | `src/app/(main)/how-it-works/page.tsx` | **Completed** — 7-stage product walkthrough (`#stage-1` through `#stage-7`) |
 | `/security` | `(main)` | `src/app/(main)/security/page.tsx` | **Completed** — Security & trust architecture (`#ownership`, `#isolation`, `#evidence`, `#providers`, `#ai-approval`, `#retention`) |
 | `/pricing` | `(main)` | `src/app/(main)/pricing/page.tsx` | **Completed** — Illustrative BDT pricing plans, comparison table, workspace/AI usage, and FAQ (`#plans`, `#comparison`, `#usage`, `#faq`) |
+| `/login` | `(auth)` | `src/app/(auth)/login/page.tsx` | **Completed** — Split-screen sign-in with simulated Google login & email/password |
+| `/signup` | `(auth)` | `src/app/(auth)/signup/page.tsx` | **Completed** — Invited workspace registration with Google login & Request Access notice |
+| `/request-access` | `(auth)` | `src/app/(auth)/request-access/page.tsx` | **Completed** — Early-access & demo request form (business model & BDT volume) |
+| `/request-received` | `(auth)` | `src/app/(auth)/request-received/page.tsx` | **Completed** — Early-access request confirmation & next-steps summary |
+| `/forgot-password` | `(auth)` | `src/app/(auth)/forgot-password/page.tsx` | **Completed** — Password reset code request |
+| `/forgot-password/verify` | `(auth)` | `src/app/(auth)/forgot-password/verify/page.tsx` | **Completed** — 6-digit OTP verification for password reset |
+| `/reset-password` | `(auth)` | `src/app/(auth)/reset-password/page.tsx` | **Completed** — New password form with live requirements checklist |
+| `/verify-email` | `(auth)` | `src/app/(auth)/verify-email/page.tsx` | **Completed** — 6-digit email verification OTP |
+| `/auth-error` | `(auth)` | `src/app/(auth)/auth-error/page.tsx` | **Completed** — Recoverable authentication error states (`?reason=...`) |
 
 ---
 
 ## 2. Planned Routes (Static Prototype Phase)
 
 All routes below are **not yet implemented** and must use client-side prototype interactions and `BDT` mock data only.
-
-### Public `(main)`
-- `/request-access` — Dedicated early-access & demo request form (replaces self-anchor `/#access` CTA).
-
-### Authentication `(auth)`
-*(Minimal centered `Card` layout with `BrandLogo`, no marketing navbar/footer)*
-- `/login` — Sign-in form + "Enter Demo Workspace" shortcut to `/dashboard` *(currently linked from `Navbar` and `Footer`)*.
-- `/signup` — Merchant/agency registration -> redirects to `/onboarding`.
-- `/forgot-password` — Static reset request & confirmation state.
 
 ### Onboarding `(auth)` or `(onboarding)`
 - `/onboarding` — 4-step client wizard: Business & `BDT` setup -> Outcome template -> Mock channel/courier connectors (`Meta Ads`, `Steadfast`, `Pathao`, `RedX`, `bKash`) -> Launch `/dashboard`.

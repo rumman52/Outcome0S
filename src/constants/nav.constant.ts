@@ -15,7 +15,7 @@ export const NAV_AUTH_LINKS: NavAuthLinks = {
   },
   requestAccess: {
     label: "Request access",
-    href: "/#access",
+    href: "/request-access",
   },
 };
 
@@ -52,7 +52,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: "Security", href: "/security" },
       { label: "Pricing", href: "/pricing" },
-      { label: "Request access", href: "/#access" },
+      { label: "Request access", href: "/request-access" },
       { label: "Sign in", href: "/login" },
     ],
   },
