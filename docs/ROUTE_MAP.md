@@ -24,6 +24,7 @@
 | `/dashboard/copilot` | `(dashboard)` | `src/app/(dashboard)/dashboard/copilot/page.tsx` | **Completed** — Evidence-cited AI Copilot, briefing history, and approval gate prototype |
 | `/dashboard/rules` | `(dashboard)` | `src/app/(dashboard)/dashboard/rules/page.tsx` | **Completed** — Illustrative contracts, verification templates, and rule builder |
 | `/dashboard/outcomes` | `(dashboard)` | `src/app/(dashboard)/dashboard/outcomes/page.tsx` | **Completed** — Verification ledger and evidence inspection prototype |
+| `/dashboard/orders` | `(dashboard)` | `src/app/(dashboard)/dashboard/orders/page.tsx` | **Completed** — Fictional order ledger, fulfillment and COD settlement filters, and detail sheet |
 | `/dashboard/products` | `(dashboard)` | `src/app/(dashboard)/dashboard/products/page.tsx` | **Completed** — Storefront-synced Products catalog, BDT unit economics, COGS simulation, and detail drawer |
 
 ---
@@ -36,7 +37,7 @@ The routes below are **not yet implemented**; planned dashboard destinations sho
 *(Uses `DashboardLayout` -> `DashboardShell` with collapsible sidebar, workspace switcher, dynamic breadcrumbs, `⌘K` command search, notifications, user menu, and `Demo Data · BDT` indicator)*
 - `/dashboard` — Executive Profit & Outcome Overview (completed).
 - `/dashboard/rules` — Contracts & Verification Rules (completed prototype).
-- `/dashboard/orders` — Orders & COD Reconciliation.
+- `/dashboard/orders` — Orders & COD Reconciliation (completed prototype).
 - `/dashboard/products` — Products & Margin Catalog (completed).
 - `/dashboard/inbox` — Unified Inbox (Messenger/Instagram/WhatsApp order context).
 - `/dashboard/campaigns` — Campaign & Attribution Performance (ad spend, reported vs. verified ROAS, true CPA).
