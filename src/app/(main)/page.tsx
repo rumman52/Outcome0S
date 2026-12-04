@@ -6,6 +6,14 @@ import { ProblemSection } from "@/components/main/home/problem-section";
 import { RequestAccessSection } from "@/components/main/home/request-access-section";
 import { TrustSection } from "@/components/main/home/trust-section";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "OutcomeOS — Stop Chasing Orders. Start Growing Real Profit.",
+  description:
+    "AI-powered marketing intelligence, outcome verification, and BDT contribution profit analytics.",
+};
+
 export default function HomePage() {
   return (
     <>

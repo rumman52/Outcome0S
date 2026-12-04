@@ -68,10 +68,14 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-geist-sans), -apple-system, Helvetica,
-    var(--font-bengali), sans-serif;
-  --font-sans: var(--font-geist-sans), -apple-system, Helvetica, var(--font-bengali), sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading:
+    var(--font-geist-sans), -apple-system, Helvetica, var(--font-bengali),
+    sans-serif;
+  --font-sans:
+    var(--font-geist-sans), -apple-system, Helvetica, var(--font-bengali),
+    sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Named Palette Utilities (bg-forest, text-ink, bg-lime, etc.) */
   --color-forest: var(--forest);

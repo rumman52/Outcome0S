@@ -20,4 +20,3 @@ export function CapabilityCard({ item }: CapabilityCardProps) {
     </article>
   );
 }
-

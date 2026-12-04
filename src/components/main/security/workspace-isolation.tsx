@@ -51,10 +51,7 @@ export function WorkspaceIsolation() {
 
           <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-11">
             {WORKSPACE_BOUNDARY_NODES.map((node, index) => (
-              <div
-                key={node.id}
-                className="contents"
-              >
+              <div key={node.id} className="contents">
                 <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-background p-4 lg:col-span-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -70,11 +67,17 @@ export function WorkspaceIsolation() {
 
                   <div className="flex flex-col gap-2 text-xs text-muted-foreground">
                     <div className="flex items-center gap-2 text-foreground">
-                      <Users className="size-3.5 text-emerald" aria-hidden="true" />
+                      <Users
+                        className="size-3.5 text-emerald"
+                        aria-hidden="true"
+                      />
                       <span>{node.members}</span>
                     </div>
                     <div className="flex items-center gap-2 text-foreground">
-                      <Lock className="size-3.5 text-emerald" aria-hidden="true" />
+                      <Lock
+                        className="size-3.5 text-emerald"
+                        aria-hidden="true"
+                      />
                       <span>{node.ledgerScope}</span>
                     </div>
                   </div>
@@ -152,4 +155,3 @@ export function WorkspaceIsolation() {
     </section>
   );
 }
-

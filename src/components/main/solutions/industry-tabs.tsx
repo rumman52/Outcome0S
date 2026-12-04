@@ -51,12 +51,15 @@ export function IndustryTabs({
         </div>
 
         <Tabs value={activeId} onValueChange={handleTabChange}>
-          <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl border border-border bg-secondary p-1.5 sm:w-fit">
+          <TabsList
+            aria-label="Business model selector"
+            className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl border border-border bg-secondary p-1.5 sm:w-fit"
+          >
             {profiles.map((profile) => (
               <TabsTrigger
                 key={profile.id}
                 value={profile.id}
-                className="rounded-lg px-3.5 py-2 text-xs font-semibold sm:text-sm data-active:bg-forest data-active:text-light"
+                className="rounded-lg px-3.5 py-2 text-xs font-semibold sm:text-sm data-active:bg-forest data-active:text-light data-active:hover:text-light"
               >
                 {profile.tabLabel}
               </TabsTrigger>
@@ -73,4 +76,3 @@ export function IndustryTabs({
     </section>
   );
 }
-

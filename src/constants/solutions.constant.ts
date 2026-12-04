@@ -172,4 +172,3 @@ export const SOLUTIONS_CTA_COPY: RequestAccessCopy = {
   ctaLabel: "Request access",
   ctaHref: "/#access",
 };
-

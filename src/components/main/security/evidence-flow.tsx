@@ -122,7 +122,9 @@ export function EvidenceFlow() {
                     <p className="text-sage-border">{card.requestedScope}</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-light">Explicitly excluded</p>
+                    <p className="font-semibold text-light">
+                      Explicitly excluded
+                    </p>
                     <p className="text-sage-border">{card.excludedScope}</p>
                   </div>
                 </div>
@@ -134,4 +136,3 @@ export function EvidenceFlow() {
     </section>
   );
 }
-

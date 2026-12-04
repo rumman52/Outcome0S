@@ -86,7 +86,10 @@ export function HowItWorksHero() {
 
             <ol className="divide-y divide-pine">
               {copy.phases.map((item) => (
-                <li key={item.id} className="flex flex-col gap-1 py-3.5 first:pt-1 last:pb-1">
+                <li
+                  key={item.id}
+                  className="flex flex-col gap-1 py-3.5 first:pt-1 last:pb-1"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-light">
                       {item.phase}
@@ -98,7 +101,9 @@ export function HowItWorksHero() {
                   <p className="text-[0.6875rem] font-bold tracking-[0.06em] uppercase text-sage-border">
                     {item.stages}
                   </p>
-                  <p className="text-xs leading-5 text-sage-border">{item.detail}</p>
+                  <p className="text-xs leading-5 text-sage-border">
+                    {item.detail}
+                  </p>
                 </li>
               ))}
             </ol>

@@ -77,4 +77,3 @@ export const AGENCY_PORTFOLIO_MOCK: readonly AgencyClientRow[] = [
     statusVariant: "pending",
   },
 ];
-

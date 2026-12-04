@@ -75,7 +75,7 @@ Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `comp
 - **One React component per file** in `src/components/` feature and `shared/` folders; no nested components.
 - All prop/domain types live in `src/types/<domain>.type.ts` — never inline in components.
 - Always use `@/` imports in `src/` — never `../` or `../../` traversal.
-- Always use `next/image` (`Image`) and `next/link` (`Link`) instead of raw `<img>` or `<a>` elements (`vinext` shims both via `@vinext/types/next` and `next.config.ts` keeps `images: { unoptimized: true }`; never import `vinext/shims/*` directly or reference `/public/...` in `src`).
+- Always use `next/image` (`Image`) and `next/link` (`Link`) instead of raw `<img>` or `<a>` elements (`vinext` shims both via `vinext-env.d.ts`, `@vinext/types/next`, and `tsconfig.json` `paths`, and `next.config.ts` keeps `images: { unoptimized: true }`; never import `vinext/shims/*` directly or reference `/public/...` in `src`).
 - Use the shared `.container` utility in `src/app/globals.css` instead of repeating `max-w-*` wrappers, and use `rem` units (or Tailwind scales) instead of hardcoded `px` values.
 - Named `function` declarations everywhere; `export default` only on App Router special files (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`).
 - Strict TypeScript: no `any`, no `@ts-ignore`, prefer `unknown` + `is` type guards.
@@ -97,16 +97,21 @@ Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `comp
 
 ### Registered & Project Skills (`.agents/skills/`)
 
+**Mandatory Skill Loading Rule:**
+- **New pages or substantial UI feature sections:** Read `frontend-design` and `vercel-react-best-practices` (`SKILL.md`) before writing components. Add `figma-to-outcomeos` if a Figma URL is provided, and `shadcn` if adding or customizing `src/components/ui/` primitives.
+- **Small bug fixes, copy edits, or config updates:** Skip heavy UI skills unless directly relevant to keep context fast.
+
 | Trigger / Task | Skill | Source |
 | --- | --- | --- |
 | Implementing screens/components from Figma links | `figma-to-outcomeos` | Project-local |
-| Concise response style (`caveman` lite default) | `caveman` | `skills-lock.json` |
-| Terse diff / PR review | `caveman-review` | `skills-lock.json` |
-| Module interfaces, seams, testability | `codebase-design` | `skills-lock.json` |
-| Visual hierarchy, typography, layout craft | `frontend-design` | `skills-lock.json` |
-| `shadcn/ui` CLI, presets, component composition | `shadcn` | `skills-lock.json` |
-| React / Next.js rendering & bundle optimization | `vercel-react-best-practices` | `skills-lock.json` |
-| Core Web Vitals & frontend performance | `web-perf` | `skills-lock.json` |
+| New page or major UI layout/typography/visual craft | `frontend-design` | `skills-lock.json` |
+| React / Next.js rendering, client boundaries, bundle optimization | `vercel-react-best-practices` | `skills-lock.json` |
+| Adding or customizing `shadcn/ui` components or presets | `shadcn` | `skills-lock.json` |
+| Designing or refactoring module interfaces, seams, testability | `codebase-design` | `skills-lock.json` |
+| Auditing/optimizing Core Web Vitals, LCP, or page performance | `web-perf` | `skills-lock.json` |
+| Concise response style (`/caveman`, "be brief") | `caveman` | `skills-lock.json` |
+| Terse diff / PR review (`/caveman-review`, "review this PR") | `caveman-review` | `skills-lock.json` |
+| Staging and committing changes when user explicitly asks to commit | `git-commit` | Project-local |
 
 ---
 
@@ -117,7 +122,8 @@ Source lives under `src/` (`app/(main|auth|dashboard)/`, `components/ui/`, `comp
 - **Required Checks:**
 
 ```bash
-npm run typecheck   # tsc --noEmit
-npm run lint        # vinext lint (oxlint)
-npm run build       # vite build (vinext + Cloudflare Workers bundle)
+npm run format:check # prettier --check . (use npm run format to write)
+npm run typecheck    # tsc --noEmit
+npm run lint         # vinext lint (ESLint via eslint.config.js)
+npm run build        # vite build (vinext + Cloudflare Workers bundle)
 ```

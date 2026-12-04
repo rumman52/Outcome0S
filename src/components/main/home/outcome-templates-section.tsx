@@ -40,7 +40,10 @@ export function OutcomeTemplatesSection({
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {copy.templates.map((template) => (
-            <Card key={template.sequence} className="justify-between gap-3 bg-background">
+            <Card
+              key={template.sequence}
+              className="justify-between gap-3 bg-background"
+            >
               <CardHeader className="gap-2">
                 <span className="text-xs font-bold tracking-wider text-emerald">
                   {template.sequence}
@@ -72,4 +75,3 @@ export function OutcomeTemplatesSection({
     </section>
   );
 }
-

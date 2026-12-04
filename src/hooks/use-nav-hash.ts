@@ -24,4 +24,3 @@ export function useNavHash() {
 
   return { hash, updateHashFromHref };
 }
-

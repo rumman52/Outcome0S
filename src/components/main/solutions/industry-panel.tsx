@@ -92,7 +92,9 @@ export function IndustryPanel({ profile }: IndustryPanelProps) {
               <span className="font-bold tracking-[0.1em] uppercase text-emerald">
                 {profile.recordCode}
               </span>
-              <Badge variant={profile.statusVariant}>{profile.statusLabel}</Badge>
+              <Badge variant={profile.statusVariant}>
+                {profile.statusLabel}
+              </Badge>
             </div>
             <Separator />
             <div className="flex flex-col gap-0.5">
@@ -160,4 +162,3 @@ export function IndustryPanel({ profile }: IndustryPanelProps) {
     </div>
   );
 }
-

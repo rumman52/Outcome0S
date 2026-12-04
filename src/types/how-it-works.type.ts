@@ -1,11 +1,5 @@
 export type HowItWorksStageNumber =
-  | "01"
-  | "02"
-  | "03"
-  | "04"
-  | "05"
-  | "06"
-  | "07";
+  "01" | "02" | "03" | "04" | "05" | "06" | "07";
 
 export type StageAnchor = {
   id: string;
@@ -107,12 +101,13 @@ export type AiRecommendationData = {
   projectedImpact: string;
 };
 
+export type ProposalDecision = "pending" | "approved" | "held";
+
 export type ApprovalProposalItem = {
   id: string;
   title: string;
   scope: string;
   expectedImpact: string;
   riskNote: string;
-  defaultState: "pending" | "approved" | "held";
+  defaultState: ProposalDecision;
 };
-

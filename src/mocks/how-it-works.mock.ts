@@ -165,7 +165,8 @@ export const VERIFICATION_RECORDS_MOCK: readonly VerificationRecordRow[] = [
     amount: "৳ 3,200",
     status: "rejected",
     statusLabel: "Conflicting",
-    evidenceNote: "Ad pixel logged Purchase, but Steadfast marked RTO Returned.",
+    evidenceNote:
+      "Ad pixel logged Purchase, but Steadfast marked RTO Returned.",
   },
 ];
 

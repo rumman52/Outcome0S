@@ -9,6 +9,7 @@
 | `/solutions` | `(main)` | `src/app/(main)/solutions/page.tsx` | **Completed** — Solutions by business model (`#ecommerce`, `#f-commerce`, `#agencies`, `#services`) |
 | `/how-it-works` | `(main)` | `src/app/(main)/how-it-works/page.tsx` | **Completed** — 7-stage product walkthrough (`#stage-1` through `#stage-7`) |
 | `/security` | `(main)` | `src/app/(main)/security/page.tsx` | **Completed** — Security & trust architecture (`#ownership`, `#isolation`, `#evidence`, `#providers`, `#ai-approval`, `#retention`) |
+| `/pricing` | `(main)` | `src/app/(main)/pricing/page.tsx` | **Completed** — Illustrative BDT pricing plans, comparison table, workspace/AI usage, and FAQ (`#plans`, `#comparison`, `#usage`, `#faq`) |
 
 ---
 

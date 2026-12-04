@@ -24,16 +24,28 @@ export function DataSourceTabs() {
     <Card className="gap-4 border-border shadow-none">
       <CardHeader className="gap-3 border-b border-border pb-4">
         <Tabs value={activeMode} onValueChange={handleTabChange}>
-          <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-lg bg-secondary p-1">
-            <TabsTrigger value="csv" className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light">
+          <TabsList
+            aria-label="Data source mode"
+            className="h-auto w-full flex-wrap justify-start gap-1 rounded-lg bg-secondary p-1"
+          >
+            <TabsTrigger
+              value="csv"
+              className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light"
+            >
               <FileSpreadsheet className="size-3.5" aria-hidden="true" />
               CSV Import
             </TabsTrigger>
-            <TabsTrigger value="demo" className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light">
+            <TabsTrigger
+              value="demo"
+              className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light"
+            >
               <Database className="size-3.5" aria-hidden="true" />
               Demo Workspace
             </TabsTrigger>
-            <TabsTrigger value="connectors" className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light">
+            <TabsTrigger
+              value="connectors"
+              className="gap-1.5 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light"
+            >
               <Plug className="size-3.5" aria-hidden="true" />
               Connectors
             </TabsTrigger>
@@ -46,7 +58,9 @@ export function DataSourceTabs() {
                   <CardTitle className="text-base font-semibold text-foreground">
                     {mode.headline}
                   </CardTitle>
-                  <p className="text-xs text-muted-foreground">{mode.helperText}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {mode.helperText}
+                  </p>
                 </div>
                 <Badge variant="verified">{mode.badgeText}</Badge>
               </div>
@@ -73,7 +87,9 @@ export function DataSourceTabs() {
                     <td className="py-2.5 font-mono font-semibold text-foreground">
                       {row.orderId}
                     </td>
-                    <td className="py-2.5 text-muted-foreground">{row.customerZone}</td>
+                    <td className="py-2.5 text-muted-foreground">
+                      {row.customerZone}
+                    </td>
                     <td className="py-2.5 text-foreground">{row.courier}</td>
                     <td className="py-2.5 text-right font-semibold tabular-nums text-foreground">
                       {row.codAmount}
@@ -111,7 +127,9 @@ export function DataSourceTabs() {
                 className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
               >
                 <div>
-                  <p className="text-xs font-semibold text-foreground">{item.name}</p>
+                  <p className="text-xs font-semibold text-foreground">
+                    {item.name}
+                  </p>
                   <p className="text-[0.6875rem] text-muted-foreground">
                     {item.category}
                   </p>
@@ -125,4 +143,3 @@ export function DataSourceTabs() {
     </Card>
   );
 }
-

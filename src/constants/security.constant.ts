@@ -96,4 +96,3 @@ export const SECURITY_CTA_COPY: RequestAccessCopy = {
   ctaLabel: "Contact & request access",
   ctaHref: "/#access",
 };
-

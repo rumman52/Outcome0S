@@ -20,7 +20,7 @@ export function VerificationSteps() {
         <div id="stage-3" className="flex flex-col gap-8">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex max-w-2xl flex-col gap-2">
-              <p className="text-[0.6875rem] leading-4 font-bold tracking-[0.1em] uppercase text-emerald">
+              <p className="text-[0.6875rem] leading-4 font-bold tracking-widest uppercase text-emerald">
                 {stage3.eyebrow}
               </p>
               <h2
@@ -126,7 +126,9 @@ export function VerificationSteps() {
                       <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
                         {record.amount}
                       </span>
-                      <Badge variant={record.status}>{record.statusLabel}</Badge>
+                      <Badge variant={record.status}>
+                        {record.statusLabel}
+                      </Badge>
                     </div>
                   </div>
                 ))}
@@ -138,4 +140,3 @@ export function VerificationSteps() {
     </section>
   );
 }
-

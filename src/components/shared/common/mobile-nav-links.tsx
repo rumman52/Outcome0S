@@ -97,7 +97,10 @@ export function MobileNavLinks({
             </SheetClose>
           </SheetHeader>
 
-          <nav aria-label="Mobile primary" className="flex flex-col gap-1 px-6 py-4">
+          <nav
+            aria-label="Mobile primary"
+            className="flex flex-col gap-1 px-6 py-4"
+          >
             {items.map((item) => {
               const isActive = isNavItemActive(pathname, hash, item.href);
 

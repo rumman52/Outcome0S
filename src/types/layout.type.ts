@@ -14,6 +14,3 @@ export type BrandLogoProps = Readonly<{
   className?: string;
   onClick?: () => void;
 }>;
-
-
-

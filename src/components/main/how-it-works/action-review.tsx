@@ -46,7 +46,9 @@ export function ActionReview() {
             </CardHeader>
 
             <CardContent className="flex flex-col gap-4">
-              <p className="text-sm leading-6 text-foreground">{ai.observation}</p>
+              <p className="text-sm leading-6 text-foreground">
+                {ai.observation}
+              </p>
 
               <div className="rounded-lg bg-secondary/80 p-3">
                 <p className="text-[0.6875rem] font-bold uppercase tracking-[0.06em] text-emerald">

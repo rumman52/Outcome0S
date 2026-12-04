@@ -67,7 +67,9 @@ export function CommerceSection({
                 <h3 className="text-sm font-semibold text-mint">
                   {copy.ledgerTitle}
                 </h3>
-                <p className="text-xs text-sage-border">{copy.ledgerSubtitle}</p>
+                <p className="text-xs text-sage-border">
+                  {copy.ledgerSubtitle}
+                </p>
               </div>
               <span className="rounded-md border border-pine bg-forest-elevated px-2 py-1 text-[0.625rem] font-bold tracking-[0.08em] uppercase text-mint">
                 {copy.ledgerTag}

@@ -43,6 +43,17 @@
   - Shared `RequestAccessSection` with `SECURITY_CTA_COPY`.
 - **Navigation Updated:** `NAV_ITEMS` and `FOOTER_COLUMNS` in `src/constants/nav.constant.ts` plus `TRUST_SECTION_COPY.linkHref` in `src/constants/landing.constant.ts` now point to `/security`.
 
+### Pricing Page (`/pricing`)
+- **Entry:** `src/app/(main)/pricing/page.tsx` inside `MainLayout`.
+- **Sections (`src/components/main/pricing/`):**
+  - `PricingHero` — *"Transparent plans built around verified outcomes."* + illustrative BDT prototype notice + anchor pills (`#plans`, `#comparison`, `#usage`, `#faq`).
+  - `BillingPlans` + `PlanCard` (`#plans`) — interactive Monthly / Annual cadence `Tabs` switcher + `Starter`, `Growth` (restrained highlight), and `Agency` illustrative BDT plan cards.
+  - `PlanComparison` (`#comparison`) — desktop comparison table + mobile-friendly stacked comparison cards across Verification, Financials & Connectors, and Workspaces & AI Copilot.
+  - `UsageMetering` (`#usage`) — dark editorial section explaining Workspace boundaries, Verified Outcome metering, and AI Copilot evidence runs with human approval gates.
+  - `PricingFaq` (`#faq`) — accessible expandable FAQ covering illustrative pricing, outcome verification, planned connectors, agency isolation, and AI safety.
+  - Shared `RequestAccessSection` with `PRICING_CTA_COPY`.
+- **Navigation Updated:** `NAV_ITEMS` and `FOOTER_COLUMNS` in `src/constants/nav.constant.ts` now point `Pricing` to `/pricing`.
+
 ---
 
 ## 2. Key Decisions Made
