@@ -138,4 +138,8 @@ Workspace selection is limited to the available Dhaka Thread dataset. Source fil
 
 ### Unified Inbox (`/dashboard/inbox`)
 
-The inbox provides a responsive conversation list, message thread, and customer context panel. Search, status filters, assignment, resolution, drafts, simulated replies, notes, and human takeover use session-only state with fictional data. No messages are transmitted and AI suggestions are prewritten.
+The inbox provides a responsive conversation list, message thread, and customer context panel. Search, status and channel filters, assignment, resolution, drafts, local unsent replies, notes, and human takeover use session-only state with fictional data. No messages are transmitted and AI suggestions are prewritten.
+
+### Campaigns (`/dashboard/campaigns`) — work in progress
+
+The campaign route contains an initial 30-day comparison using the Overview's illustrative campaign figures, a searchable platform-filtered table with responsive mobile cards and shared pagination, a detail panel, and a validated draft review flow that resets when its review window closes. The requested trend, complete filtering and sorting, richer evidence and detail views, and the full draft experience remain to be implemented and visually verified. Import and publishing are unavailable.

@@ -5,6 +5,7 @@ export type InboxMessage = {
   author: "customer" | "human" | "ai";
   time: string;
   product?: string;
+  local?: boolean;
 };
 export type InboxConversation = {
   id: string;
@@ -21,15 +22,18 @@ export type InboxConversation = {
   tags: string[];
   order: string;
   payment: string;
+  orderStatus: string;
   interest: string;
   summary: string;
   messages: InboxMessage[];
 };
 export type InboxListProps = {
   conversations: InboxConversation[];
-  selectedId: string;
+  selectedId: string | null;
   query: string;
   filter: string;
+  channel: string;
+  onChannel: (value: string) => void;
   onQuery: (value: string) => void;
   onFilter: (value: string) => void;
   onSelect: (id: string) => void;

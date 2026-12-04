@@ -16,6 +16,7 @@ export const INBOX_CONVERSATIONS: InboxConversation[] = [
     tags: ["Returning customer", "Sizing"],
     order: "#ORD-1042",
     payment: "Cash on delivery",
+    orderStatus: "Unknown",
     interest: "Everyday Linen Set",
     summary:
       "Sadia is interested in the linen set and asked about medium sizing. She has ordered before and prefers cash on delivery.",
@@ -56,6 +57,7 @@ export const INBOX_CONVERSATIONS: InboxConversation[] = [
     tags: ["Delivery", "COD"],
     order: "#ORD-1038",
     payment: "Awaiting collection",
+    orderStatus: "Scheduled for delivery",
     interest: "Essential Cotton Shirt",
     summary:
       "Arif confirmed that he will be available for tomorrow’s delivery.",
@@ -89,6 +91,7 @@ export const INBOX_CONVERSATIONS: InboxConversation[] = [
     tags: ["Product question"],
     order: "No recent orders",
     payment: "—",
+    orderStatus: "No order activity",
     interest: "Everyday Linen Set",
     summary: "Nabila is exploring colour options for the linen set.",
     messages: [
@@ -115,6 +118,7 @@ export const INBOX_CONVERSATIONS: InboxConversation[] = [
     tags: ["Resolved"],
     order: "#ORD-1021",
     payment: "Paid",
+    orderStatus: "In transit",
     interest: "Classic Tote",
     summary: "Tania’s question about her order was answered.",
     messages: [

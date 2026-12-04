@@ -10,20 +10,23 @@ import type { InboxConversation, InboxMessage } from "@/types/inbox.type";
 
 export function InboxWorkspace() {
   const [conversations, setConversations] = useState(INBOX_CONVERSATIONS);
-  const [selectedId, setSelectedId] = useState(INBOX_CONVERSATIONS[0].id);
+  const [selectedId, setSelectedId] = useState<string | null>(
+    INBOX_CONVERSATIONS[0].id,
+  );
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
+  const [channel, setChannel] = useState("All channels");
   const [view, setView] = useState("list");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [aiDrafts, setAiDrafts] = useState<Record<string, boolean>>({});
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [takeovers, setTakeovers] = useState<Record<string, boolean>>({});
-  const active =
-    conversations.find((item) => item.id === selectedId) ?? conversations[0];
+  const active = conversations.find((item) => item.id === selectedId) ?? null;
   const visible = conversations.filter(
     (item) =>
       (item.name.toLowerCase().includes(query.toLowerCase()) ||
         item.preview.toLowerCase().includes(query.toLowerCase())) &&
+      (channel === "All channels" || item.channel === channel) &&
       (filter === "All" ||
         (filter === "Unread" && item.unread > 0) ||
         (filter === "Assigned" && item.assigned) ||
@@ -44,10 +47,12 @@ export function InboxWorkspace() {
     setView("thread");
   }
   function setDraft(value: string, ai: boolean) {
+    if (!selectedId) return;
     setDrafts((items) => ({ ...items, [selectedId]: value }));
     setAiDrafts((items) => ({ ...items, [selectedId]: ai }));
   }
   function sendReply() {
+    if (!selectedId || !active) return;
     const text = (drafts[selectedId] ?? "").trim();
     if (!text || active.resolved) return;
     const message: InboxMessage = {
@@ -55,6 +60,7 @@ export function InboxWorkspace() {
       text,
       author: "human",
       time: "Just now",
+      local: true,
     };
     updateConversation({
       messages: [...active.messages, message],
@@ -76,8 +82,19 @@ export function InboxWorkspace() {
           selectedId={selectedId}
           query={query}
           filter={filter}
-          onQuery={setQuery}
-          onFilter={setFilter}
+          channel={channel}
+          onChannel={(value) => {
+            setChannel(value);
+            setSelectedId(null);
+          }}
+          onQuery={(value) => {
+            setQuery(value);
+            setSelectedId(null);
+          }}
+          onFilter={(value) => {
+            setFilter(value);
+            setSelectedId(null);
+          }}
           onSelect={selectConversation}
         />
       </div>
@@ -88,16 +105,22 @@ export function InboxWorkspace() {
           view === "details" && "lg:hidden xl:block",
         )}
       >
-        <ConversationThread
-          conversation={active}
-          draft={drafts[selectedId] ?? ""}
-          aiDraft={aiDrafts[selectedId] ?? false}
-          onDraft={setDraft}
-          onSend={sendReply}
-          onResolve={() => updateConversation({ resolved: !active.resolved })}
-          onList={() => setView("list")}
-          onDetails={() => setView("details")}
-        />
+        {active && selectedId ? (
+          <ConversationThread
+            conversation={active}
+            draft={drafts[selectedId] ?? ""}
+            aiDraft={aiDrafts[selectedId] ?? false}
+            onDraft={setDraft}
+            onSend={sendReply}
+            onResolve={() => updateConversation({ resolved: !active.resolved })}
+            onList={() => setView("list")}
+            onDetails={() => setView("details")}
+          />
+        ) : (
+          <p className="p-6 text-sm text-muted-foreground">
+            Select a conversation to view its messages.
+          </p>
+        )}
       </div>
       <div
         className={cn(
@@ -105,22 +128,24 @@ export function InboxWorkspace() {
           view !== "details" && "hidden xl:block",
         )}
       >
-        <CustomerDetails
-          conversation={active}
-          note={notes[selectedId] ?? ""}
-          takeover={takeovers[selectedId] ?? false}
-          onNote={(value) =>
-            setNotes((items) => ({ ...items, [selectedId]: value }))
-          }
-          onAssign={() => updateConversation({ assigned: !active.assigned })}
-          onTakeover={() =>
-            setTakeovers((items) => ({
-              ...items,
-              [selectedId]: !items[selectedId],
-            }))
-          }
-          onBack={() => setView("thread")}
-        />
+        {active && selectedId && (
+          <CustomerDetails
+            conversation={active}
+            note={notes[selectedId] ?? ""}
+            takeover={takeovers[selectedId] ?? false}
+            onNote={(value) =>
+              setNotes((items) => ({ ...items, [selectedId]: value }))
+            }
+            onAssign={() => updateConversation({ assigned: !active.assigned })}
+            onTakeover={() =>
+              setTakeovers((items) => ({
+                ...items,
+                [selectedId]: !items[selectedId],
+              }))
+            }
+            onBack={() => setView("thread")}
+          />
+        )}
       </div>
     </div>
   );

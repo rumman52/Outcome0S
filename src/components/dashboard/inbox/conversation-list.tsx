@@ -10,6 +10,8 @@ export function ConversationList({
   selectedId,
   query,
   filter,
+  channel,
+  onChannel,
   onQuery,
   onFilter,
   onSelect,
@@ -52,6 +54,29 @@ export function ConversationList({
               variant={filter === item ? "secondary" : "ghost"}
               aria-pressed={filter === item}
               onClick={() => onFilter(item)}
+            >
+              {item}
+            </Button>
+          ))}
+        </div>
+        <div
+          className="flex flex-wrap gap-1"
+          role="group"
+          aria-label="Channel filter"
+        >
+          {[
+            "All channels",
+            "Messenger",
+            "WhatsApp",
+            "Instagram",
+            "Website",
+          ].map((item) => (
+            <Button
+              key={item}
+              size="xs"
+              variant={channel === item ? "secondary" : "ghost"}
+              aria-pressed={channel === item}
+              onClick={() => onChannel(item)}
             >
               {item}
             </Button>
