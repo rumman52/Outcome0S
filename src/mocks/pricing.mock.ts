@@ -27,7 +27,7 @@ export const PRICING_PLANS_MOCK: readonly PricingPlan[] = [
       "Read-only audit trail for every outcome",
     ],
     ctaLabel: "Request Starter access",
-    ctaHref: "/#access",
+    ctaHref: "/request-access",
   },
   {
     id: "growth",
@@ -53,7 +53,7 @@ export const PRICING_PLANS_MOCK: readonly PricingPlan[] = [
       "Human-approved AI budget & SKU recommendations",
     ],
     ctaLabel: "Request Growth access",
-    ctaHref: "/#access",
+    ctaHref: "/request-access",
   },
   {
     id: "agency",
@@ -78,7 +78,7 @@ export const PRICING_PLANS_MOCK: readonly PricingPlan[] = [
       "Dedicated onboarding & custom rule architecture",
     ],
     ctaLabel: "Talk to us about Agency",
-    ctaHref: "/#access",
+    ctaHref: "/request-access",
   },
 ];
 

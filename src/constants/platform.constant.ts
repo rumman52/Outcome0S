@@ -9,7 +9,7 @@ export const PLATFORM_HERO_COPY: PlatformHeroCopy = {
   description:
     "Capture business events, attach supporting evidence, and apply agreed rules. Give every verified outcome a record your team can inspect.",
   ctaLabel: "See how it works",
-  ctaHref: "/#how",
+  ctaHref: "/how-it-works",
 };
 
 export const PLATFORM_DETAILS_COPY: PlatformDetailsCopy = {
@@ -22,7 +22,7 @@ export const PLATFORM_DETAILS_COPY: PlatformDetailsCopy = {
       description:
         "Review the records behind each decision and see why an outcome passed or stayed pending.",
       ctaLabel: "Explore outcome verification",
-      ctaHref: "/#how",
+      ctaHref: "/how-it-works",
     },
     {
       id: "contracts-rules",
@@ -30,7 +30,7 @@ export const PLATFORM_DETAILS_COPY: PlatformDetailsCopy = {
       description:
         "Agree on qualifying events, evidence requirements, and timing before results are evaluated.",
       ctaLabel: "Explore contracts & rules",
-      ctaHref: "/#solutions",
+      ctaHref: "/solutions",
     },
     {
       id: "performance-billing",
@@ -38,7 +38,7 @@ export const PLATFORM_DETAILS_COPY: PlatformDetailsCopy = {
       description:
         "See how a verified, eligible result can feed a commercial record.",
       ctaLabel: "Explore performance billing",
-      ctaHref: "/#growth",
+      ctaHref: "/pricing",
     },
   ],
 };

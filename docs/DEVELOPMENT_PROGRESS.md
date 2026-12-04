@@ -54,6 +54,20 @@
   - Shared `RequestAccessSection` with `PRICING_CTA_COPY`.
 - **Navigation Updated:** `NAV_ITEMS` and `FOOTER_COLUMNS` in `src/constants/nav.constant.ts` now point `Pricing` to `/pricing`.
 
+### Authentication & Early-Access UI (`(auth)`)
+- **Shared Split-Screen Layout (`src/app/(auth)/layout.tsx`):** `AuthShell` (`src/components/auth/auth-shell.tsx`) pairs a dark forest green brand panel (`AuthBrandPanel` + `AuthLedgerPreview` in `BDT`) on desktop with an intentional compact forest top bar on mobile.
+- **Routes Implemented:**
+  - `/login` — Sign-in form (`LoginForm`) with simulated Google social login (`GoogleAuthButton`), email/password validation, and inline error/success states.
+  - `/signup` — Invited workspace registration (`SignupForm`) with Google social login and explicit Request Access positioning notice; routes to `/verify-email`.
+  - `/request-access` — Early-access & demo intake (`RequestAccessForm`) with business model & monthly `BDT` volume selectors; routes to `/request-received`.
+  - `/request-received` — Confirmation summary (`RequestReceivedCard`) with next-steps checklist.
+  - `/forgot-password` — Reset request (`ForgotPasswordForm`); routes to `/forgot-password/verify`.
+  - `/forgot-password/verify` — 6-digit OTP verification (`VerifyOtpForm` + `OtpInput`, demo code `123456`, error code `000000`); routes to `/reset-password`.
+  - `/reset-password` — New password form (`ResetPasswordForm`) with live requirements checklist.
+  - `/verify-email` — 6-digit email verification OTP (`VerifyOtpForm`).
+  - `/auth-error` — Recoverable authentication error states (`AuthErrorCard`) supporting `invalid-credentials`, `expired-otp`, `oauth-cancelled`, `access-pending`, and `account-locked`.
+- **Navigation Updated:** `NAV_AUTH_LINKS.requestAccess` and `FOOTER_COLUMNS` in `src/constants/nav.constant.ts` now point `Request access` to `/request-access`.
+
 ---
 
 ## 2. Key Decisions Made
@@ -78,12 +92,10 @@
 
 ## 4. Remaining Implementation Roadmap (Static Prototype)
 
-1. **Auth Foundation (`(auth)`):** `/login`, `/signup`, `/forgot-password` (resolves live `/login` nav/footer links; includes "Enter Demo Workspace" shortcut).
-2. **Request Access / Demo Flow:** `/request-access` (or interactive `/#access` form).
-3. **Onboarding Wizard:** `/onboarding` (business profile + `BDT`, outcome template choice, mock BD channel/courier toggles).
-4. **Dashboard Shell & Overview (`/dashboard`):** Collapsible sidebar, workspace switcher, `BDT` profit reconciliation overview.
-5. **Outcome Verification Ledger (`/dashboard/outcomes`):** Filterable table (`Verified` / `Pending` / `Rejected`) + `Sheet` evidence drawer.
-6. **Campaigns & Attribution (`/dashboard/campaigns`):** Ad spend (`BDT`), reported vs. verified ROAS, contribution margin.
-7. **Growth Studio (`/dashboard/growth-studio`) & Rules (`/dashboard/rules`):** Plan -> Approve -> Measure prototype and rule-version inspector.
-8. **Integrations (`/dashboard/integrations`) & Settings (`/dashboard/settings`):** Mock Meta/Shopify/Steadfast/Pathao/RedX cards and team/billing views.
+1. **Onboarding Wizard:** `/onboarding` (business profile + `BDT`, outcome template choice, mock BD channel/courier toggles).
+2. **Dashboard Shell & Overview (`/dashboard`):** Collapsible sidebar, workspace switcher, `BDT` profit reconciliation overview.
+3. **Outcome Verification Ledger (`/dashboard/outcomes`):** Filterable table (`Verified` / `Pending` / `Rejected`) + `Sheet` evidence drawer.
+4. **Campaigns & Attribution (`/dashboard/campaigns`):** Ad spend (`BDT`), reported vs. verified ROAS, contribution margin.
+5. **Growth Studio (`/dashboard/growth-studio`) & Rules (`/dashboard/rules`):** Plan -> Approve -> Measure prototype and rule-version inspector.
+6. **Integrations (`/dashboard/integrations`) & Settings (`/dashboard/settings`):** Mock Meta/Shopify/Steadfast/Pathao/RedX cards and team/billing views.
 

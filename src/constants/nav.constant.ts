@@ -15,7 +15,7 @@ export const NAV_AUTH_LINKS: NavAuthLinks = {
   },
   requestAccess: {
     label: "Request access",
-    href: "/#access",
+    href: "/request-access",
   },
 };
 
@@ -30,9 +30,9 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     heading: "Platform",
     links: [
       { label: "Overview", href: "/platform" },
-      { label: "Outcome verification", href: "/#how" },
-      { label: "Contracts & rules", href: "/#solutions" },
-      { label: "Performance billing", href: "/#growth" },
+      { label: "Outcome verification", href: "/how-it-works" },
+      { label: "Contracts & rules", href: "/solutions" },
+      { label: "Performance billing", href: "/pricing" },
       { label: "How it works", href: "/how-it-works" },
     ],
   },
@@ -52,7 +52,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: "Security", href: "/security" },
       { label: "Pricing", href: "/pricing" },
-      { label: "Request access", href: "/#access" },
+      { label: "Request access", href: "/request-access" },
       { label: "Sign in", href: "/login" },
     ],
   },

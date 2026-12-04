@@ -1,3 +1,4 @@
+import { TrendingUp } from "lucide-react";
 import Link from "next/link";
 
 import { EvidenceLedger } from "@/components/main/home/evidence-ledger";
@@ -15,13 +16,21 @@ export function HeroSection({
   return (
     <section
       aria-labelledby="hero-heading"
-      className="flex min-h-[calc(100svh-4.5rem)] w-full flex-col justify-center bg-forest py-12 md:py-16 lg:py-[4.5rem]"
+      className="relative flex min-h-[calc(100svh-4.5rem)] w-full flex-col justify-center overflow-hidden bg-forest py-12 md:py-16 lg:py-[4.5rem]"
     >
-      <div className="container flex flex-col items-center gap-10 lg:gap-12">
+      {/* Subtle architectural grid background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--pine)_28%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--pine)_28%,transparent)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] opacity-60"
+      />
+      <div className="container relative z-10 flex flex-col items-center gap-10 lg:gap-12">
         <div className="flex max-w-3xl flex-col items-center gap-5 text-center">
-          <p className="text-[0.6875rem] leading-4 font-bold tracking-[0.1em] uppercase text-mint">
-            {copy.eyebrow}
-          </p>
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-pine bg-forest-surface/90 px-3.5 py-1.5 text-xs font-medium text-light">
+            <span className="inline-flex size-5 items-center justify-center rounded-full bg-green/20 text-mint">
+              <TrendingUp className="size-3" aria-hidden="true" />
+            </span>
+            <span>{copy.eyebrow}</span>
+          </div>
 
           <h1
             id="hero-heading"

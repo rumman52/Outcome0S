@@ -2,18 +2,18 @@ import type { HeroCopy } from "@/types/home.type";
 
 export const HERO_COPY: HeroCopy = {
   eyebrow: "OUTCOME VERIFICATION FOR GROWTH TEAMS",
-  headlinePrimary: "Growth",
-  headlineAccent: "deserves proof.",
+  headlinePrimary: "Stop chasing orders.",
+  headlineAccent: "Start growing real profit.",
   description:
-    "Connect campaign activity to delivered orders, attended bookings, and accepted leads. See what happened and find the evidence behind each result.",
+    "Ad platforms count cancelled and returned COD orders as wins. OutcomeOS reconciles Meta Ads, courier deliveries, and settled BDT revenue into one verified ledger.",
   primaryAction: {
     label: "Request access",
-    href: "/#access",
+    href: "/request-access",
     variant: "accent",
   },
   secondaryAction: {
     label: "See how it works",
-    href: "/#how",
+    href: "/how-it-works",
     variant: "outline-dark",
   },
 };

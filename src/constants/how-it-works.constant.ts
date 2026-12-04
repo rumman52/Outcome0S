@@ -9,7 +9,7 @@ export const HOW_IT_WORKS_HERO_COPY: HowItWorksHeroCopy = {
     "See how OutcomeOS connects ad spend, order records, courier delivery, and payment settlement into verified BDT contribution profit—and turns evidence into human-approved growth actions.",
   primaryCta: {
     label: "Start with Demo Workspace",
-    href: "/#access",
+    href: "/request-access",
   },
   secondaryCta: {
     label: "Inspect stage 01",
@@ -116,5 +116,5 @@ export const HOW_IT_WORKS_CTA_COPY: RequestAccessCopy = {
   description:
     "Request early access to OutcomeOS and walk through verified BDT outcomes, RTO conflict detection, and human-approved growth planning.",
   ctaLabel: "Request early access",
-  ctaHref: "/#access",
+  ctaHref: "/request-access",
 };

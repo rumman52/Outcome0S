@@ -13,7 +13,7 @@ export const PROBLEM_SECTION_COPY: ProblemSectionCopy = {
   description:
     "A checkout, a delivery, and a settled payment tell different stories. OutcomeOS ties those events together so your team can see which results held up.",
   linkLabel: "Explore outcome verification",
-  linkHref: "/#how",
+  linkHref: "/how-it-works",
 };
 
 export const HOW_IT_WORKS_COPY: HowItWorksCopy = {
@@ -48,7 +48,7 @@ export const HOW_IT_WORKS_COPY: HowItWorksCopy = {
     },
   ],
   linkLabel: "See the lifecycle",
-  linkHref: "/#solutions",
+  linkHref: "/solutions",
 };
 
 export const OUTCOME_TEMPLATES_COPY: OutcomeTemplatesCopy = {
@@ -63,7 +63,7 @@ export const OUTCOME_TEMPLATES_COPY: OutcomeTemplatesCopy = {
       description:
         "Require both delivery confirmation and settled payment. Keep returns and reversals visible.",
       linkLabel: "View use case",
-      linkHref: "/#access",
+      linkHref: "/request-access",
     },
     {
       sequence: "02",
@@ -71,7 +71,7 @@ export const OUTCOME_TEMPLATES_COPY: OutcomeTemplatesCopy = {
       description:
         "Count confirmed attendance and hold no-shows outside the verified total.",
       linkLabel: "View use case",
-      linkHref: "/#access",
+      linkHref: "/request-access",
     },
     {
       sequence: "03",
@@ -79,7 +79,7 @@ export const OUTCOME_TEMPLATES_COPY: OutcomeTemplatesCopy = {
       description:
         "Require the buyer’s explicit acceptance within the agreed window.",
       linkLabel: "View use case",
-      linkHref: "/#access",
+      linkHref: "/request-access",
     },
     {
       sequence: "04",
@@ -87,7 +87,7 @@ export const OUTCOME_TEMPLATES_COPY: OutcomeTemplatesCopy = {
       description:
         "Check payment and activation before confirming a subscription outcome.",
       linkLabel: "View use case",
-      linkHref: "/#access",
+      linkHref: "/request-access",
     },
   ],
 };
@@ -118,7 +118,7 @@ export const GROWTH_STUDIO_COPY: GrowthStudioCopy = {
     },
   ],
   ctaLabel: "View Growth Studio preview",
-  ctaHref: "/#access",
+  ctaHref: "/request-access",
 };
 
 export const TRUST_SECTION_COPY: TrustSectionCopy = {
@@ -153,5 +153,5 @@ export const REQUEST_ACCESS_COPY: RequestAccessCopy = {
   description:
     "Tell us what your team needs to count and what evidence you already have.",
   ctaLabel: "Request access",
-  ctaHref: "/#access",
+  ctaHref: "/request-access",
 };
