@@ -36,15 +36,21 @@ export function CopilotWorkspace() {
   const [searchQuery, setSearchQuery] = useState("");
   const [promptInput, setPromptInput] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [selectedCitationId, setSelectedCitationId] = useState<string | null>(
-    "cit-sf-884",
-  );
+  const [citationByThread, setCitationByThread] = useState<
+    Record<string, string | null>
+  >({
+    [INITIAL_COPILOT_THREADS[0].id]: "cit-sf-884",
+  });
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
   const [mobileEvidenceOpen, setMobileEvidenceOpen] = useState(false);
 
   const activeThread =
     threads.find((thread) => thread.id === activeThreadId) ?? threads[0];
   const activeCitations = collectThreadCitations(activeThread);
+  const selectedCitationId = citationByThread[activeThread.id] ?? null;
+  function selectCitation(id: string | null) {
+    setCitationByThread((current) => ({ ...current, [activeThread.id]: id }));
+  }
   const activeDraft = getLatestActionDraft(activeThread);
 
   function handleSelectThread(threadId: string) {
@@ -53,7 +59,10 @@ export function CopilotWorkspace() {
     const firstCitation = nextThread
       ? (collectThreadCitations(nextThread)[0]?.id ?? null)
       : null;
-    setSelectedCitationId(firstCitation);
+    setCitationByThread((current) => ({
+      ...current,
+      [threadId]: current[threadId] ?? firstCitation,
+    }));
     setMobileHistoryOpen(false);
   }
 
@@ -61,7 +70,6 @@ export function CopilotWorkspace() {
     const freshThread = createBlankCopilotThread();
     setThreads((prev) => [freshThread, ...prev]);
     setActiveThreadId(freshThread.id);
-    setSelectedCitationId(null);
     setMobileHistoryOpen(false);
   }
 
@@ -110,7 +118,11 @@ export function CopilotWorkspace() {
         ),
       );
       if (reply.citations && reply.citations.length > 0) {
-        setSelectedCitationId(reply.citations[0].id);
+        const citationId = reply.citations[0].id;
+        setCitationByThread((current) => ({
+          ...current,
+          [targetThreadId]: citationId,
+        }));
       }
       setIsAnalyzing(false);
     }, 450);
@@ -168,7 +180,7 @@ export function CopilotWorkspace() {
           isAnalyzing={isAnalyzing}
           selectedCitationId={selectedCitationId}
           onSelectCitation={(id) => {
-            setSelectedCitationId(id);
+            selectCitation(id);
             if (window.innerWidth < 1280) setMobileEvidenceOpen(true);
           }}
           onTriggerAction={handleTriggerAction}
@@ -188,7 +200,7 @@ export function CopilotWorkspace() {
         <CopilotEvidencePanel
           citations={activeCitations}
           selectedCitationId={selectedCitationId}
-          onSelectCitation={setSelectedCitationId}
+          onSelectCitation={selectCitation}
           actionDraft={activeDraft}
           onUpdateDraftStatus={handleUpdateDraftStatus}
         />
@@ -218,7 +230,7 @@ export function CopilotWorkspace() {
           <CopilotEvidencePanel
             citations={activeCitations}
             selectedCitationId={selectedCitationId}
-            onSelectCitation={setSelectedCitationId}
+            onSelectCitation={selectCitation}
             actionDraft={activeDraft}
             onUpdateDraftStatus={handleUpdateDraftStatus}
           />

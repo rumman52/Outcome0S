@@ -127,7 +127,7 @@
 
 4. **Campaigns & Attribution (`/dashboard/campaigns`):** Ad spend (`BDT`), reported vs. verified ROAS, contribution margin.
 5. **Growth Studio (`/dashboard/growth-studio`):** Completed planning prototype; research, strategy, creative, and experiments use fictional content.
-6. **Integrations (`/dashboard/integrations`) & Settings (`/dashboard/settings`):** Mock Meta/Shopify/Steadfast/Pathao/RedX cards and team/billing views.
+6. **Integrations and Settings:** Completed static prototypes; provider connections and account services remain planned.
 
 
 
@@ -156,3 +156,7 @@ A responsive planning workspace with fictional market research, an editable stra
 ### Integrations (`/dashboard/integrations`)
 
 The marketplace offers category and status filters, search, illustrative source health, simulated connection and disconnection states, and a seven-step CSV preview using a fixed fictional order sample. No provider access, file upload, synchronization, or import occurs. Components are in `src/components/dashboard/integrations/`, with data in `src/mocks/integrations.mock.ts`. Provider availability is illustrative and does not imply partnerships or approved access.
+
+### Settings (`/dashboard/settings`)
+
+The settings workspace provides personal, business, team, AI, security, and billing sections. Forms validate and retain changes while navigating within the dashboard, until reload or leaving the dashboard; theme customization is planned; account services, invitations, billing, and deletion are planned. Components are in `src/components/dashboard/settings/`, initial illustrative values in `src/mocks/settings.mock.ts`, and types in `src/types/settings.type.ts`.

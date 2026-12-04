@@ -30,6 +30,7 @@
 | `/dashboard/campaigns` | `(dashboard)` | `src/app/(dashboard)/dashboard/campaigns/page.tsx` | **In progress** — Initial campaign comparison and session-only draft flow |
 | `/dashboard/growth-studio` | `(dashboard)` | `src/app/(dashboard)/dashboard/growth-studio/page.tsx` | **Completed** — Fictional research, strategy, creative and experiment planning workspace |
 | `/dashboard/inbox` | `(dashboard)` | `src/app/(dashboard)/dashboard/inbox/page.tsx` | **Completed** — Session-only unified conversation workspace and customer context |
+| `/dashboard/settings` | `(dashboard)` | `src/app/(dashboard)/dashboard/settings/page.tsx` | **Completed prototype** — Session-only settings and planned account controls |
 | `/dashboard/integrations` | `(dashboard)` | `src/app/(dashboard)/dashboard/integrations/page.tsx` | **Completed prototype** — Illustrative marketplace, simulated connection flows and CSV preview |
 
 ---
@@ -48,5 +49,5 @@ The routes below are **not yet implemented**; planned dashboard destinations sho
 - `/dashboard/analytics` — Profit Analytics & Contribution Waterfall (completed prototype).
 - `/dashboard/growth-studio` — Growth Studio planning workspace (completed prototype).
 - `/dashboard/integrations` — Integration marketplace and simulated connection and CSV preview (completed prototype).
-- `/dashboard/settings` — Workspace, Team Roles, and Performance Billing summary.
+- `/dashboard/settings` — Personal, workspace, team, AI, security, and billing settings (completed prototype).
 
