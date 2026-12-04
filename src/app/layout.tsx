@@ -28,7 +28,7 @@ const notoSansBengali = Noto_Sans_Bengali({
 export const metadata: Metadata = {
   title: "OutcomeOS — Marketing Intelligence & Profit Verification",
   description:
-    "Static frontend prototype foundation for OutcomeOS: evidence-driven business analytics and profit-aware marketing intelligence.",
+    "OutcomeOS: evidence-driven business analytics and profit-aware marketing intelligence.",
 };
 
 export default function RootLayout({ children }: RootLayoutProps) {

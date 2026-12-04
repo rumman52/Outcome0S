@@ -40,7 +40,7 @@ export function DataSourceTabs() {
               className="min-h-10 gap-1.5 py-2 text-xs font-semibold data-active:bg-forest data-active:text-light data-active:hover:text-light sm:min-h-8"
             >
               <Database className="size-3.5" aria-hidden="true" />
-              Demo Workspace
+              Sample Workspace
             </TabsTrigger>
             <TabsTrigger
               value="connectors"

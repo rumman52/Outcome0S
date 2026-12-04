@@ -8,7 +8,7 @@ export const HOW_IT_WORKS_HERO_COPY: HowItWorksHeroCopy = {
   description:
     "See how OutcomeOS connects ad spend, order records, courier delivery, and payment settlement into verified BDT contribution profit—and turns evidence into human-approved growth actions.",
   primaryCta: {
-    label: "Start with Demo Workspace",
+    label: "Explore a workspace",
     href: "/request-access",
   },
   secondaryCta: {
@@ -25,13 +25,13 @@ export const HOW_IT_WORKS_HERO_COPY: HowItWorksHeroCopy = {
     { id: "s7", number: "07", label: "07 Approve", href: "#stage-7" },
   ],
   summaryTitle: "7-Stage Verification Pipeline",
-  summaryBadge: "Illustrative prototype · BDT",
+  summaryBadge: "Sample data · BDT",
   phases: [
     {
       id: "ingest-rules",
       phase: "Ingest & Define",
       stages: "Stages 01–02",
-      metric: "CSV / Demo / API",
+      metric: "CSV / Workspace / API",
       detail:
         "Start with a spreadsheet or sandbox, then lock your outcome rules.",
     },
@@ -57,14 +57,13 @@ export const HOW_IT_WORKS_HERO_COPY: HowItWorksHeroCopy = {
 export const STAGE_COPY = {
   stage1: {
     eyebrow: "STAGE 01 · CONNECT OR IMPORT",
-    title:
-      "Start with CSV imports or a demo workspace—no full integration required.",
+    title: "Explore a workspace with sample data—no integration required.",
     description:
-      "You do not need to connect every ad platform, store, or courier API on day one. Upload a CSV export from your existing spreadsheet or explore a pre-loaded BDT demo workspace immediately.",
+      "Explore sample BDT data without connecting your ad platforms, store, or couriers.",
     highlights: [
       "Upload CSV or Excel order and courier sheets in under two minutes",
-      "Launch a pre-populated Demo Workspace with realistic BDT data",
-      "Add illustrative platform connectors later as your team scales",
+      "Explore a workspace with sample BDT data",
+      "Review planned platform connections",
     ],
   },
   stage2: {
@@ -100,7 +99,7 @@ export const STAGE_COPY = {
     eyebrow: "STAGE 06 · AI RECOMMENDATIONS",
     title: "Generate evidence-backed AI recommendations.",
     description:
-      "Illustrative AI analysis inspects verified profit and RTO patterns across campaigns and zones—citing exact order counts and BDT impact behind every suggestion.",
+      "Sample AI analysis inspects verified profit and RTO patterns across campaigns and zones—citing exact order counts and BDT impact behind every suggestion.",
   },
   stage7: {
     eyebrow: "STAGE 07 · HUMAN APPROVAL",
@@ -112,7 +111,7 @@ export const STAGE_COPY = {
 
 export const HOW_IT_WORKS_CTA_COPY: RequestAccessCopy = {
   eyebrow: "READY TO SEE YOUR REAL NUMBERS",
-  title: "Test the workflow with your own CSV or our Demo Workspace.",
+  title: "Explore the workflow with sample data.",
   description:
     "Request early access to OutcomeOS and walk through verified BDT outcomes, RTO conflict detection, and human-approved growth planning.",
   ctaLabel: "Request early access",

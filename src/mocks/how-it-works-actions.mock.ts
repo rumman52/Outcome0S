@@ -4,7 +4,7 @@ import type {
 } from "@/types/how-it-works.type";
 
 export const AI_RECOMMENDATION_MOCK: AiRecommendationData = {
-  badgeLabel: "Illustrative AI Prototype",
+  badgeLabel: "Sample AI insight",
   title: "Reallocate budget away from high-RTO COD zones",
   observation:
     "Ad Set 'Dhaka_Linen_Broad' reports 4.1x platform ROAS, but verified courier logs show a 29% RTO rate in outer COD zones.",

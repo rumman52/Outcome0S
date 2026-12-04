@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Pricing — OutcomeOS",
   description:
-    "Illustrative BDT pricing plans, feature comparison, workspace metering, and FAQ for OutcomeOS.",
+    "Sample BDT pricing plans, feature comparison, workspace metering, and FAQ for OutcomeOS.",
 };
 
 export default function PricingPage() {

@@ -27,7 +27,7 @@ export const SOLUTIONS_HERO_COPY: SolutionsHeroCopy = {
     { id: "services", label: "Service & lead-gen", href: "#services" },
   ],
   matrixTitle: "Outcome standard matrix",
-  matrixSubtitle: "CONTRACT TEMPLATES · DEMO WORKSPACE",
+  matrixSubtitle: "CONTRACT TEMPLATES",
   matrixRows: [
     {
       id: "ecommerce",
@@ -89,8 +89,8 @@ export const COMMERCE_SOLUTIONS_COPY: CommerceSolutionsCopy = {
     },
   ],
   ledgerTitle: "Live COD & e-commerce reconciliation",
-  ledgerSubtitle: "Sample Merchant · Dhaka & Chattogram (BDT Demo)",
-  ledgerTag: "MOCK LEDGER",
+  ledgerSubtitle: "Sample Merchant · Dhaka & Chattogram (BDT)",
+  ledgerTag: "SAMPLE LEDGER",
 };
 
 export const AGENCIES_SECTION_COPY: AgenciesSectionCopy = {
@@ -115,7 +115,7 @@ export const AGENCIES_SECTION_COPY: AgenciesSectionCopy = {
     },
   ],
   portfolioTitle: "Client verification portfolio",
-  portfolioSubtitle: "Illustrative agency workspace · Current cycle (BDT)",
+  portfolioSubtitle: "Agency workspace · Current cycle (BDT)",
 };
 
 export const SERVICES_SECTION_COPY: ServicesSectionCopy = {
@@ -140,7 +140,7 @@ export const SERVICES_SECTION_COPY: ServicesSectionCopy = {
     },
   ],
   recordCode: "OUTCOME RECORD / BK-408",
-  recordTag: "Service Demo",
+  recordTag: "Service example",
   statusTitle: "Attended consultation",
   subtitle: "Booking #BK-408 · Dhanmondi Clinic · Deposit ৳1,500",
   verifiedLabel: "Verified outcome",

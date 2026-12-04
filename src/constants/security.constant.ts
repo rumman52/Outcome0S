@@ -6,7 +6,7 @@ export const SECURITY_HERO_COPY: SecurityHeroCopy = {
   headlinePrimary: "Trust is built into",
   headlineAccent: "every outcome.",
   description:
-    "OutcomeOS is designed around verifiable business records, strict workspace boundaries, and human approval for high-impact actions. Below is how we separate today’s static frontend prototype from our planned production security architecture.",
+    "OutcomeOS is designed around verifiable records, workspace boundaries, and human approval for high-impact actions. Explore what is available today and what is planned.",
   primaryCta: {
     label: "Review architecture",
     href: "#isolation",
@@ -24,15 +24,15 @@ export const SECURITY_HERO_COPY: SecurityHeroCopy = {
     { id: "retention", label: "Retention & deletion", href: "#retention" },
   ],
   panelTitle: "Implementation & Architecture Transparency",
-  panelBadge: "Prototype vs. Planned",
+  panelBadge: "Current vs. planned",
   boundaries: [
     {
       id: "ui-prototype",
-      layer: "Static Frontend Prototype",
+      layer: "Frontend preview",
       statusLabel: "Implemented now",
       tone: "prototype",
       detail:
-        "Client-side UI, navigation, and clearly labeled BDT mock datasets. No live customer data, backend storage, or external API calls are active.",
+        "Client-side UI, navigation, and sample BDT data. No live customer data, backend storage, or external API calls are active.",
     },
     {
       id: "tenant-isolation",

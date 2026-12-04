@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 
 import { NotificationsMenu } from "@/components/dashboard/shell/notifications-menu";
 import { UserMenu } from "@/components/dashboard/shell/user-menu";
-import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -87,13 +86,6 @@ export function DashboardHeader({ onOpenCommand }: DashboardHeaderProps) {
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
-        <Badge
-          variant="neutral"
-          className="hidden font-mono text-[0.6875rem] tabular-nums md:inline-flex"
-        >
-          Demo Data · BDT
-        </Badge>
-
         <Button
           type="button"
           variant="outline"

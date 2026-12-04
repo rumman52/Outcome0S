@@ -22,7 +22,7 @@ export function BillingPlans({
   return (
     <section
       id="plans"
-      aria-label="Illustrative pricing plans"
+      aria-label="Sample pricing plans"
       className="w-full bg-forest pb-16 text-light lg:pb-20"
     >
       <div className="container">
@@ -37,7 +37,7 @@ export function BillingPlans({
                 Select billing cadence
               </p>
               <p className="text-xs text-sage-border">
-                Toggle between monthly and annual illustrative BDT schedules.
+                Choose monthly or annual billing.
               </p>
             </div>
 

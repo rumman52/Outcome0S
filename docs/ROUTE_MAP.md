@@ -22,6 +22,7 @@
 | `/onboarding` | `(onboarding)` | `src/app/(onboarding)/onboarding/page.tsx` | **Completed** — 7-step guided business onboarding wizard with live workspace preview |
 | `/dashboard` | `(dashboard)` | `src/app/(dashboard)/dashboard/page.tsx` | **Completed** — Executive Profit & Outcome Overview inside `DashboardShell` |
 | `/dashboard/copilot` | `(dashboard)` | `src/app/(dashboard)/dashboard/copilot/page.tsx` | **Completed** — Evidence-cited AI Copilot, briefing history, and approval gate prototype |
+| `/dashboard/products` | `(dashboard)` | `src/app/(dashboard)/dashboard/products/page.tsx` | **Completed** — Storefront-synced Products catalog, BDT unit economics, COGS simulation, and detail drawer |
 
 ---
 
@@ -35,7 +36,7 @@ All routes below are **not yet implemented** and must use client-side prototype 
 - `/dashboard/outcomes` — Outcome Verification Ledger (searchable/filterable table + `Sheet` evidence audit drawer).
 - `/dashboard/rules` — Contracts & Verification Rules (versioned rule criteria & exclusion windows).
 - `/dashboard/orders` — Orders & COD Reconciliation.
-- `/dashboard/products` — Products & Margin Catalog.
+- `/dashboard/products` — Products & Margin Catalog (completed).
 - `/dashboard/inbox` — Unified Inbox (Messenger/Instagram/WhatsApp order context).
 - `/dashboard/campaigns` — Campaign & Attribution Performance (ad spend, reported vs. verified ROAS, true CPA).
 - `/dashboard/analytics` — Profit Analytics & Contribution Waterfall.

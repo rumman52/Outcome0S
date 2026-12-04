@@ -8,7 +8,7 @@ export const SAMPLE_EVIDENCE_RECORD: EvidenceRecord = {
   mastheadTitle: "Evidence ledger",
   workspaceTag: "SAMPLE WORKSPACE",
   recordCode: "OUTCOME RECORD / 1042",
-  recordTag: "Illustrative",
+  recordTag: "Sample",
   statusTitle: "Delivered & paid",
   orderSubtitle: "Order #1042 · Dhaka, Bangladesh",
   currency: "BDT",
@@ -47,6 +47,5 @@ export const PROBLEM_COMPARISON_MOCK: ProblemComparisonData = {
     { label: "Returned / unsettled", value: "26" },
     { label: "Delivered & paid", value: "102" },
   ],
-  footnote:
-    "Illustrative figures. Fees and exclusions are shown in the workspace.",
+  footnote: "Sample figures. Fees and exclusions are shown in the workspace.",
 };

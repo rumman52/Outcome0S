@@ -15,7 +15,7 @@ export function AiGrowthInsightCard({ insight }: AiGrowthInsightCardProps) {
             AI Growth Insight
           </span>
           <Badge variant="neutral" className="bg-card text-[10px]">
-            Demo Insight
+            Sample Insight
           </Badge>
         </div>
         <CardTitle className="mt-1 font-heading text-lg leading-snug text-ink">
