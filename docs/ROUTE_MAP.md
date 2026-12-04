@@ -26,6 +26,7 @@
 | `/dashboard/outcomes` | `(dashboard)` | `src/app/(dashboard)/dashboard/outcomes/page.tsx` | **Completed** — Verification ledger and evidence inspection prototype |
 | `/dashboard/orders` | `(dashboard)` | `src/app/(dashboard)/dashboard/orders/page.tsx` | **Completed** — Fictional order ledger, fulfillment and COD settlement filters, and detail sheet |
 | `/dashboard/products` | `(dashboard)` | `src/app/(dashboard)/dashboard/products/page.tsx` | **Completed** — Storefront-synced Products catalog, BDT unit economics, COGS simulation, and detail drawer |
+| `/dashboard/inbox` | `(dashboard)` | `src/app/(dashboard)/dashboard/inbox/page.tsx` | **Completed** — Session-only unified conversation workspace and customer context |
 
 ---
 
@@ -39,7 +40,6 @@ The routes below are **not yet implemented**; planned dashboard destinations sho
 - `/dashboard/rules` — Contracts & Verification Rules (completed prototype).
 - `/dashboard/orders` — Orders & COD Reconciliation (completed prototype).
 - `/dashboard/products` — Products & Margin Catalog (completed).
-- `/dashboard/inbox` — Unified Inbox (Messenger/Instagram/WhatsApp order context).
 - `/dashboard/campaigns` — Campaign & Attribution Performance (ad spend, reported vs. verified ROAS, true CPA).
 - `/dashboard/analytics` — Profit Analytics & Contribution Waterfall.
 - `/dashboard/growth-studio` — Growth Studio Prototype (Plan -> Approve spending limit -> Measure).
