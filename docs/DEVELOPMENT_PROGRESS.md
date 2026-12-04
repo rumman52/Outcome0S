@@ -73,10 +73,11 @@
 - **Wizard (`src/components/onboarding/`):** `OnboardingWizard`, `OnboardingProgress`, `OnboardingPreview` (live dark-forest workspace & profit preview), and 7 modular step components (`WorkspaceSetupStep`, `BusinessProfileStep`, `CategoryGoalsStep`, `CurrencyBudgetStep`, `DataSourcesStep`, `WorkspaceModeStep`, `OnboardingCompleteStep`).
 - **Features:** Per-step Zod validation (`src/validators/onboarding.validator.ts`), `BDT`/`USD`/`GBP`/`EUR` currency & budget tiers, non-forced CSV import preview or optional platform toggles (`Meta Ads`, `WhatsApp Business`, `Google Ads`, `Shopify`, `WooCommerce`, `Steadfast`, `Pathao`, `RedX`), demo vs. clean workspace mode, and completion summary routing to `/dashboard`.
 
-### Reusable Dashboard Shell (`(dashboard)`)
+### Reusable Dashboard Shell & Executive Overview (`(dashboard)`)
 - **Layout & Entry:** `src/app/(dashboard)/layout.tsx` and `src/app/(dashboard)/dashboard/page.tsx`.
 - **Shell Components (`src/components/dashboard/shell/`):** `DashboardShell`, `DashboardSidebar`, `WorkspaceSwitcher`, `SidebarNavGroup`, `DashboardHeader`, `DashboardCommandMenu` (`⌘K`), `NotificationsMenu`, `UserMenu`, `DashboardPageHeader`, `DashboardContent`.
-- **Features:** Expanded & icon-collapsed sidebar (`⌘B`) + mobile `Sheet` drawer, grouped & nested navigation (`Workspace`, `Operations & Proof`, `Growth & Profit`, `Configuration`), `BDT` demo workspace switcher, dynamic breadcrumbs (`src/lib/dashboard-nav.util.ts`), unread notification state, and account menu linking to `/dashboard/settings`, `/onboarding`, `/platform`, and `/login`.
+- **Overview Components (`src/components/dashboard/overview/`):** `OverviewDashboard`, `OverviewFilterBar`, `OverviewKpiGrid`, `RevenueProfitChart`, `VerificationFunnelCard`, `CampaignComparisonCard`, `AiGrowthInsightCard`, `ProductProfitabilityCard`, `RecentOutcomesCard`, `IntegrationHealthCard`.
+- **Features:** Expanded & icon-collapsed sidebar (`⌘B`) + mobile `Sheet` drawer, grouped & nested navigation, `BDT` demo workspace switcher, interactive date-range (`7d` / `30d` / `90d`) and data-source filters, reconciled `BDT` KPIs (Verified Revenue vs. Gross Placed, Contribution Profit, Ad Spend & Verified ROAS, Verified Outcomes), revenue/profit trend chart, 4-stage order verification funnel, campaign & product profitability tables, static AI Growth Insight card, recent verified outcomes ledger, and integration freshness + missing evidence warnings.
 
 ---
 
