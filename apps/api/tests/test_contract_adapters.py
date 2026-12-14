@@ -207,3 +207,26 @@ def test_api_reads_pagination_validation_and_auth_denial(client: TestClient) -> 
         assert client.get(path, headers=headers()).status_code == 200
     assert client.get("/api/v1/contracts?limit=101", headers=headers()).status_code == 422
     assert client.get("/api/v1/contracts").status_code == 403
+
+
+def test_management_reads_serialize_database_rows(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from sqlalchemy import create_engine, text
+
+    with create_engine("sqlite://").connect() as db:
+        row = db.execute(text("SELECT 'paid order' AS name")).mappings().one()
+    monkeypatch.setattr(Repository, "list", lambda *_args, **_kwargs: [row])
+    monkeypatch.setattr(Repository, "one", lambda *_args: row)
+    monkeypatch.setattr(Repository, "version", lambda *_args: row)
+    monkeypatch.setattr(Repository, "bindings", lambda *_args: [row])
+
+    record = {"name": "paid order"}
+    for collection in ("contracts", "outcome-rules"):
+        path = f"/api/v1/{collection}"
+        detail = f"{path}/{uuid4()}"
+        assert client.get(path, headers=headers()).json() == [record]
+        assert client.get(detail, headers=headers()).json() == record
+        assert client.get(f"{detail}/versions/{uuid4()}", headers=headers()).json() == record
+    path = f"/api/v1/contracts/{uuid4()}/source-bindings"
+    assert client.get(path, headers=headers()).json() == [record]

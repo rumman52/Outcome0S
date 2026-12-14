@@ -6,7 +6,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter './apps/*' dev",
+    "dev": "uv run --project apps/api --frozen python scripts/dev.py",
+    "dev:imported": "pnpm --parallel --filter './apps/*' dev",
     "check": "pnpm --recursive check",
     "build": "pnpm --recursive build",
     "test": "pnpm --recursive test",

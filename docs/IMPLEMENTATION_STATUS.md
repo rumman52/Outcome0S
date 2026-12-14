@@ -100,3 +100,7 @@ fee calculation. Local focused unit tests cover this domain behavior.
 Immutable PostgreSQL revisions, atomic service/worker effects, reconciliation, and authenticated read
 APIs remain incomplete. Part 2 is therefore not production-ready. Part 3, attribution, billing,
 disputes, live providers, AI decisions, deployment, and production work have not started.
+
+## Restored UI and API integration
+
+The primary Vinext frontend supports a local, cookie-authenticated sandbox journey and a separate PostgreSQL management view. The imported Next.js app and the legacy scaffold remain intact. Browser coverage includes session lifecycle, order approval, lead verification, financial display, error recovery and preview separation. PostgreSQL tests include empty cursors, pagination and tenant isolation. The [connection guide](FRONTEND_CONNECTION.md) lists the exact scope. No production gateway, hosted identity provider or live merchant integration is provisioned here.

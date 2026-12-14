@@ -15,6 +15,8 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
+import { CONNECTION_MODE } from "@/constants/connection.constant";
+import { sandboxSession } from "@/lib/workspace-api";
 import { DASHBOARD_NAV_GROUPS } from "@/constants/dashboard-nav.constant";
 
 import type { DashboardCommandMenuProps } from "@/types/dashboard.type";
@@ -39,8 +41,20 @@ export function DashboardCommandMenu({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open, onOpenChange]);
 
+  if (CONNECTION_MODE !== "prototype") workspaces = [];
+
   function navigateTo(href: string) {
     onOpenChange(false);
+    if (href === "/login" && CONNECTION_MODE === "workspace") {
+      window.alert("Use your organization's identity provider to sign out.");
+      return;
+    }
+    if (href === "/login" && CONNECTION_MODE === "sandbox") {
+      void sandboxSession("sign-out").catch(() => {
+        window.alert("Unable to sign out. Check the connection and retry.");
+      });
+      return;
+    }
     router.push(href);
   }
 

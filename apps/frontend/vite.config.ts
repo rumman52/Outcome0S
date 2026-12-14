@@ -6,6 +6,11 @@ import { responseStoreAdapter } from "@vinext/cloudflare/cache/response-store-ad
 import { imagesOptimizer } from "@vinext/cloudflare/images/images-optimizer";
 
 export default defineConfig({
+  define: {
+    __OUTCOMEOS_MODE__: JSON.stringify(
+      process.env.OUTCOMEOS_MODE === "workspace" ? "workspace" : "prototype",
+    ),
+  },
   plugins: [
     vinext({
       cache: responseStoreAdapter(),

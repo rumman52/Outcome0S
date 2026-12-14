@@ -13,6 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { CONNECTION_MODE } from "@/constants/connection.constant";
 import { cn } from "@/lib/utils";
 
 import type { NotificationsMenuProps } from "@/types/dashboard.type";
@@ -28,6 +29,8 @@ export function NotificationsMenu({
   onMarkAllRead,
   onMarkRead,
 }: NotificationsMenuProps) {
+  if (CONNECTION_MODE !== "prototype") return null;
+
   const unreadCount = notifications.filter((item) => !item.read).length;
 
   return (

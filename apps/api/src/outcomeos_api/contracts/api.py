@@ -1,7 +1,9 @@
 # ruff: noqa: E501
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import datetime
+from functools import wraps
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
@@ -16,6 +18,19 @@ from outcomeos_api.config import Settings
 from outcomeos_api.contracts.repositories import ContractRepository
 from outcomeos_api.contracts.service import ContractCommandError, ContractService
 from outcomeos_api.db import AuthenticatedPrincipal, TenantAccessError, tenant_transaction
+
+
+def _serialize_rows[**P](read: Callable[P, Any]) -> Callable[P, Any]:
+    """Convert SQLAlchemy mappings at the HTTP boundary before Pydantic serializes them."""
+
+    @wraps(read)
+    def serialize(*args: P.args, **kwargs: P.kwargs) -> Any:
+        result = read(*args, **kwargs)
+        if isinstance(result, list):
+            return [dict(row) for row in result]
+        return dict(result)
+
+    return serialize
 
 
 class StrictBody(BaseModel):
@@ -156,6 +171,7 @@ def contracts_router(settings: Settings, sessions: Any) -> APIRouter:
         return execute(value, lambda service: service.create_contract(key))
 
     @router.get("/contracts")
+    @_serialize_rows
     def list_contracts(
         after: UUID | None = None,
         limit: int = Query(50, ge=1, le=100),
@@ -173,6 +189,7 @@ def contracts_router(settings: Settings, sessions: Any) -> APIRouter:
             session.close()
 
     @router.get("/contracts/{contract_id}")
+    @_serialize_rows
     def get_contract(
         contract_id: UUID, value: tuple[Session, AuthenticatedPrincipal, bool] = Depends(auth)
     ) -> Any:
@@ -201,6 +218,7 @@ def contracts_router(settings: Settings, sessions: Any) -> APIRouter:
         )
 
     @router.get("/contracts/{contract_id}/versions/{version_id}")
+    @_serialize_rows
     def get_version(
         contract_id: UUID,
         version_id: UUID,
@@ -315,6 +333,7 @@ def contracts_router(settings: Settings, sessions: Any) -> APIRouter:
         return execute(value, lambda service: service.create_rule(key, body.name))
 
     @router.get("/outcome-rules")
+    @_serialize_rows
     def list_rules(
         after: UUID | None = None,
         limit: int = Query(50, ge=1, le=100),
@@ -332,6 +351,7 @@ def contracts_router(settings: Settings, sessions: Any) -> APIRouter:
             session.close()
 
     @router.get("/outcome-rules/{rule_id}")
+    @_serialize_rows
     def get_rule(
         rule_id: UUID, value: tuple[Session, AuthenticatedPrincipal, bool] = Depends(auth)
     ) -> Any:
@@ -357,6 +377,7 @@ def contracts_router(settings: Settings, sessions: Any) -> APIRouter:
         )
 
     @router.get("/outcome-rules/{rule_id}/versions/{version_id}")
+    @_serialize_rows
     def get_rule_version(
         rule_id: UUID,
         version_id: UUID,
@@ -414,6 +435,7 @@ def contracts_router(settings: Settings, sessions: Any) -> APIRouter:
         )
 
     @router.get("/contracts/{contract_id}/source-bindings")
+    @_serialize_rows
     def list_bindings(
         contract_id: UUID, value: tuple[Session, AuthenticatedPrincipal, bool] = Depends(auth)
     ) -> Any:
