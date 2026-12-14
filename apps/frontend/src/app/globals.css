@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+:root {
+  color-scheme: light;
+
+  /* Core OutcomeOS Light Palette */
+  --forest: #101f19;
+  --forest-deep: #0d1a15;
+  --forest-surface: #142820;
+  --forest-elevated: #193328;
+  --pine: #335344;
+  --light: #f6f9f5;
+  --ink: #17251e;
+  --emerald: #087650;
+  --green: #20b981;
+  --mint: #bdf3d8;
+  --mint-soft: #e1f6e8;
+  --lime: #8ce383;
+  --sage-border: #aec3b5;
+
+  /* Semantic UI Tokens (shadcn/ui compatible) */
+  --background: var(--light);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--light);
+  --secondary: #edf3ec;
+  --secondary-foreground: var(--ink);
+  --muted: #edf3ec;
+  --muted-foreground: #52645a;
+  --accent: var(--lime);
+  --accent-foreground: var(--forest);
+  --destructive: #9c3b38;
+  --border: #dce8de;
+  --input: #dce8de;
+  --ring: var(--emerald);
+
+  /* Status Tokens */
+  --status-verified-bg: var(--mint-soft);
+  --status-verified-fg: var(--emerald);
+  --status-pending-bg: #fef3c7;
+  --status-pending-fg: #92400e;
+  --status-rejected-bg: #fee2e2;
+  --status-rejected-fg: #991b1b;
+  --status-neutral-bg: #edf3ec;
+  --status-neutral-fg: #52645a;
+
+  /* Chart & Sidebar Tokens */
+  --chart-1: var(--emerald);
+  --chart-2: var(--forest);
+  --chart-3: var(--green);
+  --chart-4: var(--lime);
+  --chart-5: #52645a;
+  --radius: 0.75rem;
+  --sidebar: var(--forest);
+  --sidebar-foreground: var(--light);
+  --sidebar-primary: var(--mint);
+  --sidebar-primary-foreground: var(--forest);
+  --sidebar-accent: var(--forest-surface);
+  --sidebar-accent-foreground: var(--light);
+  --sidebar-border: var(--pine);
+  --sidebar-ring: var(--mint);
+}
+
+@theme inline {
+  --font-heading:
+    var(--font-geist-sans), -apple-system, Helvetica, var(--font-bengali),
+    sans-serif;
+  --font-sans:
+    var(--font-geist-sans), -apple-system, Helvetica, var(--font-bengali),
+    sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Named Palette Utilities (bg-forest, text-ink, bg-lime, etc.) */
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-surface: var(--forest-surface);
+  --color-forest-elevated: var(--forest-elevated);
+  --color-pine: var(--pine);
+  --color-light: var(--light);
+  --color-ink: var(--ink);
+  --color-emerald: var(--emerald);
+  --color-green: var(--green);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-lime: var(--lime);
+  --color-sage-border: var(--sage-border);
+  --color-status-verified-bg: var(--status-verified-bg);
+  --color-status-verified-fg: var(--status-verified-fg);
+  --color-status-pending-bg: var(--status-pending-bg);
+  --color-status-pending-fg: var(--status-pending-fg);
+  --color-status-rejected-bg: var(--status-rejected-bg);
+  --color-status-rejected-fg: var(--status-rejected-fg);
+  --color-status-neutral-bg: var(--status-neutral-bg);
+  --color-status-neutral-fg: var(--status-neutral-fg);
+
+  /* shadcn/ui Semantic Mappings */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.33);
+  --radius-2xl: calc(var(--radius) * 1.67);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.5);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(82 100 90 / 0.3) transparent;
+    overflow-x: clip;
+    @apply font-sans;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    @apply bg-background text-foreground antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--mint);
+    color: var(--forest);
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Slim, low-contrast scrollbar thumb across Chromium and WebKit browsers */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(82 100 90 / 0.3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 0.3125rem;
+  height: 0.3125rem;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(82 100 90 / 0.28);
+  border-radius: 999rem;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(16 31 25 / 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
