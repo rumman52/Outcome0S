@@ -7,6 +7,7 @@ import Link from "next/link";
 import { handleLoginSubmit } from "@/actions/auth.action";
 import { AuthModeTabs } from "@/components/auth/auth-mode-tabs";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
+import { WorkspaceSession } from "@/components/auth/workspace-session";
 import { FormAlert } from "@/components/shared/common/form-alert";
 import { FormInput } from "@/components/shared/common/form-input";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import {
   FieldLabel,
   FieldSeparator,
 } from "@/components/ui/field";
+import { CONNECTION_MODE } from "@/constants/connection.constant";
 
 import type { AuthActionState, LoginInputs } from "@/types/auth.type";
 
@@ -32,6 +34,10 @@ export function LoginForm() {
     handleLoginSubmit,
     INITIAL_STATE,
   );
+
+  if (CONNECTION_MODE !== "prototype") {
+    return <WorkspaceSession action="sign-in" />;
+  }
 
   const errorBanner =
     activeFeedback === "form" &&

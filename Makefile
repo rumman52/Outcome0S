@@ -3,9 +3,13 @@
 setup install:
 	pnpm install --frozen-lockfile
 	uv sync --project apps/api --frozen
+	npm ci --prefix apps/frontend
 
 dev:
 	pnpm dev
+
+dev-workspace:
+	uv run --project apps/api --frozen python scripts/dev.py --workspace
 
 dev-web:
 	pnpm --filter @outcomeos/web dev
@@ -17,13 +21,16 @@ dev-worker:
 	uv run --project apps/api python -m outcomeos_api.worker
 
 lint:
+	npm --prefix apps/frontend run format:check
+	npm --prefix apps/frontend run lint
 	pnpm lint
-	uv run --project apps/api ruff check apps/api scripts/check_secret_scan.py scripts/validate_migrations.py
-	uv run --project apps/api ruff format --check apps/api scripts/check_secret_scan.py scripts/validate_migrations.py
+	uv run --project apps/api ruff check apps/api scripts/dev.py scripts/check_secret_scan.py scripts/validate_migrations.py
+	uv run --project apps/api ruff format --check apps/api scripts/dev.py scripts/check_secret_scan.py scripts/validate_migrations.py
 
 typecheck:
+	npm --prefix apps/frontend run typecheck
 	pnpm typecheck
-	uv run --project apps/api mypy --config-file apps/api/pyproject.toml apps/api/src apps/api/tests
+	uv run --project apps/api mypy --config-file apps/api/pyproject.toml apps/api/src apps/api/tests scripts/dev.py
 
 test:
 	$(MAKE) test-web
@@ -40,8 +47,14 @@ test-integration:
 
 e2e:
 	pnpm e2e
+	$(MAKE) e2e-frontend
+
+.PHONY: dev-workspace e2e-frontend
+e2e-frontend:
+	pnpm --filter @outcomeos/web exec playwright test --config playwright.frontend.config.ts
 
 build:
+	npm --prefix apps/frontend run build
 	pnpm build
 	uv build --project apps/api
 

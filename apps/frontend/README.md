@@ -1,5 +1,7 @@
 # OutcomeOS Frontend
 
+For the integrated application, use `make setup` and `make dev` at the monorepo root. See the [connection guide](../../docs/FRONTEND_CONNECTION.md). The standalone prototype workflow below remains available.
+
 > **"Stop chasing orders. Start growing real profit."**
 
 OutcomeOS is an AI-powered Marketing Intelligence, Business Analytics, Outcome Verification, and Growth Optimization SaaS built for Bangladeshi e-commerce merchants, Facebook/F-commerce businesses, SMBs, and marketing agencies.

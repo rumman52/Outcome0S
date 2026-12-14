@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { CONNECTION_MODE } from "@/constants/connection.constant";
 import type { DashboardNavGroup } from "@/types/dashboard.type";
 
 export const DASHBOARD_NAV_GROUPS: readonly DashboardNavGroup[] = [
@@ -74,6 +75,7 @@ export const DASHBOARD_NAV_GROUPS: readonly DashboardNavGroup[] = [
         href: "/dashboard/inbox",
         icon: Inbox,
         badge: "4",
+        ...(CONNECTION_MODE !== "prototype" && { badge: undefined }),
       },
     ],
   },

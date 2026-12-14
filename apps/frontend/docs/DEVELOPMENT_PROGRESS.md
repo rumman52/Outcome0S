@@ -160,3 +160,7 @@ The marketplace offers category and status filters, search, illustrative source 
 ### Settings (`/dashboard/settings`)
 
 The settings workspace provides personal, business, team, AI, security, and billing sections. Forms validate and retain changes while navigating within the dashboard, until reload or leaving the dashboard; theme customization is planned; account services, invitations, billing, and deletion are planned. Components are in `src/components/dashboard/settings/`, initial illustrative values in `src/mocks/settings.mock.ts`, and types in `src/types/settings.type.ts`.
+
+## Restored frontend integration
+
+The root launcher connects the Vinext UI to FastAPI over a same-origin development proxy. The standalone prototype remains accessible. The connected shell isolates the API view from the original sample layouts, and the sandbox session uses the server cookie. See the [connection guide](../../../docs/FRONTEND_CONNECTION.md) for the route matrix, tests and production prerequisites.

@@ -169,6 +169,14 @@ def _mount_sandbox(application: FastAPI, settings: Settings) -> None:
         )
         return {"user": {"id": USER}, "tenant": {"id": TENANT}, "label": "Sandbox / Demo"}
 
+    @application.post("/api/v1/demo/sign-out", status_code=204, tags=["sandbox"])
+    def sign_out() -> Response:
+        if not settings.demo_auth_enabled:
+            raise HTTPException(404, "not found")
+        response = Response(status_code=204)
+        response.delete_cookie("outcomeos_session", path="/", httponly=True, samesite="lax")
+        return response
+
     @application.get("/api/v1/me", tags=["sandbox"])
     def me(tenant_id: str = Depends(sandbox_tenant)) -> dict[str, str]:
         return {"user_id": USER, "tenant_id": TENANT, "role": "administrator"}

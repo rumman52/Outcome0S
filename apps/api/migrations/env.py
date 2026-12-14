@@ -1,10 +1,16 @@
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+from outcomeos_api.config import get_settings
 from outcomeos_api.models import Base
 
 config = context.config
 target_metadata = Base.metadata
+
+# CLI migrations must use the same database as FastAPI. Programmatic callers
+# (including disposable integration databases) already supply an explicit URL.
+if config.cmd_opts is not None:
+    config.set_main_option("sqlalchemy.url", get_settings().database_url.replace("%", "%%"))
 
 
 def run_migrations_offline():

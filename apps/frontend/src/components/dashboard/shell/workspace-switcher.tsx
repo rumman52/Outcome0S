@@ -19,6 +19,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { CONNECTION_MODE } from "@/constants/connection.constant";
 
 import type { WorkspaceSwitcherProps } from "@/types/dashboard.type";
 
@@ -28,6 +29,17 @@ export function WorkspaceSwitcher({
   onSelectWorkspace,
 }: WorkspaceSwitcherProps) {
   const { isMobile } = useSidebar();
+
+  if (CONNECTION_MODE !== "prototype") {
+    return (
+      <Badge
+        variant="elevated"
+        className="group-data-[collapsible=icon]:hidden"
+      >
+        {CONNECTION_MODE === "sandbox" ? "Local sandbox" : "Managed workspace"}
+      </Badge>
+    );
+  }
 
   return (
     <SidebarMenu className="group-data-[collapsible=icon]:items-center">

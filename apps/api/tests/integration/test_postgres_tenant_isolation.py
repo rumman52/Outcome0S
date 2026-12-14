@@ -153,3 +153,39 @@ def test_contract_management_revision_round_trip(database_url: str) -> None:
             )
     finally:
         engine.dispose()
+
+
+@pytest.mark.parametrize("table", ["performance_contracts", "outcome_rules"])
+def test_workspace_first_page_and_cursor_are_tenant_scoped(
+    migrated_engine: Engine, table: str
+) -> None:
+    from sqlalchemy.orm import Session
+
+    from outcomeos_api.contracts.repositories import ContractRepository
+
+    tenant, other, actor = uuid4(), uuid4(), uuid4()
+    with Session(migrated_engine) as session:
+        for owner in (tenant, other):
+            session.execute(
+                text("INSERT INTO tenants (id, created_at, name) VALUES (:t, now(), 'Test')"),
+                {"t": owner},
+            )
+            session.execute(text("SELECT set_config('app.tenant_id', :t, true)"), {"t": str(owner)})
+            for name in ("A", "B"):
+                session.execute(
+                    text("INSERT INTO performance_contracts (tenant_id,created_by) VALUES (:t,:a)"),
+                    {"t": owner, "a": actor},
+                )
+                session.execute(
+                    text("INSERT INTO outcome_rules (tenant_id,created_by,name) VALUES (:t,:a,:n)"),
+                    {"t": owner, "a": actor, "n": name},
+                )
+
+        session.execute(text("SELECT set_config('app.tenant_id', :t, true)"), {"t": str(tenant)})
+        repo = ContractRepository(session, tenant)
+        first = repo.list(table, after=None, limit=1)
+        assert len(first) == 1
+        remaining = repo.list(table, after=first[0]["id"], limit=50)
+        assert len(remaining) == 1
+        assert first[0]["id"] < remaining[0]["id"]
+        assert first[0]["tenant_id"] == remaining[0]["tenant_id"] == tenant

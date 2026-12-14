@@ -51,3 +51,7 @@ The routes below are **not yet implemented**; planned dashboard destinations sho
 - `/dashboard/integrations` — Integration marketplace and simulated connection and CSV preview (completed prototype).
 - `/dashboard/settings` — Personal, workspace, team, AI, security, and billing settings (completed prototype).
 
+
+## API-backed modes
+
+The route inventory above describes the original previews. The [connection guide](../../../docs/FRONTEND_CONNECTION.md) maps these paths to the local sandbox and protected PostgreSQL endpoints. In connected mode the same routes show a labeled preview when a backend feature is unavailable by design. An API error stays visible until a retry or explicit preview selection.

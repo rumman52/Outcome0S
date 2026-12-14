@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
+import sqlalchemy as sa
 from sqlalchemy import RowMapping, text
 from sqlalchemy.orm import Session
 
@@ -37,6 +38,9 @@ class ContractRepository:
             self.session.execute(
                 text(
                     f"SELECT * FROM {table} WHERE tenant_id=:tenant AND (:after IS NULL OR id>:after) ORDER BY id LIMIT :limit"
+                ).bindparams(
+                    # PostgreSQL cannot infer the UUID type from a null first-page cursor.
+                    sa.bindparam("after", type_=sa.Uuid),
                 ),
                 {"tenant": self.tenant_id, "after": after, "limit": limit},
             )
